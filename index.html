@@ -1407,6 +1407,56 @@ tr.ev-row.is-open .ev{display:block}
   .ux-hint{display:none}
 }
 
+
+/* ---- make the call: the interaction gets the motion ---- */
+.call-opt{
+  background-image:linear-gradient(90deg,var(--accent-wash),var(--accent-wash));
+  background-repeat:no-repeat;background-size:0% 100%;position:relative;
+}
+@media (prefers-reduced-motion:no-preference){
+  .call-opt{transition:background-size .55s var(--ease),border-color .2s ease,
+            transform .2s var(--ease),opacity .3s ease}
+  .call-opt:not([aria-pressed]):hover,.call:not(.done) .call-opt:hover{transform:translateY(-2px)}
+}
+.call.done .call-opt.is-yours{background-size:100% 100%}
+.call.done .call-opt:not(.is-yours){transform:scale(.985)}
+.co-k{transition:background .2s ease,color .2s ease}
+.call.done .is-mine .co-k{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* the panel opens rather than appearing */
+.call-rev{position:relative;max-height:0;opacity:0;overflow:hidden;
+  border-top:0;padding-top:0;margin-top:0}
+@media (prefers-reduced-motion:no-preference){
+  .call-rev{transition:max-height .6s var(--ease),opacity .45s var(--ease) .12s,
+            padding-top .6s var(--ease),margin-top .6s var(--ease)}
+}
+.call-rev.open{max-height:1400px;opacity:1;border-top:1px solid var(--rule-2);
+  padding-top:1.1rem;margin-top:1.2rem}
+
+/* the verdict stamp lands at an angle */
+.call-stamp{
+  position:absolute;right:.2rem;top:.9rem;z-index:2;
+  font-family:var(--f-mono);font-size:.72rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;padding:.3rem .6rem;border-radius:var(--r-sm);
+  border:1.5px solid currentColor;opacity:0;transform:rotate(-9deg) scale(1.6);
+}
+.call-stamp.same{color:var(--clear)}
+.call-stamp.diff{color:var(--review)}
+.call-stamp.on{opacity:1;transform:rotate(-9deg) scale(1)}
+@media (prefers-reduced-motion:no-preference){
+  .call-stamp{transition:opacity .3s var(--ease),transform .42s cubic-bezier(.2,1.5,.4,1)}
+}
+.call-pick .w{color:var(--rule)}
+.call-pick .w.lit{color:inherit}
+
+/* the tally reacts when it moves */
+.call-score b{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  .call-score b{transition:transform .32s cubic-bezier(.2,1.6,.4,1)}
+}
+.call-score.bump b{transform:scale(1.5)}
+@media (max-width:560px){ .call-stamp{position:static;display:inline-block;margin-bottom:.7rem;transform:none} }
+
 </style>
 </head>
 <body>
@@ -2618,8 +2668,7 @@ tr.ev-row.is-open .ev{display:block}
     <div class="sec-head reveal">
       <p class="eyebrow acc">Make the call</p>
       <h2>Four decisions I had to make. What would you have done?</h2>
-      <p>Pick an option and you'll see what I chose, the reasoning, and what the other branch would have cost.
-         The reasoning is the point &mdash; not the score.</p>
+      <p>Pick one. Then see what I chose, and what the other way would have cost.</p>
     </div>
     <div class="calls">
       <article class="call reveal" data-answer="b" style="--d:0.00s">
@@ -2631,6 +2680,7 @@ tr.ev-row.is-open .ev{display:block}
           <button class="call-opt" type="button" data-k="b"><span class="co-k">B</span><span class="co-t">Decompose it into specialist agents, one per check. More moving parts, more to keep in step.</span></button>
         </div>
         <div class="call-rev" hidden>
+          <span class="call-stamp" aria-hidden="true"></span>
           <p class="call-pick">I chose <b>B</b>. <span class="call-match"></span></p>
           <div class="call-cols">
             <div><p class="blk-label">Why</p><p>A wrong HS code and a missed sanctions match are different incidents, with different owners and different remediation &mdash; collapse them into one output and neither is attributable, so neither gets fixed. Sanctions lists also move daily while tariff schedules move annually. And you can only set an accuracy target for a check you can isolate.</p></div>
@@ -2648,6 +2698,7 @@ tr.ev-row.is-open .ev{display:block}
           <button class="call-opt" type="button" data-k="b"><span class="co-k">B</span><span class="co-t">Clear, review, or match. A third state that deliberately stops and asks a person.</span></button>
         </div>
         <div class="call-rev" hidden>
+          <span class="call-stamp" aria-hidden="true"></span>
           <p class="call-pick">I chose <b>B</b>. <span class="call-match"></span></p>
           <div class="call-cols">
             <div><p class="blk-label">Why</p><p>The two errors are not symmetric &mdash; one is unbounded, one is bounded and gets cheaper every time you improve the review screen. So tune hard toward recall and spend the engineering budget making review cheap rather than making the flag rare. A binary forces the model to make a judgement it is not entitled to make.</p></div>
@@ -2665,6 +2716,7 @@ tr.ev-row.is-open .ev{display:block}
           <button class="call-opt" type="button" data-k="b"><span class="co-k">B</span><span class="co-t">Port Klang &mdash; the highest volume and the most complex agency mix in the region.</span></button>
         </div>
         <div class="call-rev" hidden>
+          <span class="call-stamp" aria-hidden="true"></span>
           <p class="call-pick">I chose <b>B</b>. <span class="call-match"></span></p>
           <div class="call-cols">
             <div><p class="blk-label">Why</p><p>The asset being built was a canonical vessel-call model, not a feature. A model validated against a simple port needs rebuilding at the first complicated one; a model that survives Klang generalises across the region. When the thing you are building is a model rather than a feature, the hardest case is the right first case.</p></div>
@@ -2682,6 +2734,7 @@ tr.ev-row.is-open .ev{display:block}
           <button class="call-opt" type="button" data-k="b"><span class="co-k">B</span><span class="co-t">Extend the horizon. A rougher number, but further out.</span></button>
         </div>
         <div class="call-rev" hidden>
+          <span class="call-stamp" aria-hidden="true"></span>
           <p class="call-pick">I chose <b>B</b>. <span class="call-match"></span></p>
           <div class="call-cols">
             <div><p class="blk-label">Why</p><p>Warehouses do not fail for lack of capacity. They fail because they learn about the spike the morning it arrives, when every lever worth pulling &mdash; staffing, yard space, slot booking &mdash; needs more notice than that. Precision matters far less than how early you know.</p></div>
@@ -4932,15 +4985,55 @@ tr.ev-row.is-open .ev{display:block}
         });
 
         var rev = call.querySelector('.call-rev');
-        if (rev) rev.hidden = false;
+        if (rev) {
+          rev.hidden = false;
+          requestAnimationFrame(function () { rev.classList.add('open'); });
+        }
         var m = call.querySelector('.call-match');
         if (m) m.textContent = agreed
           ? 'Same call as you.'
           : 'You went the other way \u2014 here is the argument.';
 
+        var stamp = call.querySelector('.call-stamp');
+        if (stamp) {
+          stamp.textContent = agreed ? 'Same call' : 'Other way';
+          stamp.classList.add(agreed ? 'same' : 'diff');
+          setTimeout(function () { stamp.classList.add('on'); }, 240);
+        }
+
+        // the verdict line writes itself out
+        var pick = call.querySelector('.call-pick');
+        if (pick && !pick.querySelector('.w')) {
+          var frag2 = document.createDocumentFragment();
+          Array.prototype.slice.call(pick.childNodes).forEach(function (nd) {
+            if (nd.nodeType !== 3) { frag2.appendChild(nd.cloneNode(true)); return; }
+            nd.nodeValue.split(/(\s+)/).forEach(function (tok) {
+              if (!tok) return;
+              if (/^\s+$/.test(tok)) { frag2.appendChild(document.createTextNode(tok)); return; }
+              var sp2 = document.createElement('span');
+              sp2.className = 'w'; sp2.textContent = tok;
+              frag2.appendChild(sp2);
+            });
+          });
+          pick.textContent = ''; pick.appendChild(frag2);
+          var lws = Array.prototype.slice.call(pick.querySelectorAll('.w'));
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            lws.forEach(function (x) { x.classList.add('lit'); });
+          } else {
+            var q = 0;
+            (function tickW() {
+              if (q >= lws.length) return;
+              lws[q++].classList.add('lit');
+              setTimeout(tickW, 52);
+            })();
+          }
+        }
+
         answered++; if (agreed) matched++;
         if (score) {
           score.hidden = false;
+          score.classList.add('bump');
+          setTimeout(function () { score.classList.remove('bump'); }, 340);
           score.innerHTML = 'You matched <b>' + matched + '</b> of ' + answered +
             (answered === calls.length
               ? '. The disagreements are the interesting ones \u2014 happy to argue any of them.'
