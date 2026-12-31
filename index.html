@@ -1119,7 +1119,7 @@ tr.ev-row.is-open .ev{display:block}
 .idx-wrap{padding-block:0 clamp(1.6rem,4vw,2.6rem)}
 .idx{border:1px solid var(--rule);border-radius:var(--r-lg);background:var(--surface);
   box-shadow:var(--shadow-sm);overflow:hidden}
-.idx-hd{font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.13em;
+.idx-hd{font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.13em;letter-spacing:.13em;
   text-transform:uppercase;color:var(--muted);padding:.85rem 1.1rem;margin:0;
   border-bottom:1px solid var(--rule-2);background:var(--bg)}
 .idx-n{font-family:var(--f-mono);font-size:.76rem;font-weight:600;color:var(--accent)}
@@ -1310,7 +1310,7 @@ tr.ev-row.is-open .ev{display:block}
 
 
 /* ---- statements light up word by word as they pass ---- */
-.w{color:var(--rule);}
+.js .w{color:var(--rule)}
 @media (prefers-reduced-motion:no-preference){ .w{transition:color .32s var(--ease)} }
 .w.lit{color:inherit}
 @media (prefers-reduced-motion:reduce){ .w{color:inherit} }
@@ -1349,7 +1349,7 @@ tr.ev-row.is-open .ev{display:block}
   font-size:clamp(.98rem,1.5vw,1.08rem);line-height:1.6;color:#B8B2AB;
   margin:1rem 0 0;max-width:44ch;font-style:italic;
 }
-.gb-story .w{color:rgba(184,178,171,.22)}
+.js .gb-story .w{color:rgba(184,178,171,.22)}
 .gb-story .w.lit{color:#D8D2CB}
 
 
@@ -1446,7 +1446,7 @@ tr.ev-row.is-open .ev{display:block}
 @media (prefers-reduced-motion:no-preference){
   .call-stamp{transition:opacity .3s var(--ease),transform .42s cubic-bezier(.2,1.5,.4,1)}
 }
-.call-pick .w{color:var(--rule)}
+.js .call-pick .w{color:var(--rule)}
 .call-pick .w.lit{color:inherit}
 
 /* the tally reacts when it moves */
@@ -1532,9 +1532,62 @@ tr.ev-row.is-open .ev{display:block}
   .uxm-stage{min-height:66vh}
 }
 
+
+/* the frames carry a drawing, not three paragraphs */
+.uxf-art{margin:1.4rem 0 .5rem;color:var(--ink-2)}
+.uxf-art svg{width:100%;max-width:560px;height:auto;display:block}
+.uxf-note{
+  font-family:'Caveat',"Bradley Hand",cursive;font-size:1.2rem;color:var(--muted);
+  margin:.3rem 0 0;transform:rotate(-1.5deg);
+}
+.uxf .ux-lead{max-width:52ch;margin-bottom:0}
+.uxf .ux-h{font-size:clamp(1.25rem,2.4vw,1.72rem)}
+
+
+/* ---- the step name, huge and almost gone, behind its frame ---- */
+.uxf{overflow:visible}
+.uxf-ghost{
+  position:absolute;left:-2px;top:-14px;z-index:0;pointer-events:none;
+  font-family:var(--f);font-weight:800;letter-spacing:-.05em;line-height:.82;
+  font-size:clamp(5rem,14vw,11rem);color:var(--ink);opacity:.045;white-space:nowrap;
+  transform:translateY(calc((1 - var(--o,0)) * 26px)) scale(calc(.96 + .04 * var(--o,0)));
+}
+.uxf > *:not(.uxf-ghost){position:relative;z-index:1}
+
+/* ---- headline letters converge as the frame lands ---- */
+.ux-h .l{display:inline-block;opacity:0;
+  transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--dr,0deg))}
+.uxf.lead .ux-h .l{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){
+  .uxf.lead .ux-h .l{
+    transition:opacity .42s var(--ease) var(--ld,0s),
+               transform .62s cubic-bezier(.18,1,.3,1) var(--ld,0s);
+  }
+}
+@media (prefers-reduced-motion:reduce){ .ux-h .l{opacity:1;transform:none} }
+
+/* ---- the dial: where you are in the reel ---- */
+.uxdial{position:relative;width:104px;height:104px;margin:1.6rem 0 0 -.3rem}
+.uxdial svg{width:100%;height:100%;display:block}
+.uxdial line{stroke:var(--rule);stroke-width:2;stroke-linecap:round}
+.uxdial line.on{stroke:var(--accent)}
+@media (prefers-reduced-motion:no-preference){ .uxdial line{transition:stroke .25s ease} }
+.uxdial-n{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--f-mono);font-size:1.05rem;font-weight:600;color:var(--ink);
+}
+.uxdial-n i{font-style:normal;color:var(--muted);font-size:.74rem;margin-left:.1rem}
+@media (max-width:860px){ .uxdial{display:none} }
+
 </style>
 </head>
 <body>
+<!--
+  Copyright (c) 2027 Vaibhav Raj. All rights reserved.
+  Design, content, illustrations and code are original work.
+  Reproduction or reuse without written permission is not permitted.
+  vaibhav696.github.io/vaibhav-raj-portfolio/
+-->
 
 <a class="skip" href="#main">Skip to content</a>
 
@@ -1567,7 +1620,7 @@ tr.ev-row.is-open .ev{display:block}
         <a href="#how">How I work <i class="caret"></i></a>
         <div class="menu">
           <div class="menu-hd">Worked example</div>
-          <a class="mi" href="#ux-1"><span class="mi-n">UX</span><span><span class="mi-t">UX thinking</span><span class="mi-s">One decision, reasoned end to end</span></span></a>
+          <a class="mi" href="#ux"><span class="mi-n">UX</span><span><span class="mi-t">UX thinking</span><span class="mi-s">One decision, reasoned end to end</span></span></a>
           <div class="menu-hd" style="margin-top:.5rem">Four things I believe</div>
           <a class="mi" href="#w1"><span class="mi-n">01</span><span><span class="mi-t">Automate the step people skip</span><span class="mi-s">Not the step people hate</span></span></a>
           <a class="mi" href="#w2"><span class="mi-n">02</span><span><span class="mi-t">Price the failure first</span><span class="mi-s">What “wrong” costs sets the accuracy bar</span></span></a>
@@ -1610,7 +1663,7 @@ tr.ev-row.is-open .ev{display:block}
 
 
 <div class="wrap pc-wrap">
-  <p class="idx-hd">Five things I've shipped</p>
+  <h2 class="idx-hd">Five things I've shipped</h2>
   <div class="pc-stack">
       <div class="pc-slot">
         <article class="pc">
@@ -2935,6 +2988,10 @@ tr.ev-row.is-open .ev{display:block}
         <div class="uxm-rail" aria-hidden="true">
           <span class="uxr-track"><i class="uxr-fill"></i></span>
           <span class="uxr-ball"></span>
+          <div class="uxdial" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><g id="uxTicks"></g></svg>
+            <span class="uxdial-n">01<i>/06</i></span>
+          </div>
           <button class="uxr" type="button" data-i="0"><span class="uxr-n">01</span><span class="uxr-t">Observe</span></button>
           <button class="uxr" type="button" data-i="1"><span class="uxr-n">02</span><span class="uxr-t">Frame</span></button>
           <button class="uxr" type="button" data-i="2"><span class="uxr-n">03</span><span class="uxr-t">Constrain</span></button>
@@ -2943,155 +3000,54 @@ tr.ev-row.is-open .ev{display:block}
           <button class="uxr" type="button" data-i="5"><span class="uxr-n">06</span><span class="uxr-t">Measure</span></button>
           </div>
         <div class="uxm-stage">
-          <div class="uxf" data-i="0" role="group" aria-label="Step 01, Observe">
-              <p class="ux-q">Step 01 · Observe</p>
-              <h3 class="ux-h">Watch the job. Don't ask about the screen.</h3>
-              <p class="ux-lead">I sat through a filing window and asked nothing for the first hour. The
-              question I wanted answered wasn't "what do you want" — it was "what do you already do when
-              the tool isn't helping".</p>
-              <div class="ux-blocks">
-                <div class="ux-blk">
-                  <p class="blk-label">What I saw</p>
-                  <p>Nobody read the results top to bottom. Each broker scanned for the two or three
-                  shipments they already suspected — a new consignee, an unfamiliar port pair — cleared
-                  them, and moved on. The system's ordering was decoration. They had their own, carried
-                  in their head, and it was better than ours.</p>
-                </div>
-                <div class="ux-blk is-reject">
-                  <p class="blk-label">What I rejected</p>
-                  <p>Running a survey first. Ask a broker what they need and you get "a dashboard" —
-                  everyone says a dashboard. The useful signal was the workaround, not the wish list.</p>
-                </div>
-              </div>
-              <p class="ux-note">If users have built a private ranking to survive your product, that ranking
-              is your spec. Go and find it before you design anything.</p>
-            </div><div class="uxf" data-i="1" role="group" aria-label="Step 02, Frame">
-              <p class="ux-q">Step 02 · Frame</p>
-              <h3 class="ux-h">This was never an accuracy problem.</h3>
-              <p class="ux-lead">The agents were right. That was the uncomfortable part — the screen was
-              full of correct information that nobody had the minutes to read.</p>
-              <div class="ux-blocks">
-                <div class="ux-blk">
-                  <p class="blk-label">The question I'd been asked</p>
-                  <p>"How do we display twenty-one agent verdicts per shipment without overwhelming
-                  the user?" A layout question. It has layout answers, and all of them are wrong.</p>
-                </div>
-                <div class="ux-blk">
-                  <p class="blk-label">The question I reframed it to</p>
-                  <p>"Which of today's 200 shipments deserves a human minute, and which minute gets
-                  spent where?" Attention is the scarce resource being allocated. Everything downstream
-                  follows from saying that out loud.</p>
-                </div>
-                <div class="ux-blk is-reject">
-                  <p class="blk-label">What I rejected</p>
-                  <p>Tuning the model further. Another two points of precision would not have bought a
-                  single extra minute of attention. Right answer, wrong bottleneck.</p>
-                </div>
-              </div>
-            </div><div class="uxf" data-i="2" role="group" aria-label="Step 03, Constrain">
-              <p class="ux-q">Step 03 · Constrain</p>
-              <h3 class="ux-h">Write down what can't move, before you get attached to an idea.</h3>
-              <p class="ux-lead">In a regulated product the constraints aren't obstacles to the design.
-              They're most of it. I list them before sketching, because otherwise I fall in love with
-              something illegal.</p>
-              <div class="ux-blocks">
-                <div class="ux-blk">
-                  <p class="blk-label">Regulatory — fixed</p>
-                  <p>Every verdict stays retrievable with the list it hit, that list's version, and the
-                  timestamp — whether or not a human ever looked at it. I can defer a result. I can never
-                  drop one.</p>
-                </div>
-                <div class="ux-blk">
-                  <p class="blk-label">Organisational — fixed for now</p>
-                  <p>Brokers are measured on shipments cleared, not checks read. Any design asking them
-                  to read more, for its own sake, loses to the incentive and should.</p>
-                </div>
-                <div class="ux-blk is-reject">
-                  <p class="blk-label">What I rejected</p>
-                  <p>An auto-clear that quietly discards low-risk results to shorten the queue. It tests
-                  beautifully and it is indefensible eighteen months later in front of an auditor asking
-                  what the system decided not to show.</p>
-                </div>
-              </div>
-            </div><div class="uxf" data-i="3" role="group" aria-label="Step 04, Trade off">
-              <p class="ux-q">Step 04 · Trade off</p>
-              <h3 class="ux-h">The call I'd defend: sort by consequence, not confidence.</h3>
-              <p class="ux-lead">Confidence is what the model knows about itself. Consequence is what it
-              costs us to be wrong. Those rank the queue very differently, and only one of them is about
-              the user's actual risk.</p>
-              <div class="ux-blocks">
-                <div class="ux-blk">
-                  <p class="blk-label">The decision</p>
-                  <p>A 72%-confidence near-match on a sanctions list outranks a 61%-confidence flag on a
-                  routine HS code — because one is a licence-losing event and the other is a correction.
-                  Same shaped uncertainty, incomparable stakes.</p>
-                </div>
-                <div class="ux-blk">
-                  <p class="blk-label">What it costs me</p>
-                  <p>The queue sometimes leads with something the broker finds obvious, and that's mildly
-                  irritating. I took that trade knowingly: an unnecessary summons is cheap and a missed
-                  match is not.</p>
-                </div>
-                <div class="ux-blk is-reject">
-                  <p class="blk-label">What I rejected</p>
-                  <p>Blending everything into one 0–100 risk score. It ranks well and it cannot be
-                  explained to an auditor — which fails the only test that matters here.</p>
-                </div>
-              </div>
-            </div><div class="uxf" data-i="4" role="group" aria-label="Step 05, Design">
-              <p class="ux-q">Step 05 · Design</p>
-              <h3 class="ux-h">Only now does it become a screen.</h3>
-              <p class="ux-lead">Five steps in. By this point the interface is close to a formality — the
-              hard decisions are already made, and the layout is just where they become visible.</p>
-              <div class="ux-art">
-                <p class="blk-label">Queue ordering, in plain terms</p>
-<pre><span class="dim">for each shipment:</span>
-  rank = <span class="hl">consequence_if_missed</span>  <span class="dim">// licence &gt; penalty &gt; correction</span>
-       × <span class="hl">verdict_state</span>          <span class="dim">// match &gt; review &gt; clear</span>
-       × recency_of_list_change
-
-<span class="dim">never:</span> hide a clear   <span class="dim">→ collapse it, keep it retrievable</span>
-<span class="dim">always:</span> carry list + version + matched field + signer</pre>
-              </div>
-              <div class="ux-blocks">
-                <div class="ux-blk">
-                  <p class="blk-label">Three states, not a percentage</p>
-                  <p>Clear · Review · Match. A broker can act on a state. Nobody has ever made a
-                  different decision at 84% than at 86%, and the number invites an argument that the
-                  ladder settles.</p>
-                </div>
-                <div class="ux-blk">
-                  <p class="blk-label">Every row opens into its evidence</p>
-                  <p>Which list, which version, which field matched, who signed it off. The audit trail
-                  isn't a report generated later — it's the same object the broker is already reading.</p>
-                </div>
-              </div>
-            </div><div class="uxf" data-i="5" role="group" aria-label="Step 06, Measure">
-              <p class="ux-q">Step 06 · Measure</p>
-              <h3 class="ux-h">Name the number that would prove me wrong.</h3>
-              <p class="ux-lead">I try to pick the disconfirming metric at design time, while I still
-              have nothing invested in the answer. After launch I'll be motivated to choose kindly.</p>
-              <div class="ux-blocks">
-                <div class="ux-blk">
-                  <p class="blk-label">The number I actually watch</p>
-                  <p>How often a broker moves a <em>Review</em> straight to <em>Clear</em> without opening
-                  the detail. That's the tell that my ranking is crying wolf — they've learned the top of
-                  the queue isn't worth reading, and I've rebuilt the problem I set out to fix.</p>
-                </div>
-                <div class="ux-blk">
-                  <p class="blk-label">The number that decides whether it worked</p>
-                  <p>Matches caught before filing versus matches surfaced downstream by a customs query.
-                  Time saved is a nice headline; escaped matches are the thing the product exists to stop.</p>
-                </div>
-                <div class="ux-blk is-reject">
-                  <p class="blk-label">What I rejected</p>
-                  <p>Satisfaction scores. A queue that never interrupts anyone scores wonderfully right
-                  up to the audit.</p>
-                </div>
-              </div>
-              <p class="ux-note">Pair this with principle 03 — a number without a denominator is a story.
-              Both of these have one: per broker, per filing day, against the pre-launch baseline.</p>
-            </div>
+          <div class="uxf" data-i="0" data-word="OBSERVE" role="group" aria-label="Step 01 · Observe"><span class="uxf-ghost" aria-hidden="true">OBSERVE</span><p class="ux-q">Step 01 · Observe</p><h3 class="ux-h">Watch the job. Don't ask about the screen.</h3><p class="ux-lead">I watched a filing window for an hour before asking anything.</p><div class="uxf-art"><svg viewBox="0 0 540 260" role="img" aria-label="One broker facing two hundred shipments and a closing filing window.">
+<circle cx="70" cy="70" r="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 87 v52 M70 100 l-26 20 M70 100 l26 20 M70 139 l-20 36 M70 139 l20 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44 196 h52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+<path d="M200 36 h250" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/><path d="M200 47 h250" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.71"/><path d="M200 58 h250" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.68"/><path d="M200 69 h250" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.64"/><path d="M200 80 h250" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.61"/><path d="M200 91 h250" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.57"/><path d="M200 102 h250" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.54"/><path d="M200 113 h250" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.50"/><path d="M200 124 h250" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.46"/><path d="M200 135 h250" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.43"/><path d="M200 146 h250" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.39"/><path d="M200 157 h250" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.36"/><path d="M200 168 h250" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.32"/><path d="M200 179 h250" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.29"/>
+<text x="200" y="22" font-family="ui-monospace,Menlo,monospace" font-size="15" fill="var(--accent)">200 shipments</text>
+<path d="M470 150 m-34 0 a34 34 0 1 0 68 0 a34 34 0 1 0 -68 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+<path d="M470 150 V124 M470 150 l17 10" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="436" y="214" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="currentColor" opacity=".6">one window</text>
+</svg></div><p class="uxf-note">rejected — a survey. everyone says &ldquo;a dashboard&rdquo;</p></div><div class="uxf" data-i="1" data-word="FRAME" role="group" aria-label="Step 02 · Frame"><span class="uxf-ghost" aria-hidden="true">FRAME</span><p class="ux-q">Step 02 · Frame</p><h3 class="ux-h">This was never an accuracy problem.</h3><p class="ux-lead">Every verdict was correct. Nobody had the minutes to read them.</p><div class="uxf-art"><svg viewBox="0 0 540 260" role="img" aria-label="Every verdict correct, and no minutes left to read any of them.">
+<path d="M60 30 h210" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/><path d="M34 30 l7 7 l12 -15" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 50 h210" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/><path d="M34 50 l7 7 l12 -15" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 70 h210" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/><path d="M34 70 l7 7 l12 -15" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 90 h210" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/><path d="M34 90 l7 7 l12 -15" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 110 h210" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/><path d="M34 110 l7 7 l12 -15" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 130 h210" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/><path d="M34 130 l7 7 l12 -15" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 150 h210" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/><path d="M34 150 l7 7 l12 -15" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 170 h210" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/><path d="M34 170 l7 7 l12 -15" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 190 h210" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/><path d="M34 190 l7 7 l12 -15" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="18" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="currentColor" opacity=".6">all correct</text>
+<path d="M430 130 m-56 0 a56 56 0 1 0 112 0 a56 56 0 1 0 -112 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+<path d="M430 130 L430 78 A52 52 0 0 1 462 95 Z" fill="var(--accent)" opacity=".22"/>
+<path d="M430 130 V78 M430 130 l32 -35" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="372" y="214" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="var(--accent)">90 seconds each</text>
+</svg></div><p class="uxf-note">rejected — tuning the model further</p></div><div class="uxf" data-i="2" data-word="CONSTRAIN" role="group" aria-label="Step 03 · Constrain"><span class="uxf-ghost" aria-hidden="true">CONSTRAIN</span><p class="ux-q">Step 03 · Constrain</p><h3 class="ux-h">Write down what can't move.</h3><p class="ux-lead">In a regulated product the constraints aren't obstacles. They're most of the design.</p><div class="uxf-art"><svg viewBox="0 0 540 260" role="img" aria-label="Three sides of the problem fixed by regulation, one side left to design in.">
+<path d="M120 40 h300 M120 40 v170 M420 40 v170" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 210 h300" stroke="var(--accent)" stroke-width="2.4" stroke-dasharray="9 9" fill="none" stroke-linecap="round"/>
+<text x="150" y="30" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="currentColor" opacity=".62">evidence retained</text>
+<text x="36" y="130" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="currentColor" opacity=".62">no silent</text>
+<text x="36" y="148" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="currentColor" opacity=".62">drops</text>
+<text x="432" y="130" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="currentColor" opacity=".62">auditable</text>
+<text x="196" y="238" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="var(--accent)">design only here</text>
+</svg></div><p class="uxf-note">rejected — auto-clearing low-risk results</p></div><div class="uxf" data-i="3" data-word="TRADE OFF" role="group" aria-label="Step 04 · Trade off"><span class="uxf-ghost" aria-hidden="true">TRADE OFF</span><p class="ux-q">Step 04 · Trade off</p><h3 class="ux-h">Sort by consequence, not confidence.</h3><p class="ux-lead">Confidence is what the model knows about itself. Consequence is what being wrong costs us.</p><div class="uxf-art"><svg viewBox="0 0 540 260" role="img" aria-label="A balance tipping: consequence outweighs confidence.">
+<path d="M270 200 V96 M240 214 h60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 70 L390 128" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="270" cy="96" r="6" fill="var(--accent)"/>
+<path d="M150 70 v28 M118 98 h64 M118 98 a32 32 0 0 0 64 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+<path d="M390 128 v28 M352 156 h76 M352 156 a38 38 0 0 0 76 0" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="104" y="52" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="currentColor" opacity=".6">confidence</text>
+<text x="336" y="110" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="var(--accent)">consequence</text>
+</svg></div><p class="uxf-note">rejected — one 0&ndash;100 risk score</p></div><div class="uxf" data-i="4" data-word="DESIGN" role="group" aria-label="Step 05 · Design"><span class="uxf-ghost" aria-hidden="true">DESIGN</span><p class="ux-q">Step 05 · Design</p><h3 class="ux-h">Only now does it become a screen.</h3><p class="ux-lead">By here the interface is nearly a formality. The hard calls are already made.</p><div class="uxf-art"><svg viewBox="0 0 540 260" role="img" aria-label="A queue where one row opens to show the evidence behind its verdict.">
+<rect x="60" y="26" width="420" height="208" rx="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+<path d="M60 58 h420" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+<circle cx="80" cy="42" r="4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/><circle cx="94" cy="42" r="4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+<path d="M82 86 h300" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/><circle cx="446" cy="86" r="5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/><path d="M82 138 h300" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/><circle cx="446" cy="138" r="5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/><path d="M82 164 h300" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/><circle cx="446" cy="164" r="5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+<rect x="74" y="98" width="392" height="46" rx="7" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90 114 h150 M90 130 h220" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+<circle cx="446" cy="112" r="6" fill="var(--accent)"/>
+<text x="74" y="252" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="var(--accent)">one row opens — the evidence, not a score</text>
+</svg></div></div><div class="uxf" data-i="5" data-word="MEASURE" role="group" aria-label="Step 06 · Measure"><span class="uxf-ghost" aria-hidden="true">MEASURE</span><p class="ux-q">Step 06 · Measure</p><h3 class="ux-h">Name the number that would prove me wrong.</h3><p class="ux-lead">Pick the disconfirming metric while you still have nothing invested in the answer.</p><div class="uxf-art"><svg viewBox="0 0 540 260" role="img" aria-label="Review load falling over time while escaped misses stay flat at zero.">
+<path d="M80 214 h390 M80 214 V36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+<path d="M92 66 C170 78 250 140 460 176" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 206 h368" stroke="var(--clear)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<circle cx="460" cy="176" r="5" fill="var(--accent)"/><circle cx="460" cy="206" r="5" fill="var(--clear)"/>
+<text x="96" y="52" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="var(--accent)">review load</text>
+<text x="96" y="238" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="var(--clear)">escaped misses — flat at zero</text>
+</svg></div><p class="uxf-note">rejected — satisfaction scores</p></div>
         </div>
       </div>
     </div>
@@ -3124,6 +3080,7 @@ tr.ev-row.is-open .ev{display:block}
     <footer>
       <div>Vaibhav Raj · Product Manager · Mumbai, IN</div>
       <div>IIT Bombay, 2023</div>
+      <div>&copy; 2027 Vaibhav Raj. All rights reserved.</div>
     </footer>
   </div>
 </section>
@@ -3408,6 +3365,11 @@ tr.ev-row.is-open .ev{display:block}
     (function spin(ts) { moFrame(ts); if (!entryDone) requestAnimationFrame(spin); })(performance.now());
     // if anything ever goes wrong, content must not be left invisible
     setTimeout(function () {
+      // words must never be left at rule-grey in the viewport
+      Array.prototype.forEach.call(document.querySelectorAll('.w:not(.lit)'), function (w3) {
+        var wr = w3.getBoundingClientRect();
+        if (wr.top < window.innerHeight && wr.bottom > 0) w3.classList.add('lit');
+      });
       revealables.forEach(function (el) {
         var cur = parseFloat(getComputedStyle(el).opacity);
         var r = el.getBoundingClientRect();
@@ -5456,6 +5418,42 @@ tr.ev-row.is-open .ev{display:block}
 
   function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
 
+  /* headline letters start scattered and converge when the frame lands */
+  frames.forEach(function (fr) {
+    var h = fr.querySelector('.ux-h');
+    if (!h || h.querySelector('.l')) return;
+    var txt = h.textContent, out = document.createDocumentFragment(), d = 0;
+    txt.split('').forEach(function (ch) {
+      if (ch === ' ') { out.appendChild(document.createTextNode(' ')); return; }
+      var sp = document.createElement('span');
+      sp.className = 'l'; sp.textContent = ch;
+      sp.style.setProperty('--dx', (Math.random() * 44 - 22).toFixed(1) + 'px');
+      sp.style.setProperty('--dy', (Math.random() * 34 - 10).toFixed(1) + 'px');
+      sp.style.setProperty('--dr', (Math.random() * 26 - 13).toFixed(1) + 'deg');
+      sp.style.setProperty('--ld', (d * 0.016).toFixed(3) + 's');
+      d++;
+      out.appendChild(sp);
+    });
+    h.textContent = ''; h.appendChild(out);
+  });
+
+  /* the dial: 40 ticks round a circle, filled to where you are */
+  var ticks = [];
+  (function () {
+    var g = document.getElementById('uxTicks');
+    if (!g) return;
+    for (var t = 0; t < 40; t++) {
+      var a = (t / 40) * Math.PI * 2 - Math.PI / 2;
+      var ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      ln.setAttribute('x1', (60 + Math.cos(a) * 44).toFixed(1));
+      ln.setAttribute('y1', (60 + Math.sin(a) * 44).toFixed(1));
+      ln.setAttribute('x2', (60 + Math.cos(a) * 54).toFixed(1));
+      ln.setAttribute('y2', (60 + Math.sin(a) * 54).toFixed(1));
+      g.appendChild(ln); ticks.push(ln);
+    }
+  })();
+  var dialN = sec.querySelector('.uxdial-n');
+
   function paint() {
     raf = 0;
     var r = sec.getBoundingClientRect();
@@ -5467,13 +5465,23 @@ tr.ev-row.is-open .ev{display:block}
       /* a tight falloff so one frame reads at a time, the next already arriving */
       var o = cl(1 - Math.abs(f - i) * 1.55, 0, 1);
       frames[i].style.setProperty('--o', o.toFixed(3));
-      frames[i].classList.toggle('live', o > 0.6);
+      /* nearest frame is always the lead one. A threshold here leaves a gap
+         mid-transition where no frame qualifies and its headline, whose
+         letters only settle on .lead, renders blank. */
+      var near = Math.round(f);
+      frames[i].classList.toggle('live', i === near);
+      frames[i].classList.toggle('lead', i === near);
       frames[i].setAttribute('aria-hidden', o > 0.35 ? 'false' : 'true');
     }
     var n = Math.round(f);
     if (n !== cur) {
       cur = n;
       rails.forEach(function (b, k) { b.classList.toggle('on', k === n); });
+      if (dialN) dialN.innerHTML = ('0' + (n + 1)).slice(-2) + '<i>/0' + frames.length + '</i>';
+    }
+    if (ticks.length) {
+      var lit = Math.round(p * ticks.length);
+      for (var t2 = 0; t2 < ticks.length; t2++) ticks[t2].classList.toggle('on', t2 < lit);
     }
     if (ball && rails[0] && window.innerWidth > 860) {
       var a = Math.floor(f), b2 = Math.min(rails.length - 1, a + 1), t = f - a;
