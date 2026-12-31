@@ -1218,6 +1218,36 @@ tr.ev-row.is-open .ev{display:block}
   .call{padding:1.1rem}
   .call-ctx{margin-bottom:.85rem}
 }
+
+/* ================= scroll-driven globe ================= */
+#globe{background:var(--bg-ink);color:#F7F6F2;position:relative;padding:0}
+.gb-track{position:relative}
+.gb-track i{display:block;height:46vh;min-height:300px}
+.gb-sticky{position:sticky;top:0;height:100vh;min-height:560px;display:flex;align-items:center;overflow:hidden}
+.gb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);
+  align-items:center;width:100%}
+.gb-canvas-wrap{position:relative;aspect-ratio:1/1;max-width:min(46vh,520px);margin-inline:auto;width:100%}
+#gbCanvas{width:100%;height:100%;display:block}
+.gb-copy{min-width:0}
+#globe .eyebrow{color:#FF8A5C;margin-bottom:1.2rem}
+.gb-beats{position:relative;min-height:16rem}
+.gb-beat{position:absolute;inset:0;opacity:0;pointer-events:none}
+.gb-beat.on{opacity:1;pointer-events:auto;position:relative}
+.gb-step{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.14em;color:#8A8681;margin:0 0 .8rem}
+.gb-t{font-size:clamp(1.5rem,3.2vw,2.3rem);font-weight:800;letter-spacing:-.025em;line-height:1.12;
+  margin:0 0 .9rem;color:#F7F6F2}
+.gb-l{font-size:clamp(1rem,1.6vw,1.1rem);line-height:1.6;color:#B8B2AB;margin:0;max-width:46ch}
+@media (prefers-reduced-motion:no-preference){
+  .gb-beat{transition:opacity .4s var(--ease)}
+}
+@media (max-width:860px){
+  .gb-grid{grid-template-columns:1fr;gap:1.4rem}
+  .gb-canvas-wrap{max-width:min(34vh,300px)}
+  .gb-sticky{min-height:520px}
+  .gb-beats{min-height:14rem}
+  .gb-track i{height:52vh}
+}
+
 </style>
 </head>
 <body>
@@ -1242,6 +1272,8 @@ tr.ev-row.is-open .ev{display:block}
           <a class="mi" href="#p5"><span class="mi-n">05</span><span><span class="mi-t">UPI payments infrastructure</span><span class="mi-s">32M transactions a day</span></span></a>
         </div>
       </div>
+
+      <div class="nav-item"><a href="#globe">The map</a></div>
 
       <div class="nav-item"><a href="#calls">Make the call</a></div>
 
@@ -2350,6 +2382,44 @@ tr.ev-row.is-open .ev{display:block}
 </section>
 
 <!-- ================= HOW I WORK ================= -->
+
+<!-- ================= WHERE THE WORK HAPPENS ================= -->
+<section id="globe" aria-label="Where the work happens">
+  <div class="gb-sticky">
+    <div class="wrap gb-grid">
+      <div class="gb-canvas-wrap">
+        <canvas id="gbCanvas" role="img"
+          aria-label="A rotating globe marking the ports and corridors behind this work: Port Klang, twenty Southeast Asian ports, the Shanghai to Rotterdam route, and Mumbai."></canvas>
+      </div>
+      <div class="gb-copy">
+        <p class="eyebrow acc">Where the work happens</p>
+        <div class="gb-beats" id="gbBeats">
+      <div class="gb-beat" data-i="0">
+        <p class="gb-step">1 / 4</p>
+        <h3 class="gb-t">Port Klang, Malaysia</h3>
+        <p class="gb-l">I anchored the Maritime Single Window here &mdash; the highest volume and the most complex agency mix in the region. A model that survives Klang generalises across it.</p>
+      </div>
+      <div class="gb-beat" data-i="1">
+        <p class="gb-step">2 / 4</p>
+        <h3 class="gb-t">Twenty ports, Southeast Asia</h3>
+        <p class="gb-l">Each vessel call touches about a dozen agencies, each with its own forms and deadlines. One canonical model; every agency format derived from it.</p>
+      </div>
+      <div class="gb-beat" data-i="2">
+        <p class="gb-step">3 / 4</p>
+        <h3 class="gb-t">Shanghai &rarr; Rotterdam</h3>
+        <p class="gb-l">A single shipment has to satisfy roughly a dozen regulatory bodies before it crosses a border. The compliance engine runs that check before anything reaches an authority.</p>
+      </div>
+      <div class="gb-beat" data-i="3">
+        <p class="gb-step">4 / 4</p>
+        <h3 class="gb-t">Mumbai</h3>
+        <p class="gb-l">Before logistics: UPI payments infrastructure &mdash; 32M transactions a day across 8 NPCI settlement cycles. Where I learned to design for the tail.</p>
+      </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="gb-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</section>
 
 <!-- ================= MAKE THE CALL ================= -->
 <section id="calls">
@@ -4523,6 +4593,147 @@ tr.ev-row.is-open .ev{display:block}
       });
     });
   });
+})();
+</script>
+
+
+<script>
+/* =====================================================================
+   The globe. Orthographic projection on canvas, no library: 1,938 land
+   dots packed as base64 lat/lon pairs. Scroll position drives the
+   rotation; each beat has a target the view eases toward. With reduced
+   motion it snaps between beats instead of travelling.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var cv = document.getElementById('gbCanvas');
+  var sec = document.getElementById('globe');
+  if (!cv || !sec || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var reduce = function () { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
+
+  /* land dots: one byte of latitude, one of longitude, 1.5-degree grid */
+  var PACKED = "BCIEMwRFBFYEZwR4BIkEmgSrBL0EzgTfBhcGIgYuBjkGRQZnBnIGfgaJBpUGoAarBrcGwgbOBtkHEgcbByQHLAc1Bz4HWQdiB2sHdAd8B4UHjgeXB6AHqQeyB7sHxAfMB9UH3gfnCR0JJAksCTMJOglBCUkJZgltCXQJfAmDCYoJkQmZCaAJpwmvCbYJvQnECcwJ0wnaCeELJQs3Cz4LRAtKC28LdQt7C4ELhwuOC5QLmgugC6YLrAuyC7kLvwvFC8sL0QvXC94L5A1LDXUNew2ADYUNiw2QDZUNmw2gDaUNqw2wDbUNuw3ADcUNyw3QDdUN2w3gDeUOSw6XDpsOoA6lDq4Osw64DrwOwQ7GDsoOzw7UDtgQnBC9ENMSURdJF0wZRxlKG0YbSRxGHEgcSx5HHkkeTB7pIEcgSSBLIE4g2yDrIUghSyFNIe4jSCNKI0wjTyNRI9Yj2CPaJUolTCVOJVAlxiXTJdUl1yXZJdsnSidMJ04nUCdSJ1QnhSeHJ4knxyfJJ8sn0SfTJ9Un1yfZJ9sn3ihJKEsoTShPKFEoUyhVKIUohyiJKIsojSjGKMgoyijMKM4o0CjSKNQo1ijYKNoo3CjeKkoqSypNKk8qUSpTKlUqVyqEKoYqhyqJKosqjSrDKsUqxyrJKssqzSrPKtEq0yrVKtcq2SrbKt0sSixMLE4sUCxSLFQsVixYLIIsgyyFLIcsiSyLLI0sjyyWLMQsxizILMoszCzOLNAs0izTLNUs1yzZLNss3S5KLkwuTi5QLlIuVC5WLlcuWS5bLoIuhC6GLoguii6MLo0ujy6VLpcuxS7HLskuyy7NLs8u0C7SLtQu1i7YLtou3C7nL0kvSy9NL08vUS9SL1QvVi9YL1ovXC9dL4IvhC+GL4gviS+LL40vjy+WL5gvyi/LL80vzy/RL9Mv1S/WL9gv2jEAMQIxBDEFMQcxCTELMQ0xDjEQMRIxFDEWMRcxGTEbMR0xHzEgMSIxJDEmMSgxKjErMS0xLzExMTMxNDE2MTgxOjE8MT0xPzFBMUMxRTFGMUgxSjFMMU4xTzFRMVMxVTFXMVgxWjFcMV4xYDFhMWMxZTFnMWkxajFsMW4xcDFyMXMxdTF3MXkxezF9MX4xgDGCMYQxhjGHMYkxizGNMY8xkDGSMZQxljGYMZkxmzGdMZ8xoTGiMaQxpjGoMaoxqzGtMa8xsTGzMbQxtjG4MboxvDG9Mb8xwTHDMcUxxjHIMcoxzDHOMdAx0THTMdUx1zHZMdox3DHeMeAx4jHjMeUx5zHpMesx7DHuM0YzSDNJM0szTTNPM1EzUjNUM1YzWDNaM1szXTOBM4MzhTOGM4gzijOMM40zjzORM5MzmDPQM9Iz1zVFNUc1SDVKNUw1TjVPNVE1UzVVNVY1WDVaNVw1XjVfNYM1hDWGNYg1ijWLNY01jzWRNZI10DXXNkQ2RjZINko2SzZNNk82UTZSNlQ2VjZYNlk2WzZdNl82YDaCNoM2hTaHNok2ijaMNo42kDaRNsg2yTbLNtY21zbbOEI4RDhGOEc4SThLOE04TjhQOFI4UzhVOFc4WThaOFw4XjhgOIE4gjiEOIY4iDiJOIs4jTiPOJA4vzjUONY42DjZONs6RDpGOkc6STpLOk06TjpQOlI6UzpVOlc6WTpaOlw6XjqBOoI6hDqGOog6iTqLOo06jzqQOpI6vDq+OsM6xTrIOs06zzrROtI61DrWOt07QjtEO0Y7RztJO0s7TTtOO1A7UjtTO1U7VztZO387gTuCO4Q7hjuIO4k7izuNO487kDuSO5Q7vDvBO8M7xTvGO8g7yjvRPUQ9Rj1HPUk9Sz1NPU49UD1SPVM9VT1XPX89gT2CPYQ9hj2IPYk9iz2NPY89kD2SPZQ9lj26Pbw9vj3BPcM9xT3GPcs9zT9GP0c/ST9LP00/Tj9QP1I/Uz9VP3M/fz+BP4I/hD+GP4g/iT+LP40/jz+QP5I/lD+WP5c/uD+8P8U/xkFGQUhBSkFLQU1BT0FRQXBBckF0QXVBd0F5QXtBfEF+QYBBgkGDQYVBh0GJQYpBjEGOQZBBkUGTQZVBl0GYQa1Bu0HGQclBy0I/QkFCRkJIQkpCS0JNQk9CbkJwQnJCdEJ1QndCeUJ7QnxCfkKAQoJCg0KFQodCiUKKQoxCjkKQQpFCk0KVQpdCmEKsQq1CukK/QslEPkRARG5EcERyRHREdUR3RHlEe0R8RH5EgESCRIREhUSHRIlEi0SMRI5EkESSRJREq0SsRLtEvES+RMBEyUY7Rj1GP0ZARm1Gb0ZxRnNGdEZ2RnhGekZ8Rn1Gf0aBRoNGhUaGRohGikaMRo1Gj0aRRpNGlUaWRphGqkasRrpGvEa+RsBGyUg1SDdIOEg6SDxIbUhvSHFIc0h0SHZIeEh6SHxIfUh/SIFIg0iFSIdIiEiKSIxIjkiQSJFIlUiXSJlIm0icSKlIq0itSK9IuEi5SLtIvUi/SMhIykkRSTJJNEk2STdJPUlESUZJSElvSXFJckl0SXZJeEl6SXxJfkl/SYFJg0mFSYdJiUmKSYxJjkmQSZRJlkmXSZlJm0mdSapJrEmuSa9JsUm3SblJukm8Sb5JwksvSzNLNEs2S0BLQktvS3BLckt0S3ZLeEt6S3xLfkuAS4FLg0uFS4dLiUuLS41LjkuSS5RLlkuYS5pLnEueS59Lp0upS6tLrEuuS7BLsku0S7ZLuEu6S7xLvUu/S8FLw0vFS8lNLk0wTTJNNE02TW9NcU1zTXVNd015TXtNfU1/TYFNg02ETYZNiE2KTYxNjk2STZRNlk2YTZpNnU2hTaNNpU2nTalNq02tTa9NsU2zTbRNtk24TbpNvE2+TcBNwk3ETcZPK08tTy9PMU8zTzVPN09BT3BPck90T3ZPeE96T3xPfk+AT4JPhE+GT4hPik+MT45Pkk+UT5ZPl0+bT51Pn0+hT6NPpU+nT6lPq0+tT69PsU+zT7VPt0+5T7tPvU+/T8FPw0/FT8dPyVAuUDBQMlA0UDZQOFA6UD1QP1BBUHNQdVB3UHlQe1B9UH9QgVCDUIVQh1CJUItQjVCPUJFQk1CVUJdQmVCbUJ1Qn1ChUKNQpVCnUKlQq1CtUK9QsVCzULZQuFC6ULxQvlDAUMJQxFDGUMhSK1IuUjBSMlI0UjZSOFI6UjxSPlJAUkJSclJ0UnZSeFJ6UnxSflKAUoZSkVKTUpVSl1KZUptSnVKfUqFSo1KmUqhSqlKsUq5SsFKyUrRStlK4UrpSvFK+UsBSwlLFUsdSz1LRVChUKlQtVC9UMVQzVDVUN1Q5VDtUPlRAVEJURFR5VHtUfVSIVJBUk1SVVJdUmVSbVJ1Un1ShVKRUplSoVKpUrFSuVLBUslS1VLdUuVS7VL1Uv1TBVMNUxlTIVM5U0lTUVShVKlUsVS5VMFUzVTVVN1U5VTtVPlVAVUJVRFVyVXVVd1WCVYZVi1WNVY9VkVWUVZZVmFWcVZ9VoVWjVaVVp1WqVaxVrlWwVbJVtVW3VblVu1W9VcBVwlXEVcZVzVXWVydXKVcrVy5XMFcyVzVXN1c5VztXPldAV0JXRVdHV3JXdVd3V35XgleHV4lXi1eOV5BXkleVV5dXnlegV6JXpVenV6lXq1euV7BXsle1V7dXuVe7V75XwFfCV8VXx1fJV8tXzlkmWShZK1ktWTBZMlk0WTdZOVk7WT5ZQFlDWUVZR1lyWXRZd1l5WXxZgFmFWYdZilmTWZZZmlmdWZ9ZolmkWaZZqVmrWa1ZsFmyWbVZt1m5WbxZvlnAWcNZxVnIWcpZzFnPWdFZ1lnYWyZbKFsqWy1bMFsyWzRbN1s6WzxbPltBW0RbRltIW0tbTltQW3hbelt9W4BbgluEW4dbiluOW5FblFuWW55boFuiW6VbqFuqW6xbr1uyW7Rbtlu5W7xbvlvAW8NbxlvIW8pbzVvQW9JcJVwnXCpcLFwvXDJcNFw3XDlcPFw/XEFcRFxGXElcTFxRXFNcdVx4XHtcfVyAXIJchVyIXIpcjVyPXJJclVyXXJpcnVyfXKJcpFynXKpcrFyvXLFctFy3XLlcvFy+XMFcxFzGXMlcy1zOXNFc01zZXiReJ14pXixeL14yXjReN146Xj1eP15CXkVeSF5KXk1eUF5TXndefF5/XoJehF6HXopejV6PXpJelV6YXppenV6gXqNepl6oXqterl6xXrNetl65Xrxevl7BXsRex17JXsxez17SXtRe12AgYCNgJmApYCxgL2AyYDVgOGA7YD1gQGBDYEZgSWBMYE9gUmByYH5ggWCEYIdgimCMYI9gkmCVYJhgm2CeYKFgpGCnYKpgrWCwYLNgtWC4YLtgvmDBYMRgx2DKYM1g0GDTYNZg4WIiYiViKWIsYi9iMmI1YjhiO2JIYktiTmKGYolijGKPYpJilmKZYpxin2KiYqViqGKrYq9ismK1Yrhiu2K+YsFixGLHYstizmLRYuBi5GMOYxFjHmMiYyVjKWMsYy9jM2M2Y0djfWOAY4Rji2OOY5FjlWOYY5tjn2OiY6ZjqWOsY7Bjs2O3Y7pjvWPBY8Rjx2PLY85j0mPVY9hj32ULZQ9lEmUWZRllHWUhZSRlKGUsZS9lM2U3ZUVlV2VbZXxlf2WDZYdlimWOZZFllWWZZZxloGWkZadlq2WvZbJltmW5Zb1lwWXEZchlzGXPZdNl12XaZd5l4WXlZell7GcEZwxnEGcUZxhnHGcgZyRnKGcsZzBnNGc4ZzxnQGdEZ0hnTGdYZ1xnbGeAZ4RniGeMZ5BnlGeYZ5xnoGekZ6hnrGewZ7RnuGe8Z8BnxGfIZ8xn0GfUZ9hn3GfgZ+Rn6GfsaQlpDWkRaRZpGmkfaSNpJ2ksaTBpNGk5aT1pQWlGaUppT2lTaVdpXGlgaWRpaWltaXFpdml6aX9plGoPahRqGGodaiJqJ2osajFqNmo7akBqSWpYal1qYmpnaoRqiWqOaqJqp2qrarBqtWq6ar9qxGrJas5q02rYatxq4WrmautsAGwGbAtsEWwWbBxsIWwnbC1sMmw4bD1sQ2xJbE5sVGxZbF9sZGxqbHBsdWycbKdsrWyzbLhsvmzDbMls1Gzabi1uOm5BblRuW25hbmhutm68btZvPm9Nb1VvXW9lb4RxOnFDcU1xVnFgcWpxhnG2c0NzUHNd";
+  var LAND = (function () {
+    var bin = atob(PACKED), out = new Float32Array(bin.length);
+    for (var i = 0; i < bin.length; i += 2) {
+      out[i]     = bin.charCodeAt(i) * 1.5 - 90;     // lat
+      out[i + 1] = bin.charCodeAt(i + 1) * 1.5 - 180; // lon
+    }
+    return out;
+  })();
+
+  var SEA = [[3.0,101.4],[1.29,103.85],[-6.2,106.85],[10.82,106.63],[14.6,120.98],
+             [13.08,100.88],[-7.25,112.75],[5.41,100.34],[16.07,108.22],[-5.13,119.42]];
+  var BEATS = [
+    { lat: 3,  lon: 101.4, marks: [['Port Klang', 3.0, 101.4, 1]], arc: null, cluster: false },
+    { lat: 6,  lon: 110,   marks: [['Port Klang', 3.0, 101.4, 1]], arc: null, cluster: true  },
+    { lat: 36, lon: 66,    marks: [['Shanghai', 31.23, 121.47, 1], ['Rotterdam', 51.95, 4.14, 1]],
+      arc: [31.23, 121.47, 51.95, 4.14], cluster: false },
+    { lat: 19, lon: 74,    marks: [['Mumbai', 19.08, 72.88, 1]], arc: null, cluster: false }
+  ];
+
+  var R = Math.PI / 180, view = { lat: BEATS[0].lat, lon: BEATS[0].lon }, cur = 0, raf = 0;
+
+  function size() {
+    var r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return r;
+  }
+  function project(lat, lon, c) {
+    var p = lat * R, l = (lon - view.lon) * R, p0 = view.lat * R;
+    var cp = Math.cos(p), sp = Math.sin(p), cl = Math.cos(l), sl = Math.sin(l);
+    var cp0 = Math.cos(p0), sp0 = Math.sin(p0);
+    return { x: c.cx + c.r * cp * sl, y: c.cy - c.r * (cp0 * sp - sp0 * cp * cl),
+             z: sp0 * sp + cp0 * cp * cl };
+  }
+  function draw() {
+    raf = 0;
+    var r = size(), w = r.width, h = r.height;
+    if (!w || !h) return;
+    var c = { cx: w / 2, cy: h / 2, r: Math.min(w, h) / 2 - 8 };
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.beginPath(); ctx.arc(c.cx, c.cy, c.r, 0, 6.2832);
+    ctx.fillStyle = '#161C23'; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.09)'; ctx.lineWidth = 1; ctx.stroke();
+
+    for (var i = 0; i < LAND.length; i += 2) {
+      var p = project(LAND[i], LAND[i + 1], c);
+      if (p.z <= 0.02) continue;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 1.25 + p.z * 0.5, 0, 6.2832);
+      ctx.fillStyle = 'rgba(146,160,176,' + (0.18 + p.z * 0.62).toFixed(3) + ')';
+      ctx.fill();
+    }
+
+    var b = BEATS[cur];
+    if (b.cluster) SEA.forEach(function (q) {
+      var p = project(q[0], q[1], c); if (p.z <= 0.02) return;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, 6.2832);
+      ctx.fillStyle = 'rgba(255,138,92,' + (0.35 + p.z * 0.55).toFixed(3) + ')'; ctx.fill();
+    });
+
+    if (b.arc) {
+      var a1 = b.arc[0]*R, o1 = b.arc[1]*R, a2 = b.arc[2]*R, o2 = b.arc[3]*R;
+      var v1 = [Math.cos(a1)*Math.cos(o1), Math.cos(a1)*Math.sin(o1), Math.sin(a1)];
+      var v2 = [Math.cos(a2)*Math.cos(o2), Math.cos(a2)*Math.sin(o2), Math.sin(a2)];
+      var dot = v1[0]*v2[0]+v1[1]*v2[1]+v1[2]*v2[2], om = Math.acos(Math.max(-1,Math.min(1,dot)));
+      ctx.lineWidth = 1.8; ctx.strokeStyle = '#FF8A5C'; ctx.beginPath();
+      var pen = false;
+      for (var t = 0; t <= 1.0001; t += 1 / 96) {
+        var s1 = Math.sin((1-t)*om)/Math.sin(om), s2 = Math.sin(t*om)/Math.sin(om);
+        var v = [v1[0]*s1+v2[0]*s2, v1[1]*s1+v2[1]*s2, v1[2]*s1+v2[2]*s2];
+        var la = Math.asin(v[2])/R, lo = Math.atan2(v[1], v[0])/R;
+        var p2 = project(la, lo, c);
+        if (p2.z > 0.02) { pen ? ctx.lineTo(p2.x, p2.y) : (ctx.moveTo(p2.x, p2.y), pen = true); }
+        else pen = false;
+      }
+      ctx.stroke();
+    }
+
+    b.marks.forEach(function (m) {
+      var p = project(m[1], m[2], c); if (p.z <= 0.02) return;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 8, 0, 6.2832);
+      ctx.fillStyle = 'rgba(255,138,92,.18)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3.4, 0, 6.2832);
+      ctx.fillStyle = '#FF8A5C'; ctx.fill();
+      ctx.font = '600 12px ui-monospace,Menlo,monospace';
+      ctx.fillStyle = 'rgba(247,246,242,.92)';
+      ctx.fillText(m[0], p.x + 11, p.y + 4);
+    });
+  }
+  function queue() { if (!raf) raf = requestAnimationFrame(draw); }
+
+  function shortest(from, to) {
+    var d = ((to - from + 540) % 360) - 180; return from + d;
+  }
+  var beatEls = Array.prototype.slice.call(document.querySelectorAll('.gb-beat'));
+  function onScroll() {
+    var r = sec.getBoundingClientRect(), vh = window.innerHeight;
+    var span = sec.offsetHeight - vh;
+    var prog = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+    var f = prog * (BEATS.length - 1);
+    var i = Math.min(BEATS.length - 1, Math.round(f));
+    if (i !== cur) {
+      cur = i;
+      beatEls.forEach(function (e, k) { e.classList.toggle('on', k === i); });
+    }
+    if (reduce()) { view.lat = BEATS[i].lat; view.lon = BEATS[i].lon; }
+    else {
+      var a = Math.floor(f), b2 = Math.min(BEATS.length - 1, a + 1), t = f - a;
+      var e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2;
+      view.lat = BEATS[a].lat + (BEATS[b2].lat - BEATS[a].lat) * e;
+      var lonTo = shortest(BEATS[a].lon, BEATS[b2].lon);
+      view.lon = BEATS[a].lon + (lonTo - BEATS[a].lon) * e;
+    }
+    queue();
+  }
+  beatEls[0] && beatEls[0].classList.add('on');
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { queue(); onScroll(); }, { passive: true });
+  onScroll(); queue();
 })();
 </script>
 
