@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
 :root{
   color-scheme: light;
@@ -1122,26 +1122,12 @@ tr.ev-row.is-open .ev{display:block}
 .idx-hd{font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.13em;
   text-transform:uppercase;color:var(--muted);padding:.85rem 1.1rem;margin:0;
   border-bottom:1px solid var(--rule-2);background:var(--bg)}
-.idx-row{display:grid;grid-template-columns:auto minmax(11rem,auto) minmax(0,1fr) auto auto;
-  gap:.9rem;align-items:center;padding:.85rem 1.1rem;border-top:1px solid var(--rule-2);
-  color:inherit;text-decoration:none}
-.idx-row:first-of-type{border-top:0}
 .idx-n{font-family:var(--f-mono);font-size:.76rem;font-weight:600;color:var(--accent)}
 .idx-t{font-weight:700;letter-spacing:-.012em;font-size:1rem}
 .idx-d{color:var(--ink-2);font-size:.93rem;min-width:0}
-.idx-go{color:var(--muted);font-size:1rem;transform:translateX(0)}
-@media (prefers-reduced-motion:no-preference){
-  .idx-row{transition:background .14s ease}
-  .idx-go{transition:transform .16s var(--ease),color .16s ease}
-}
-.idx-row:hover{background:var(--accent-wash)}
-.idx-row:hover .idx-go{transform:translateX(4px);color:var(--accent)}
-.idx-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 @media (max-width:760px){
-  .idx-row{grid-template-columns:auto minmax(0,1fr) auto;gap:.5rem .7rem}
-  .idx-d{grid-column:2 / -1;font-size:.88rem}
-  .idx-go{display:none}
-}
+    .idx-d{grid-column:2 / -1;font-size:.88rem}
+  }
 
 
 /* ---- disclosure first, demo second, compact until asked for ---- */
@@ -1256,8 +1242,23 @@ tr.ev-row.is-open .ev{display:block}
 
 /* ---- ambient globe behind the hero ---- */
 .hero{position:relative;overflow:hidden}
-#gbHero{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:1}
-.hero > *:not(#gbHero){position:relative;z-index:1}
+/* graph paper + the notes somebody is leaving on it */
+.hero{background-image:
+  linear-gradient(rgba(28,26,23,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(28,26,23,.045) 1px,transparent 1px);
+  background-size:68px 68px;background-position:center}
+#thinkLayer{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero > *:not(#thinkLayer){position:relative;z-index:1}
+.tnote{
+  position:absolute;transform:translate(-50%,-50%) rotate(-3deg);
+  font-family:'Caveat',"Bradley Hand",cursive;font-size:1.05rem;
+  color:rgba(28,26,23,.42);white-space:nowrap;opacity:0;
+}
+@media (prefers-reduced-motion:no-preference){
+  .tnote{transition:opacity 1.1s var(--ease)}
+}
+.tnote.on{opacity:1}
+@media (max-width:760px){ .tnote{font-size:.95rem} }
 
 /* ---- numbers arrive, they do not just appear ---- */
 
@@ -1274,6 +1275,46 @@ tr.ev-row.is-open .ev{display:block}
   }
   .js .hero-in{transform:none!important;opacity:1!important;filter:none!important}
 }
+
+/* ---- projects as a deck that swaps card by card ---- */
+.pc-wrap{padding-block:0 clamp(2rem,5vw,3.4rem)}
+.pc-stack{position:relative}
+.pc-slot{position:sticky;top:96px;height:62vh;min-height:330px;display:flex;align-items:flex-start}
+.pc{
+  width:100%;background:var(--surface);border:1px solid var(--rule);
+  border-radius:var(--r-xl);box-shadow:var(--shadow-md);
+  padding:clamp(1.5rem,3.6vw,2.4rem);
+  transform:scale(var(--k,1));   /* shrink only: lifting it exposed its top edge */
+  opacity:var(--a,1);
+}
+@media (prefers-reduced-motion:no-preference){
+  .pc{transition:transform .25s var(--ease),opacity .25s var(--ease)}
+}
+.pc-top{display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem}
+.pc-n{font-family:var(--f-mono);font-size:.78rem;font-weight:600;color:var(--accent);
+  background:var(--accent-wash);padding:.22rem .55rem;border-radius:var(--r-sm)}
+.pc-t{font-size:clamp(1.5rem,3.4vw,2.3rem);font-weight:800;letter-spacing:-.028em;line-height:1.1;margin:0 0 .6rem}
+.pc-l{font-size:clamp(1rem,1.7vw,1.15rem);color:var(--ink-2);margin:0 0 1.4rem;max-width:46ch}
+.pc-kpis{display:flex;gap:2.4rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.pc-kpi b{display:block;font-size:1.9rem;font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--accent)}
+.pc-kpi span{display:block;font-size:.84rem;color:var(--muted);margin-top:.35rem}
+.pc-go{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.97rem;
+  color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:.12rem}
+.pc-go:hover{color:var(--accent)}
+.pc-go:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width:760px){
+  .pc-slot{top:74px;height:auto;min-height:0;margin-bottom:1rem;position:relative}
+  .pc{transform:none;opacity:1}
+  .pc-kpis{gap:1.6rem}
+}
+
+
+/* ---- statements light up word by word as they pass ---- */
+.w{color:var(--rule);}
+@media (prefers-reduced-motion:no-preference){ .w{transition:color .32s var(--ease)} }
+.w.lit{color:inherit}
+@media (prefers-reduced-motion:reduce){ .w{color:inherit} }
+
 </style>
 </head>
 <body>
@@ -1329,11 +1370,10 @@ tr.ev-row.is-open .ev{display:block}
 <main id="main">
 
 <header class="hero wrap" id="top">
-  <canvas id="gbHero" aria-hidden="true"></canvas>
+  <div id="thinkLayer" aria-hidden="true"></div>
   <p class="eyebrow hero-in" style="--d:.05s">Product Manager · Kale Logistics · Mumbai</p>
   <h1 class="hero-in" style="--d:.13s">I build AI products for global trade.</h1>
-  <p class="lede hero-in" style="--d:.21s">Three years turning the paperwork behind cross-border shipping into software —
-    20 live ports, a 21-agent compliance engine, and five AI features running in production.</p>
+  <p class="lede hero-in" style="--d:.21s">Twenty live ports, a 21-agent compliance engine, five AI features in production.</p>
   <div class="hero-cta hero-in" style="--d:.29s">
     <a class="btn btn-primary btn-lg" href="#work">See the work</a>
     <a class="btn btn-ghost btn-lg" href="Vaibhav_Raj_PM.pdf" target="_blank" rel="noopener">Download résumé</a>
@@ -1344,45 +1384,56 @@ tr.ev-row.is-open .ev{display:block}
   </div>
 </header>
 
-<div class="wrap idx-wrap">
-  <nav class="idx reveal" aria-label="Selected work, in brief">
-    <p class="idx-hd">Five things I've shipped &mdash; jump to any of them</p>
-      <a class="idx-row reveal" style="--d:0.00s" href="#p1">
-        <span class="idx-n">01</span>
-        <span class="idx-t">Trade Compliance Engine</span>
-        <span class="idx-d">21 agents screening 85+ sanctions lists &mdash; a verdict before the border</span>
-        <span class="chip chip-build">In build</span>
-        <span class="idx-go" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="idx-row reveal" style="--d:0.06s" href="#p2">
-        <span class="idx-n">02</span>
-        <span class="idx-t">Maritime Single Window</span>
-        <span class="idx-d">One vessel-call model, six agency formats derived from it</span>
-        <span class="chip chip-live">Live &middot; 20 ports</span>
-        <span class="idx-go" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="idx-row reveal" style="--d:0.12s" href="#p3">
-        <span class="idx-n">03</span>
-        <span class="idx-t">AI Document Generation</span>
-        <span class="idx-d">30 minutes to under 2 &mdash; ~200 documents a day</span>
-        <span class="chip chip-live">Live</span>
-        <span class="idx-go" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="idx-row reveal" style="--d:0.18s" href="#p4">
-        <span class="idx-n">04</span>
-        <span class="idx-t">Also shipped at Kale</span>
-        <span class="idx-d">Support assistant, cargo forecasting, payments &amp; invoicing</span>
-        <span class="chip chip-live">Live</span>
-        <span class="idx-go" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="idx-row reveal" style="--d:0.24s" href="#p5">
-        <span class="idx-n">05</span>
-        <span class="idx-t">UPI payments infrastructure</span>
-        <span class="idx-d">32M transactions a day across 8 NPCI settlement cycles</span>
-        <span class="chip ">Mindgate</span>
-        <span class="idx-go" aria-hidden="true">&rarr;</span>
-      </a>
-  </nav>
+
+<div class="wrap pc-wrap">
+  <p class="idx-hd">Five things I've shipped</p>
+  <div class="pc-stack">
+      <div class="pc-slot">
+        <article class="pc">
+          <div class="pc-top"><span class="pc-n">01</span><span class="chip chip-build">In build</span></div>
+          <h3 class="pc-t">Trade Compliance Engine</h3>
+          <p class="pc-l">A verdict before the border, not after it.</p>
+          <div class="pc-kpis"><div class="pc-kpi"><b>21</b><span>AI agents</span></div><div class="pc-kpi"><b>85+</b><span>sanctions lists</span></div></div>
+          <a class="pc-go" href="#p1">Read the case <span aria-hidden="true">&rarr;</span></a>
+        </article>
+      </div>
+      <div class="pc-slot">
+        <article class="pc">
+          <div class="pc-top"><span class="pc-n">02</span><span class="chip chip-live">Live</span></div>
+          <h3 class="pc-t">Maritime Single Window</h3>
+          <p class="pc-l">One vessel-call model; every agency format derived from it.</p>
+          <div class="pc-kpis"><div class="pc-kpi"><b>20</b><span>ports live</span></div><div class="pc-kpi"><b>1 → 6</b><span>formats derived</span></div></div>
+          <a class="pc-go" href="#p2">Read the case <span aria-hidden="true">&rarr;</span></a>
+        </article>
+      </div>
+      <div class="pc-slot">
+        <article class="pc">
+          <div class="pc-top"><span class="pc-n">03</span><span class="chip chip-live">Live</span></div>
+          <h3 class="pc-t">AI Document Generation</h3>
+          <p class="pc-l">The largest block of manual work, removed.</p>
+          <div class="pc-kpis"><div class="pc-kpi"><b>93%</b><span>faster</span></div><div class="pc-kpi"><b>~200</b><span>docs a day</span></div></div>
+          <a class="pc-go" href="#p3">Read the case <span aria-hidden="true">&rarr;</span></a>
+        </article>
+      </div>
+      <div class="pc-slot">
+        <article class="pc">
+          <div class="pc-top"><span class="pc-n">04</span><span class="chip chip-live">Live</span></div>
+          <h3 class="pc-t">Also shipped at Kale</h3>
+          <p class="pc-l">Support assistant, cargo forecasting, payments.</p>
+          <div class="pc-kpis"><div class="pc-kpi"><b>92%</b><span>fewer tickets</span></div><div class="pc-kpi"><b>70%</b><span>more transparency</span></div></div>
+          <a class="pc-go" href="#p4">Read the case <span aria-hidden="true">&rarr;</span></a>
+        </article>
+      </div>
+      <div class="pc-slot">
+        <article class="pc">
+          <div class="pc-top"><span class="pc-n">05</span><span class="chip ">Mindgate</span></div>
+          <h3 class="pc-t">UPI payments infrastructure</h3>
+          <p class="pc-l">You manage the tail, never the average.</p>
+          <div class="pc-kpis"><div class="pc-kpi"><b>32M</b><span>txns a day</span></div><div class="pc-kpi"><b>81%</b><span>faster pipeline</span></div></div>
+          <a class="pc-go" href="#p5">Read the case <span aria-hidden="true">&rarr;</span></a>
+        </article>
+      </div>
+  </div>
 </div>
 
 <!-- ================= ABOUT ================= -->
@@ -1480,7 +1531,7 @@ tr.ev-row.is-open .ev{display:block}
     <div class="sec-head reveal">
       <p class="eyebrow acc">Selected work</p>
       <h2>What I've built, and what I actually did on each</h2>
-      <p>Each one below has what I did, what it achieved so far, and a look at the interface.</p>
+      <p>What I did, what it achieved, and the interface.</p>
     </div>
 
     <!-- ---------- PROJECT 01 ---------- -->
@@ -2536,7 +2587,7 @@ tr.ev-row.is-open .ev{display:block}
     <div class="sec-head reveal">
       <p class="eyebrow acc">How I work</p>
       <h2>What I believe, how I think, what I use</h2>
-      <p>Four convictions, one worked example of the reasoning behind them, and the tools underneath.</p>
+      <p>Four convictions, one worked example, the tools underneath.</p>
     </div>
 
     <div class="tabs">
@@ -3013,6 +3064,8 @@ tr.ev-row.is-open .ev{display:block}
         el.style.setProperty('--p', p.toFixed(3));
       }
     }
+    deck();
+    lightWords();
     if (heroEl && heroBits.length) {
       var hr = heroEl.getBoundingClientRect();
       var sRaw = Math.max(0, Math.min(1, -hr.top / Math.max(1, hr.height * 0.85)));
@@ -3035,6 +3088,55 @@ tr.ev-row.is-open .ev{display:block}
       if (e < 1) all = false;
     }
     if (all) entryDone = true;
+  }
+  // statements light up word by word as they cross the viewport
+  var wordSets = [];
+  Array.prototype.forEach.call(document.querySelectorAll('.sec-head h2, .pc-t'), function (h) {
+    if (h.querySelector('.w')) return;
+    var words = [];
+    Array.prototype.slice.call(h.childNodes).forEach(function (n) {
+      if (n.nodeType !== 3) return;                       // leave inline markup alone
+      var frag = document.createDocumentFragment();
+      n.nodeValue.split(/(\s+)/).forEach(function (tok) {
+        if (!tok) return;
+        if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(tok)); return; }
+        var sp = document.createElement('span');
+        sp.className = 'w'; sp.textContent = tok;
+        frag.appendChild(sp); words.push(sp);
+      });
+      h.replaceChild(frag, n);
+    });
+    if (words.length) wordSets.push({ el: h, words: words, lit: -1 });
+  });
+  function lightWords() {
+    var vh = window.innerHeight;
+    for (var i2 = 0; i2 < wordSets.length; i2++) {
+      var ws = wordSets[i2], r = ws.el.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) continue;
+      var p = Math.max(0, Math.min(1, (vh * 0.86 - r.top) / Math.max(1, vh * 0.34)));
+      var n2 = Math.round(p * ws.words.length);
+      if (n2 === ws.lit) continue;
+      ws.lit = n2;
+      for (var k2 = 0; k2 < ws.words.length; k2++) ws.words[k2].classList.toggle('lit', k2 < n2);
+    }
+  }
+
+  // the project deck: each card shrinks and dims as the next covers it
+  var pcSlots = Array.prototype.slice.call(document.querySelectorAll('.pc-slot'));
+  function deck() {
+    if (!pcSlots.length || window.innerWidth <= 760) return;
+    for (var q = 0; q < pcSlots.length; q++) {
+      var card = pcSlots[q].querySelector('.pc');
+      if (!card) continue;
+      var next = pcSlots[q + 1];
+      var d = 0;
+      if (next) {
+        var nr = next.getBoundingClientRect();
+        d = Math.max(0, Math.min(1, (window.innerHeight - nr.top) / Math.max(1, window.innerHeight * 0.72)));
+      }
+      card.style.setProperty('--k', (1 - d * 0.09).toFixed(4));
+      card.style.setProperty('--a', (1 - d * 0.42).toFixed(3));
+    }
   }
   function moKick() { if (!moRaf) moRaf = requestAnimationFrame(moFrame); }
 
@@ -4895,151 +4997,48 @@ tr.ev-row.is-open .ev{display:block}
   'use strict';
   var reduce = function () { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
 
-  /* ---------- hero: a tunnel you travel down ----------
-     Real perspective, not a scaled sprite. Everything carries a z, the
-     camera moves forward with the scroll, and screen position is x/z.
-     Depths wrap, so the corridor never ends and more of it keeps
-     arriving. Four layers, far to near:
-        1 the globe at the vanishing point, the thing you approach
-        2 ribs of the corridor, rushing past
-        3 dust between the ribs, for parallax
-        4 streaks on whatever is closest, so speed reads as speed
-     Camera depth is a pure function of scroll, so scrolling back flies
-     you out the way you came. */
-  var hc = document.getElementById('gbHero');
-  var hero = document.querySelector('.hero');
-  if (hc && hero && hc.getContext && window.__LAND) {
-    var g = hc.getContext('2d'), LAND = window.__LAND, RAD = Math.PI / 180;
-    var NEAR = 70, FAR = 1500, SPAN = FAR - NEAR;
-    var hRaf = 0, vis = true, s = 0, spin = 18, lastY = window.pageYOffset;
-
-    function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
-    function ss(a, b, x) { var t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
-    function wrapZ(z) { var m = (z - NEAR) % SPAN; if (m < 0) m += SPAN; return m + NEAR; }
-
-    /* 2 — corridor ribs */
-    var RIBS = 34, PER = 26, ribs = [];
-    for (var a = 0; a < RIBS; a++) {
-      ribs.push({ z0: NEAR + (a / RIBS) * SPAN, phase: a * 0.23, r: 0.92 + (a % 3) * 0.06 });
+  /* ---------- hero: someone working the file ----------
+     A broker reasons about a shipment in the margin: codes, lists,
+     verdicts, landing one at a time on the grid the way a chess game
+     gets written out. It loops, so the thinking never finishes. */
+  var think = document.getElementById('thinkLayer');
+  if (think) {
+    var NOTES = [
+      'MAWB 176-44820915','CNSHA \u2192 NLRTM','HS 8471.30.01','GRI 1','OFAC SDN',
+      'clear','EU FSF 87%?','review','ECCN 5A992.c','dual-use?','BCD+IGST+SWS',
+      'USD 4,212.80','1.84 t CO\u2082e','21 agents','18.4s','MYPKG','K1/K2','IMM-38',
+      'BAPLIE','VC-2291','ATB 07:20','demurrage','UBO 50% rule','DGR none',
+      'Nbd2','FTA?','47 fields','0 schema changes','clear','match?'
+    ];
+    /* columns kept off the middle so the headline is never crowded */
+    var SPOTS = [[6,16],[13,30],[8,52],[17,70],[5,78],[22,12],[26,40],[20,60],
+                 [74,14],[82,30],[88,52],[70,68],[92,76],[78,88],[66,24],[84,44],
+                 [11,88],[30,84],[72,8],[94,20]];
+    var pool = [], idx = 0, tick = 0;
+    SPOTS.forEach(function (sp) {
+      var e = document.createElement('span');
+      e.className = 'tnote';
+      e.style.left = sp[0] + '%';
+      e.style.top  = sp[1] + '%';
+      think.appendChild(e);
+      pool.push(e);
+    });
+    function beat() {
+      if (reduce()) return;
+      var e = pool[idx % pool.length];
+      e.textContent = NOTES[tick % NOTES.length];
+      e.classList.remove('on');
+      void e.offsetWidth;                 /* restart the fade */
+      e.classList.add('on');
+      idx++; tick++;
+      setTimeout(function () { e.classList.remove('on'); }, 5200);
     }
-    /* 3 — dust */
-    var dust = [];
-    for (var b2 = 0; b2 < 240; b2++) {
-      var ang = Math.random() * 6.2832, rr = 0.25 + Math.random() * 0.95;
-      dust.push({ x: Math.cos(ang) * rr, y: Math.sin(ang) * rr, z0: NEAR + Math.random() * SPAN });
+    if (!reduce()) {
+      for (var w0 = 0; w0 < 7; w0++) setTimeout(beat, w0 * 260);
+      setInterval(beat, 820);
+    } else {
+      pool.slice(0, 8).forEach(function (e, k) { e.textContent = NOTES[k]; e.classList.add('on'); });
     }
-
-    function paint() {
-      var rect = hc.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var W = Math.round(rect.width * dpr), H = Math.round(rect.height * dpr);
-      if (hc.width !== W || hc.height !== H) { hc.width = W; hc.height = H; }
-      g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      g.clearRect(0, 0, rect.width, rect.height);
-
-      var w = rect.width, h = rect.height;
-      var focal = Math.min(w, h) * 0.95;
-      var tube  = Math.min(w, h) * 0.62;
-      /* vanishing point starts off to the right so the headline stays clear,
-         then slides to centre as you commit to the corridor */
-      var cx = w * (0.74 + (0.50 - 0.74) * ss(0, 0.85, s));
-      var cy = h * (0.52 + (0.50 - 0.52) * ss(0, 0.85, s));
-      var camZ = s * SPAN * 1.45;
-
-      /* 1 — the globe at the end of the corridor */
-      var gz = wrapZ(FAR * 0.56 - camZ * 0.66);   /* close enough to read at rest */
-      var gScale = focal / gz, gR = tube * 0.52 * gScale;
-      var gA = ss(FAR, FAR * 0.6, gz) * ss(NEAR, NEAR * 3.4, gz);
-      if (gA > 0.01 && gR > 3) {
-        var p0 = 14 * RAD, cp0 = Math.cos(p0), sp0 = Math.sin(p0);
-        /* a far globe is a few pixels wide; drawing 1,938 dots into it is
-           wasted work, so sample it more coarsely the further out it is */
-        var stride = gR < 90 ? 8 : gR < 180 ? 4 : 2;
-        for (var k = 0; k < LAND.length; k += stride) {
-          var ph = LAND[k] * RAD, l = (LAND[k + 1] - spin) * RAD;
-          var cp = Math.cos(ph), sp = Math.sin(ph), clo = Math.cos(l);
-          var zz = sp0 * sp + cp0 * cp * clo;
-          if (zz <= 0.02) continue;
-          var gx = cx + gR * cp * Math.sin(l);
-          var gy = cy - gR * (cp0 * sp - sp0 * cp * clo);
-          g.beginPath();
-          g.arc(gx, gy, Math.max(0.5, 1.1 * gScale * 0.9), 0, 6.2832);
-          g.fillStyle = 'rgba(24,22,20,' + ((0.10 + zz * 0.34) * gA).toFixed(3) + ')';
-          g.fill();
-        }
-        g.beginPath(); g.arc(cx, cy, gR, 0, 6.2832);
-        g.strokeStyle = 'rgba(24,22,20,' + (0.12 * gA).toFixed(3) + ')';
-        g.lineWidth = 1; g.stroke();
-      }
-
-      /* 2 — ribs */
-      for (var n = 0; n < RIBS; n++) {
-        var rb = ribs[n], z = wrapZ(rb.z0 - camZ);
-        var sc = focal / z, rr2 = tube * rb.r * sc;
-        var al = ss(FAR, FAR * 0.55, z) * ss(NEAR, NEAR * 2.6, z);
-        if (al < 0.012) continue;
-        var dot = cl(sc * 1.05, 0.45, 4.2);
-        for (var m = 0; m < PER; m++) {
-          var th = (m / PER) * 6.2832 + rb.phase + s * 0.55;
-          var px = cx + Math.cos(th) * rr2, py = cy + Math.sin(th) * rr2;
-          if (px < -60 || px > w + 60 || py < -60 || py > h + 60) continue;
-          g.beginPath(); g.arc(px, py, dot, 0, 6.2832);
-          g.fillStyle = 'rgba(24,22,20,' + (al * 0.55).toFixed(3) + ')';
-          g.fill();
-          /* 4 — streaks on the closest ribs */
-          if (z < 300 && px > -10 && px < w + 10 && py > -10 && py < h + 10) {
-            var z2 = z + 70, sc2 = focal / z2, r3 = tube * rb.r * sc2;
-            g.beginPath();
-            g.moveTo(cx + Math.cos(th) * r3, cy + Math.sin(th) * r3);
-            g.lineTo(px, py);
-            g.strokeStyle = 'rgba(24,22,20,' + (al * 0.30).toFixed(3) + ')';
-            g.lineWidth = Math.max(0.6, dot * 0.5); g.stroke();
-          }
-        }
-      }
-
-      /* 3 — dust */
-      for (var d2 = 0; d2 < dust.length; d2++) {
-        var du = dust[d2], dz = wrapZ(du.z0 - camZ * 1.18);
-        var dsc = focal / dz;
-        var dx = cx + du.x * tube * dsc, dy = cy + du.y * tube * dsc;
-        if (dx < -40 || dx > w + 40 || dy < -40 || dy > h + 40) continue;
-        var da = ss(FAR, FAR * 0.5, dz) * ss(NEAR, NEAR * 2.2, dz);
-        if (da < 0.015) continue;
-        g.beginPath(); g.arc(dx, dy, cl(dsc * 0.8, 0.4, 2.6), 0, 6.2832);
-        g.fillStyle = 'rgba(24,22,20,' + (da * 0.34).toFixed(3) + ')';
-        g.fill();
-      }
-    }
-
-    function readHero() {
-      var r = hero.getBoundingClientRect();
-      s = cl(-r.top / Math.max(1, r.height * 0.92), 0, 1);
-    }
-    function loop() {
-      hRaf = 0;
-      if (!reduce()) spin += 0.05 + s * 0.7;
-      var dy = window.pageYOffset - lastY; lastY = window.pageYOffset;
-      spin += dy * 0.02;
-      paint();
-      if (vis && !reduce()) hRaf = requestAnimationFrame(loop);
-    }
-    function kickHero() { if (!hRaf && vis) hRaf = requestAnimationFrame(loop); }
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        vis = es[0].isIntersecting; if (vis) kickHero();
-      }, { rootMargin: '140px' }).observe(hero);
-    }
-    window.addEventListener('scroll', function () {
-      readHero();
-      if (reduce()) paint(); else kickHero();
-    }, { passive: true });
-    window.addEventListener('resize', function () { readHero(); paint(); }, { passive: true });
-
-    readHero(); paint();
-    if (!reduce()) loop();
   }
 
   /* numbers already count up in the scroll-choreography script above */
