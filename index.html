@@ -1248,6 +1248,17 @@ tr.ev-row.is-open .ev{display:block}
   .gb-track i{height:52vh}
 }
 
+
+/* ---- ambient globe behind the hero ---- */
+.hero{position:relative;overflow:hidden}
+#gbHero{position:absolute;right:-8%;bottom:-18%;width:min(62vw,620px);height:min(62vw,620px);
+  pointer-events:none;opacity:0;z-index:0}
+.hero > *:not(#gbHero){position:relative;z-index:1}
+@media (max-width:760px){ #gbHero{right:-28%;bottom:-10%;width:92vw;height:92vw} }
+
+/* ---- numbers arrive, they do not just appear ---- */
+.tile-n.counting{font-variant-numeric:tabular-nums}
+
 </style>
 </head>
 <body>
@@ -1303,6 +1314,7 @@ tr.ev-row.is-open .ev{display:block}
 <main id="main">
 
 <header class="hero wrap" id="top">
+  <canvas id="gbHero" aria-hidden="true"></canvas>
   <p class="eyebrow hero-in" style="--d:.05s">Product Manager · Kale Logistics · Mumbai</p>
   <h1 class="hero-in" style="--d:.13s">I build AI products for global trade.</h1>
   <p class="lede hero-in" style="--d:.21s">Three years turning the paperwork behind cross-border shipping into software —
@@ -1320,35 +1332,35 @@ tr.ev-row.is-open .ev{display:block}
 <div class="wrap idx-wrap">
   <nav class="idx reveal" aria-label="Selected work, in brief">
     <p class="idx-hd">Five things I've shipped &mdash; jump to any of them</p>
-      <a class="idx-row" href="#p1">
+      <a class="idx-row reveal" style="--d:0.00s" href="#p1">
         <span class="idx-n">01</span>
         <span class="idx-t">Trade Compliance Engine</span>
         <span class="idx-d">21 agents screening 85+ sanctions lists &mdash; a verdict before the border</span>
         <span class="chip chip-build">In build</span>
         <span class="idx-go" aria-hidden="true">&rarr;</span>
       </a>
-      <a class="idx-row" href="#p2">
+      <a class="idx-row reveal" style="--d:0.06s" href="#p2">
         <span class="idx-n">02</span>
         <span class="idx-t">Maritime Single Window</span>
         <span class="idx-d">One vessel-call model, six agency formats derived from it</span>
         <span class="chip chip-live">Live &middot; 20 ports</span>
         <span class="idx-go" aria-hidden="true">&rarr;</span>
       </a>
-      <a class="idx-row" href="#p3">
+      <a class="idx-row reveal" style="--d:0.12s" href="#p3">
         <span class="idx-n">03</span>
         <span class="idx-t">AI Document Generation</span>
         <span class="idx-d">30 minutes to under 2 &mdash; ~200 documents a day</span>
         <span class="chip chip-live">Live</span>
         <span class="idx-go" aria-hidden="true">&rarr;</span>
       </a>
-      <a class="idx-row" href="#p4">
+      <a class="idx-row reveal" style="--d:0.18s" href="#p4">
         <span class="idx-n">04</span>
         <span class="idx-t">Also shipped at Kale</span>
         <span class="idx-d">Support assistant, cargo forecasting, payments &amp; invoicing</span>
         <span class="chip chip-live">Live</span>
         <span class="idx-go" aria-hidden="true">&rarr;</span>
       </a>
-      <a class="idx-row" href="#p5">
+      <a class="idx-row reveal" style="--d:0.24s" href="#p5">
         <span class="idx-n">05</span>
         <span class="idx-t">UPI payments infrastructure</span>
         <span class="idx-d">32M transactions a day across 8 NPCI settlement cycles</span>
@@ -4622,6 +4634,7 @@ tr.ev-row.is-open .ev{display:block}
     }
     return out;
   })();
+  window.__LAND = LAND;
 
   var SEA = [[3.0,101.4],[1.29,103.85],[-6.2,106.85],[10.82,106.63],[14.6,120.98],
              [13.08,100.88],[-7.25,112.75],[5.41,100.34],[16.07,108.22],[-5.13,119.42]];
@@ -4734,6 +4747,113 @@ tr.ev-row.is-open .ev{display:block}
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () { queue(); onScroll(); }, { passive: true });
   onScroll(); queue();
+})();
+</script>
+
+
+<script>
+/* =====================================================================
+   Ambient layer: the hero carries a faint, slowly turning globe that the
+   scroll speeds up and fades out, so the map section later reads as a
+   payoff rather than a surprise. Plus counters and a staggered index.
+   All of it is motion, so all of it checks prefers-reduced-motion.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var reduce = function () { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
+
+  /* ---------- hero globe ---------- */
+  var hc = document.getElementById('gbHero');
+  var hero = document.querySelector('.hero');
+  if (hc && hero && hc.getContext && window.__LAND) {
+    var g = hc.getContext('2d'), LAND = window.__LAND, R = Math.PI / 180;
+    var spin = 18, tilt = 14, raf = 0, vis = true;
+
+    var io = ('IntersectionObserver' in window)
+      ? new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) loop(); },
+          { rootMargin: '120px' })
+      : null;
+    if (io) io.observe(hero);
+
+    function paint() {
+      var r = hc.getBoundingClientRect();
+      if (!r.width) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (hc.width !== Math.round(r.width * dpr)) {
+        hc.width = Math.round(r.width * dpr); hc.height = Math.round(r.height * dpr);
+      }
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.clearRect(0, 0, r.width, r.height);
+      var cx = r.width / 2, cy = r.height / 2, rad = Math.min(r.width, r.height) / 2 - 2;
+      var p0 = tilt * R, cp0 = Math.cos(p0), sp0 = Math.sin(p0);
+      for (var i = 0; i < LAND.length; i += 2) {
+        var p = LAND[i] * R, l = (LAND[i + 1] - spin) * R;
+        var cp = Math.cos(p), sp = Math.sin(p), cl = Math.cos(l);
+        var z = sp0 * sp + cp0 * cp * cl;
+        if (z <= 0.02) continue;
+        var x = cx + rad * cp * Math.sin(l);
+        var y = cy - rad * (cp0 * sp - sp0 * cp * cl);
+        g.beginPath(); g.arc(x, y, 1.15, 0, 6.2832);
+        g.fillStyle = 'rgba(28,26,23,' + (0.05 + z * 0.13).toFixed(3) + ')';
+        g.fill();
+      }
+    }
+    function onScrollHero() {
+      var r = hero.getBoundingClientRect();
+      var out = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
+      hc.style.opacity = (1 - out).toFixed(3);
+      hc.style.transform = 'translateY(' + (out * -40).toFixed(1) + 'px)';
+      spin += out * 0.0;              // scroll position itself advances it below
+    }
+    var lastY = window.pageYOffset;
+    function loop() {
+      raf = 0;
+      if (!reduce()) spin += 0.045;                       // a slow idle drift
+      var dy = window.pageYOffset - lastY; lastY = window.pageYOffset;
+      spin += dy * 0.03;                                  // scrolling turns it
+      paint();
+      if (vis && !reduce()) raf = requestAnimationFrame(loop);
+    }
+    window.addEventListener('scroll', function () {
+      onScrollHero();
+      if (reduce()) { var dy2 = window.pageYOffset - lastY; lastY = window.pageYOffset; spin += dy2 * 0.03; paint(); }
+      else if (!raf && vis) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+    window.addEventListener('resize', paint, { passive: true });
+    onScrollHero(); paint();
+    if (!reduce()) loop();
+  }
+
+  /* ---------- numbers count in ---------- */
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile-n'));
+  function runCount(el) {
+    var raw = el.textContent.trim();
+    var m = raw.match(/^(~?)(\d[\d,]*)(.*)$/);           // only a leading number animates
+    if (!m) { el.dataset.done = '1'; return; }
+    var pre = m[1], target = parseInt(m[2].replace(/,/g, ''), 10), rest = m[3];
+    if (!isFinite(target) || target > 100000) { el.dataset.done = '1'; return; }
+    el.dataset.done = '1';
+    if (reduce()) return;
+    el.classList.add('counting');
+    var t0 = 0, dur = 820;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var t = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - t, 3);
+      el.textContent = pre + Math.round(target * e).toLocaleString() + rest;
+      if (t < 1) requestAnimationFrame(step);
+    }
+    el.textContent = pre + '0' + rest;
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && !e.target.dataset.done) { runCount(e.target); cio.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    tiles.forEach(function (t) { cio.observe(t); });
+  }
 })();
 </script>
 
