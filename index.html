@@ -1256,10 +1256,8 @@ tr.ev-row.is-open .ev{display:block}
 
 /* ---- ambient globe behind the hero ---- */
 .hero{position:relative;overflow:hidden}
-#gbHero{position:absolute;right:-8%;bottom:-18%;width:min(62vw,620px);height:min(62vw,620px);
-  pointer-events:none;opacity:0;z-index:0}
+#gbHero{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:1}
 .hero > *:not(#gbHero){position:relative;z-index:1}
-@media (max-width:760px){ #gbHero{right:-28%;bottom:-10%;width:92vw;height:92vw} }
 
 /* ---- numbers arrive, they do not just appear ---- */
 
@@ -4897,65 +4895,88 @@ tr.ev-row.is-open .ev{display:block}
   'use strict';
   var reduce = function () { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
 
-  /* ---------- hero globe ---------- */
+  /* ---------- hero globe: a camera push, not a backdrop ----------
+     Scroll drives a dolly. The sphere grows, drifts to the middle of the
+     frame and the dots stream outward past the edges, so you travel into
+     it rather than watching it sit there. It is a pure function of hero
+     progress, so scrolling back flies you out again. */
   var hc = document.getElementById('gbHero');
   var hero = document.querySelector('.hero');
   if (hc && hero && hc.getContext && window.__LAND) {
     var g = hc.getContext('2d'), LAND = window.__LAND, R = Math.PI / 180;
-    var spin = 18, tilt = 14, raf = 0, vis = true;
+    var spin = 18, tilt = 14, hRaf = 0, vis = true, lastY = window.pageYOffset, s = 0;
 
-    var io = ('IntersectionObserver' in window)
-      ? new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) loop(); },
-          { rootMargin: '120px' })
-      : null;
-    if (io) io.observe(hero);
+    function clampN(v, a, b) { return v < a ? a : v > b ? b : v; }
+    function smoothstep(a, b, x) { var t = clampN((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
     function paint() {
       var r = hc.getBoundingClientRect();
-      if (!r.width) return;
+      if (!r.width || !r.height) return;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      if (hc.width !== Math.round(r.width * dpr)) {
-        hc.width = Math.round(r.width * dpr); hc.height = Math.round(r.height * dpr);
-      }
+      var W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+      if (hc.width !== W || hc.height !== H) { hc.width = W; hc.height = H; }
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, r.width, r.height);
-      var cx = r.width / 2, cy = r.height / 2, rad = Math.min(r.width, r.height) / 2 - 2;
+
+      /* the dolly: accelerating push-in, drifting to centre frame */
+      var push = s * s;
+      var rad  = Math.min(r.width, r.height) * 0.40 * (1 + push * 3.1);
+      var cx   = r.width  * (0.80 + (0.50 - 0.80) * smoothstep(0, 1, s));
+      var cy   = r.height * (0.66 + (0.50 - 0.66) * smoothstep(0, 1, s));
+
+      /* hold the detail, then dissolve once you are inside it */
+      var fade = 1 - smoothstep(0.62, 1, s);
+      if (fade <= 0.001) return;
+
       var p0 = tilt * R, cp0 = Math.cos(p0), sp0 = Math.sin(p0);
-      for (var i = 0; i < LAND.length; i += 2) {
-        var p = LAND[i] * R, l = (LAND[i + 1] - spin) * R;
-        var cp = Math.cos(p), sp = Math.sin(p), cl = Math.cos(l);
+      var dotR = 1.25 * (1 + push * 1.9);
+      for (var k = 0; k < LAND.length; k += 2) {
+        var ph = LAND[k] * R, l = (LAND[k + 1] - spin) * R;
+        var cp = Math.cos(ph), sp = Math.sin(ph), cl = Math.cos(l);
         var z = sp0 * sp + cp0 * cp * cl;
         if (z <= 0.02) continue;
         var x = cx + rad * cp * Math.sin(l);
         var y = cy - rad * (cp0 * sp - sp0 * cp * cl);
-        g.beginPath(); g.arc(x, y, 1.15, 0, 6.2832);
-        g.fillStyle = 'rgba(28,26,23,' + (0.05 + z * 0.13).toFixed(3) + ')';
+        if (x < -40 || x > r.width + 40 || y < -40 || y > r.height + 40) continue;
+        g.beginPath(); g.arc(x, y, dotR, 0, 6.2832);
+        g.fillStyle = 'rgba(24,22,20,' + ((0.11 + z * 0.34) * fade).toFixed(3) + ')';
         g.fill();
       }
+      /* the rim, so the sphere reads as an object you are entering */
+      g.beginPath(); g.arc(cx, cy, rad, 0, 6.2832);
+      g.strokeStyle = 'rgba(24,22,20,' + (0.10 * fade).toFixed(3) + ')';
+      g.lineWidth = 1; g.stroke();
     }
-    function onScrollHero() {
+
+    function readHero() {
       var r = hero.getBoundingClientRect();
-      var out = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
-      hc.style.opacity = (1 - out).toFixed(3);
-      hc.style.transform = 'translateY(' + (out * -40).toFixed(1) + 'px)';
-      spin += out * 0.0;              // scroll position itself advances it below
+      s = clampN(-r.top / Math.max(1, r.height * 0.92), 0, 1);
     }
-    var lastY = window.pageYOffset;
+
     function loop() {
-      raf = 0;
-      if (!reduce()) spin += 0.045;                       // a slow idle drift
+      hRaf = 0;
+      if (!reduce()) spin += 0.045 + s * 0.85;          /* the push spins it up */
       var dy = window.pageYOffset - lastY; lastY = window.pageYOffset;
-      spin += dy * 0.03;                                  // scrolling turns it
+      spin += dy * 0.03;
       paint();
-      if (vis && !reduce()) raf = requestAnimationFrame(loop);
+      if (vis && !reduce()) hRaf = requestAnimationFrame(loop);
+    }
+    function kickHero() { if (!hRaf && vis) hRaf = requestAnimationFrame(loop); }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        vis = es[0].isIntersecting;
+        if (vis) kickHero();
+      }, { rootMargin: '140px' }).observe(hero);
     }
     window.addEventListener('scroll', function () {
-      onScrollHero();
-      if (reduce()) { var dy2 = window.pageYOffset - lastY; lastY = window.pageYOffset; spin += dy2 * 0.03; paint(); }
-      else if (!raf && vis) raf = requestAnimationFrame(loop);
+      readHero();
+      if (reduce()) { var d2 = window.pageYOffset - lastY; lastY = window.pageYOffset; spin += d2 * 0.03; paint(); }
+      else kickHero();
     }, { passive: true });
-    window.addEventListener('resize', paint, { passive: true });
-    onScrollHero(); paint();
+    window.addEventListener('resize', function () { readHero(); paint(); }, { passive: true });
+
+    readHero(); paint();
     if (!reduce()) loop();
   }
 
