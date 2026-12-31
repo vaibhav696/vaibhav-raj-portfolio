@@ -21,15 +21,15 @@
   --surface:#FFFFFF;
   --ink:#1B1917;
   --ink-2:#4B4643;
-  --muted:#7A726D;
+  --muted:#6E6660;
   --rule:#E8E2DA;
   --rule-2:#F0EBE4;
-  --accent:#EA4E1B;
-  --accent-dark:#C43D10;
+  --accent:#C2400F;
+  --accent-dark:#A5350C;
   --accent-wash:#FFF0E9;
   --clear:#0E7A4E;
   --clear-bg:#E7F5EE;
-  --review:#A9670A;
+  --review:#8F5608;
   --review-bg:#FDF2DF;
   --match:#C0371D;
   --match-bg:#FCEAE6;
@@ -65,7 +65,7 @@ h3{font-size:clamp(1.3rem,2.6vw,1.72rem);letter-spacing:-.024em;line-height:1.14
 h4{font-size:1.06rem;letter-spacing:-.016em;font-weight:700}
 
 .eyebrow{
-  font-family:var(--f-mono);font-size:.71rem;font-weight:500;
+  font-family:var(--f-mono);font-size:.72rem;font-weight:500;
   letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0 0 1.1rem;
 }
 .eyebrow.acc{color:var(--accent)}
@@ -108,13 +108,13 @@ h4{font-size:1.06rem;letter-spacing:-.016em;font-weight:700}
   opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0);
 }
 .menu-hd{
-  font-family:var(--f-mono);font-size:.64rem;font-weight:500;letter-spacing:.13em;
+  font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.13em;
   text-transform:uppercase;color:var(--muted);padding:.5rem .7rem .45rem;
 }
 .mi{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem .7rem;border-radius:var(--r)}
 .mi:hover{background:var(--accent-wash)}
 .mi-n{
-  font-family:var(--f-mono);font-size:.7rem;font-weight:600;color:var(--accent);
+  font-family:var(--f-mono);font-size:.72rem;font-weight:600;color:var(--accent);
   width:1.35rem;flex:none;padding-top:.16rem;
 }
 .mi > span:last-child{display:block;min-width:0}
@@ -239,7 +239,7 @@ section{padding-block:clamp(3.2rem,7vw,5.6rem)}
 .proj-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.4rem;margin-bottom:2.4rem}
 @media (max-width:820px){ .proj-cols{grid-template-columns:1fr;gap:1.8rem} }
 .blk-label{
-  font-family:var(--f-mono);font-size:.71rem;font-weight:600;letter-spacing:.13em;
+  font-family:var(--f-mono);font-size:.72rem;font-weight:600;letter-spacing:.13em;
   text-transform:uppercase;color:var(--accent);margin:0 0 .85rem;
 }
 ul.did{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
@@ -281,7 +281,7 @@ ul.did li b{color:var(--ink);font-weight:700}
 .dot:nth-child(1){background:#F0A8A0} .dot:nth-child(2){background:#F2D08A} .dot:nth-child(3){background:#A9D8B6}
 .shot-url{
   flex:1;margin-left:.5rem;background:#fff;border:1px solid var(--rule);border-radius:100px;
-  padding:.22rem .8rem;font-family:var(--f-mono);font-size:.71rem;color:var(--muted);
+  padding:.22rem .8rem;font-family:var(--f-mono);font-size:.72rem;color:var(--muted);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:420px;
 }
 .app{display:grid;grid-template-columns:186px minmax(0,1fr);min-width:880px;background:#fff}
@@ -298,14 +298,14 @@ ul.did li b{color:var(--ink);font-weight:700}
 .side-nav span.on{background:var(--accent-wash);color:var(--accent);font-weight:700}
 .side-foot{
   margin-top:auto;padding:.7rem .55rem 0;border-top:1px solid var(--rule-2);
-  font-family:var(--f-mono);font-size:.66rem;color:#9A928C;line-height:1.5;
+  font-family:var(--f-mono);font-size:.72rem;color:#6E6660;line-height:1.5;
 }
 .app-main{padding:1.05rem 1.25rem 1.25rem;min-width:0;background:#fff}
 .app-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding-bottom:.9rem;border-bottom:1px solid var(--rule-2)}
-.app-kick{font-family:var(--f-mono);font-size:.67rem;letter-spacing:.09em;color:#9A928C;text-transform:uppercase}
+.app-kick{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.09em;color:#6E6660;text-transform:uppercase}
 .app-title{font-size:1.02rem;font-weight:800;letter-spacing:-.022em;margin-top:.25rem;color:var(--ink)}
 .app-sub{font-size:.76rem;color:var(--muted);margin-top:.2rem}
-.app-meta{font-family:var(--f-mono);font-size:.69rem;color:var(--muted);text-align:right;white-space:nowrap;padding-top:.3rem}
+.app-meta{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);text-align:right;white-space:nowrap;padding-top:.3rem}
 .app-meta b{color:var(--ink);font-weight:600}
 
 .banner{
@@ -317,24 +317,24 @@ ul.did li b{color:var(--ink);font-weight:700}
   display:grid;place-items:center;font-size:.76rem;font-weight:800;
 }
 .banner-txt{font-size:.82rem;font-weight:600;color:#7A4B05}
-.banner-txt span{font-weight:400;color:#96693A}
+.banner-txt span{font-weight:400;color:#7A4B05}
 .segbar{display:flex;gap:2px;margin-left:auto;flex:none}
 .segbar i{width:7px;height:16px;border-radius:2px;background:var(--clear);display:block;opacity:.85}
 .segbar i.r{background:var(--review)}
 
 .tbl{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.79rem}
 .tbl th{
-  text-align:left;font-family:var(--f-mono);font-size:.64rem;font-weight:500;letter-spacing:.1em;
-  text-transform:uppercase;color:#9A928C;padding:0 .7rem .5rem 0;border-bottom:1px solid var(--rule);font-weight:500;
+  text-align:left;font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:#6E6660;padding:0 .7rem .5rem 0;border-bottom:1px solid var(--rule);font-weight:500;
 }
 .tbl td{padding:.52rem .7rem .52rem 0;border-bottom:1px solid var(--rule-2);vertical-align:middle;color:var(--ink-2)}
 .tbl td.ag{font-weight:700;color:var(--ink);white-space:nowrap}
-.tbl td.dis{color:#9A928C;font-size:.74rem;white-space:nowrap}
+.tbl td.dis{color:#6E6660;font-size:.74rem;white-space:nowrap}
 .tbl td.mono{font-family:var(--f-mono);font-size:.74rem}
 .tbl tr:last-child td{border-bottom:0}
-.tbl .more td{color:#9A928C;font-size:.74rem;padding-top:.7rem}
+.tbl .more td{color:#6E6660;font-size:.74rem;padding-top:.7rem}
 .v{
-  display:inline-flex;align-items:center;gap:.32rem;font-size:.66rem;font-weight:700;
+  display:inline-flex;align-items:center;gap:.32rem;font-size:.72rem;font-weight:700;
   letter-spacing:.07em;text-transform:uppercase;padding:.2rem .5rem;border-radius:100px;white-space:nowrap;
 }
 .v i{width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
@@ -348,36 +348,36 @@ ul.did li b{color:var(--ink);font-weight:700}
   display:flex;align-items:center;gap:.7rem;margin-top:1rem;padding:.6rem .85rem;
   background:var(--blue-bg);border-radius:var(--r);font-size:.78rem;color:#254E9B;font-weight:600;
 }
-.derive span{font-weight:400;color:#4B6FAF}
+.derive span{font-weight:400;color:#2B5CB8}
 .ag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:.9rem}
 .ag-card{border:1px solid var(--rule);border-radius:var(--r);padding:.7rem .8rem;background:#fff}
 .ag-name{font-size:.78rem;font-weight:700;color:var(--ink);line-height:1.25}
-.ag-form{font-family:var(--f-mono);font-size:.66rem;color:#9A928C;margin-top:.22rem}
+.ag-form{font-family:var(--f-mono);font-size:.72rem;color:#6E6660;margin-top:.22rem}
 .ag-foot{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-top:.6rem}
-.ag-time{font-family:var(--f-mono);font-size:.64rem;color:#9A928C}
+.ag-time{font-family:var(--f-mono);font-size:.72rem;color:#6E6660}
 
 /* doc gen split */
 .split{display:grid;grid-template-columns:168px minmax(0,1fr);gap:0;margin-top:.9rem;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
 .split-l{background:#FAF8F5;border-right:1px solid var(--rule);padding:.6rem}
 .split-l b{
-  display:block;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
-  color:#9A928C;padding:.2rem .45rem .5rem;font-weight:500;
+  display:block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:#6E6660;padding:.2rem .45rem .5rem;font-weight:500;
 }
 .split-l span{display:block;font-size:.76rem;padding:.36rem .45rem;border-radius:var(--r-sm);color:#6E655F}
 .split-l span.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:var(--shadow-sm)}
 .split-r{padding:.8rem .9rem;min-width:0}
 .fld{display:grid;grid-template-columns:minmax(0,118px) minmax(0,1fr) auto;gap:.7rem;align-items:center;padding:.36rem 0;border-bottom:1px solid var(--rule-2)}
 .fld:last-child{border-bottom:0}
-.fld-k{font-family:var(--f-mono);font-size:.67rem;color:#9A928C;text-transform:uppercase;letter-spacing:.05em}
+.fld-k{font-family:var(--f-mono);font-size:.72rem;color:#6E6660;text-transform:uppercase;letter-spacing:.05em}
 .fld-v{font-size:.78rem;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.conf{font-family:var(--f-mono);font-size:.66rem;color:var(--clear);font-weight:600;white-space:nowrap}
+.conf{font-family:var(--f-mono);font-size:.72rem;color:var(--clear);font-weight:600;white-space:nowrap}
 .conf.low{color:var(--review)}
 .src{
   margin-top:.75rem;padding-top:.65rem;border-top:1px solid var(--rule);
   display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;
 }
-.src b{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:#9A928C;font-weight:500}
-.src span{font-size:.7rem;background:#F4F1EC;border-radius:var(--r-sm);padding:.16rem .45rem;color:#6E655F;font-family:var(--f-mono)}
+.src b{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#6E6660;font-weight:500}
+.src span{font-size:.72rem;background:#F4F1EC;border-radius:var(--r-sm);padding:.16rem .45rem;color:#6E655F;font-family:var(--f-mono)}
 
 .shot-cap{
   display:flex;gap:.6rem;align-items:flex-start;margin-top:.9rem;
@@ -385,7 +385,7 @@ ul.did li b{color:var(--ink);font-weight:700}
 }
 .shot-cap i{
   width:15px;height:15px;border-radius:50%;border:1.5px solid var(--muted);flex:none;margin-top:.24rem;
-  display:grid;place-items:center;font-size:.62rem;font-style:normal;font-weight:700;
+  display:grid;place-items:center;font-size:.72rem;font-style:normal;font-weight:700;
 }
 
 /* ---------- also shipped ---------- */
@@ -463,7 +463,7 @@ footer{
 .ux-step:hover{background:var(--bg)}
 .ux-step[aria-current="true"]{background:var(--accent-wash)}
 .ux-step:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.ux-sn{font-family:var(--f-mono);font-size:.7rem;color:var(--muted);padding-top:.2rem;letter-spacing:.04em;flex:none}
+.ux-sn{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);padding-top:.2rem;letter-spacing:.04em;flex:none}
 .ux-step[aria-current="true"] .ux-sn{color:var(--accent)}
 .ux-st{font-size:.92rem;font-weight:600;color:var(--ink-2);line-height:1.35}
 .ux-step[aria-current="true"] .ux-st{color:var(--accent-dark)}
@@ -490,8 +490,8 @@ footer{
 .ux-art{background:var(--bg-ink);border-radius:var(--r);padding:1.05rem 1.2rem;margin-bottom:1.6rem;overflow-x:auto}
 .ux-art .blk-label{color:#8E857E;margin:0 0 .6rem}
 .ux-art pre{margin:0;font-family:var(--f-mono);font-size:.78rem;line-height:1.75;color:#E6DFD8;white-space:pre}
-.ux-art .hl{color:var(--accent)}
-.ux-art .dim{color:#6F6862}
+.ux-art .hl{color:#FF8A5C}
+.ux-art .dim{color:#A49C95}
 
 @media (max-width:860px){
   .ux{grid-template-columns:1fr;gap:1.6rem}
@@ -535,11 +535,11 @@ footer{
 .fc-bar.over{background:var(--match-bg);border-color:#F3C9BF}
 .fc-cap{position:absolute;left:0;right:0;border-top:2px dashed #B6ADA6;pointer-events:none}
 .fc-cap span{
-  position:absolute;right:0;top:-.95rem;font-family:var(--f-mono);font-size:.6rem;
+  position:absolute;right:0;top:-.95rem;font-family:var(--f-mono);font-size:.72rem;
   color:var(--muted);background:#fff;padding:0 .3rem;letter-spacing:.04em;
 }
 .fc-x{display:flex;gap:5px;margin-top:.45rem}
-.fc-x span{flex:1;text-align:center;font-family:var(--f-mono);font-size:.59rem;color:#9A928C;min-width:0}
+.fc-x span{flex:1;text-align:center;font-family:var(--f-mono);font-size:.72rem;color:#6E6660;min-width:0}
 .fc-x span.mark{color:var(--review);font-weight:600}
 
 /* ---------- cycle strip + tail histogram (project 05 snapshot) ---------- */
@@ -550,21 +550,21 @@ footer{
 }
 .cyc div.done{background:var(--clear-bg);border-color:#CDE6D9}
 .cyc div.now{background:var(--accent-wash);border-color:#F6CDB9}
-.cyc b{display:block;font-family:var(--f-mono);font-size:.62rem;color:#7A726D;letter-spacing:.06em}
-.cyc span{display:block;font-size:.7rem;font-weight:700;color:var(--ink);margin-top:.12rem;white-space:nowrap}
+.cyc b{display:block;font-family:var(--f-mono);font-size:.72rem;color:#6E6660;letter-spacing:.06em}
+.cyc span{display:block;font-size:.72rem;font-weight:700;color:var(--ink);margin-top:.12rem;white-space:nowrap}
 .cyc div.done span{color:var(--clear)}
 .cyc div.now span{color:var(--accent)}
 
 .kpi{display:flex;gap:2rem;flex-wrap:wrap;margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--rule-2)}
 .kpi div{min-width:0}
 .kpi b{display:block;font-size:1.12rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
-.kpi span{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#9A928C}
+.kpi span{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#6E6660}
 
 .tail{display:flex;align-items:flex-end;gap:2px;height:66px;margin-top:.5rem}
 .tail i{flex:1;display:block;border-radius:2px 2px 0 0;background:#DCE6F7;min-width:0}
 .tail i.warn{background:#F4DFB4}
 .tail i.bad{background:#EFC3B7}
-.tail-note{display:flex;justify-content:space-between;margin-top:.35rem;font-family:var(--f-mono);font-size:.59rem;color:#9A928C}
+.tail-note{display:flex;justify-content:space-between;margin-top:.35rem;font-family:var(--f-mono);font-size:.72rem;color:#6E6660}
 
 /* ---------- hero entrance ---------- */
 @media (prefers-reduced-motion: no-preference){
@@ -611,8 +611,8 @@ footer{
   background:#FCFAF7;
 }
 .sc-l{
-  font-family:var(--f-mono);font-size:.63rem;font-weight:500;letter-spacing:.11em;
-  text-transform:uppercase;color:#9A928C;margin-right:.1rem;
+  font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.11em;
+  text-transform:uppercase;color:#6E6660;margin-right:.1rem;
 }
 .sc-btn{
   appearance:none;display:inline-flex;align-items:center;gap:.42rem;
@@ -647,14 +647,14 @@ footer{
 .sc-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 
 .sc-chip{
-  appearance:none;cursor:pointer;font-family:var(--f);font-size:.7rem;font-weight:700;
+  appearance:none;cursor:pointer;font-family:var(--f);font-size:.72rem;font-weight:700;
   letter-spacing:.03em;padding:.26rem .62rem;border-radius:100px;
   border:1px solid var(--rule);background:#fff;color:#6E655F;white-space:nowrap;
   display:inline-flex;align-items:center;gap:.35rem;
   transition:background .15s,color .15s,border-color .15s;
 }
 .sc-chip:hover{border-color:var(--ink);color:var(--ink)}
-.sc-chip b{font-family:var(--f-mono);font-size:.66rem;font-weight:600;opacity:.72}
+.sc-chip b{font-family:var(--f-mono);font-size:.72rem;font-weight:600;opacity:.72}
 .sc-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .sc-chip[aria-pressed="true"] b{opacity:.78}
 .sc-chip.k-clear[aria-pressed="true"]{background:var(--clear);border-color:var(--clear)}
@@ -682,7 +682,7 @@ footer{
 /* the "this one moves" badge, so a reader knows to touch it */
 .live-badge{
   display:inline-flex;align-items:center;gap:.4rem;margin-left:auto;flex:none;
-  font-family:var(--f-mono);font-size:.62rem;font-weight:500;letter-spacing:.1em;
+  font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.1em;
   text-transform:uppercase;color:var(--accent);
 }
 .live-badge i{
@@ -745,11 +745,11 @@ tr.ev-row > td{padding:0!important;border-bottom:1px solid var(--rule-2)!importa
 .ev{display:none;padding:.85rem 1rem .95rem 1.1rem}
 tr.ev-row.is-open .ev{display:block}
 .ev-hd{
-  font-family:var(--f-mono);font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;
-  color:#9A928C;margin-bottom:.55rem;
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;
+  color:#6E6660;margin-bottom:.55rem;
 }
 .ev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:.5rem .9rem}
-.ev-k{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.07em;text-transform:uppercase;color:#9A928C}
+.ev-k{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#6E6660}
 .ev-v{font-size:.76rem;font-weight:600;color:var(--ink);margin-top:.1rem;line-height:1.4}
 .ev-v.mono{font-family:var(--f-mono);font-weight:500;font-size:.73rem}
 .ev-note{
@@ -770,16 +770,16 @@ tr.ev-row.is-open .ev{display:block}
 }
 .map-hd{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.7rem}
 .map-hd b{font-size:.82rem;font-weight:700;color:var(--ink)}
-.map-hd span{font-family:var(--f-mono);font-size:.68rem;color:var(--muted)}
+.map-hd span{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
 .map-fields{display:flex;flex-wrap:wrap;gap:.3rem}
 .ff{
-  font-family:var(--f-mono);font-size:.64rem;padding:.2rem .5rem;border-radius:var(--r-sm);
-  background:#F1EDE7;color:#7A726D;border:1px solid transparent;white-space:nowrap;
+  font-family:var(--f-mono);font-size:.72rem;padding:.2rem .5rem;border-radius:var(--r-sm);
+  background:#F1EDE7;color:#6E6660;border:1px solid transparent;white-space:nowrap;
 }
 @media (prefers-reduced-motion: no-preference){ .ff{transition:background .18s ease,color .18s ease,border-color .18s ease} }
 .ff.derived{background:var(--clear-bg);color:#0B6A44;border-color:#CDE6D9}
 .ff.own{background:var(--review-bg);color:#7A4B05;border-color:#F0DCB4}
-.map-key{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.7rem;font-size:.68rem;color:var(--muted)}
+.map-key{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.7rem;font-size:.72rem;color:var(--muted)}
 .map-key span{display:inline-flex;align-items:center;gap:.3rem}
 .map-key i{width:8px;height:8px;border-radius:2px;display:block;flex:none}
 .map-key i.d{background:var(--clear-bg);border:1px solid #CDE6D9}
@@ -809,7 +809,7 @@ tr.ev-row.is-open .ev{display:block}
   font-size:.72rem;color:var(--ink-2);line-height:1.5;
 }
 .fld.is-open .fld-src{display:block}
-.fld-src b{font-family:var(--f-mono);font-size:.66rem;color:var(--accent);font-weight:600}
+.fld-src b{font-family:var(--f-mono);font-size:.72rem;color:var(--accent);font-weight:600}
 .src span.hot{background:var(--accent-wash);color:var(--accent);font-weight:600}
 .thr-note{font-size:.72rem;color:var(--muted);margin-left:.1rem}
 .thr-note b{color:var(--ink);font-family:var(--f-mono);font-weight:600}
@@ -867,13 +867,13 @@ tr.ev-row.is-open .ev{display:block}
 }
 .cmdk-input::placeholder{color:#A79E97}
 .cmdk-esc{
-  font-family:var(--f-mono);font-size:.64rem;color:var(--muted);border:1px solid var(--rule);
+  font-family:var(--f-mono);font-size:.72rem;color:var(--muted);border:1px solid var(--rule);
   border-radius:var(--r-sm);padding:.16rem .4rem;flex:none;
 }
 .cmdk-list{overflow-y:auto;padding:.4rem;min-height:0}
 .cmdk-gh{
-  font-family:var(--f-mono);font-size:.6rem;font-weight:500;letter-spacing:.12em;
-  text-transform:uppercase;color:#9A928C;padding:.6rem .7rem .35rem;
+  font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;color:#6E6660;padding:.6rem .7rem .35rem;
 }
 .cmdk-item{
   display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;
@@ -882,7 +882,7 @@ tr.ev-row.is-open .ev{display:block}
 }
 .cmdk-item[aria-selected="true"]{background:var(--accent-wash)}
 .cmdk-n{
-  font-family:var(--f-mono);font-size:.68rem;font-weight:600;color:var(--accent);
+  font-family:var(--f-mono);font-size:.72rem;font-weight:600;color:var(--accent);
   width:1.6rem;flex:none;
 }
 .cmdk-t{display:block;font-size:.9rem;font-weight:700;letter-spacing:-.014em;color:var(--ink);line-height:1.3}
@@ -890,10 +890,10 @@ tr.ev-row.is-open .ev{display:block}
 .cmdk-empty{padding:1.4rem .8rem;text-align:center;color:var(--muted);font-size:.88rem}
 .cmdk-foot{
   display:flex;gap:1rem;flex-wrap:wrap;padding:.55rem .95rem;border-top:1px solid var(--rule-2);
-  background:#FCFAF7;font-family:var(--f-mono);font-size:.63rem;color:var(--muted);
+  background:#FCFAF7;font-family:var(--f-mono);font-size:.72rem;color:var(--muted);
 }
 .cmdk-foot kbd{
-  font-family:var(--f-mono);font-size:.63rem;background:#fff;border:1px solid var(--rule);
+  font-family:var(--f-mono);font-size:.72rem;background:#fff;border:1px solid var(--rule);
   border-radius:4px;padding:.04rem .3rem;color:var(--ink-2);
 }
 
@@ -901,7 +901,7 @@ tr.ev-row.is-open .ev{display:block}
 .kbd-hint{
   display:none;align-items:center;gap:.4rem;appearance:none;cursor:pointer;
   background:transparent;border:1px solid var(--rule);border-radius:100px;
-  padding:.3rem .62rem;font-family:var(--f-mono);font-size:.68rem;color:var(--muted);
+  padding:.3rem .62rem;font-family:var(--f-mono);font-size:.72rem;color:var(--muted);
   transition:border-color .15s,color .15s;
 }
 .kbd-hint:hover{border-color:var(--ink);color:var(--ink)}
@@ -910,7 +910,7 @@ tr.ev-row.is-open .ev{display:block}
 /* ---------- copy-to-clipboard + toast ---------- */
 .crow button.cp{
   appearance:none;cursor:pointer;background:transparent;border:0;padding:0 0 0 .1rem;
-  font-family:var(--f-mono);font-size:.7rem;color:#8E857E;
+  font-family:var(--f-mono);font-size:.72rem;color:#8E857E;
   transition:color .15s ease;
 }
 .crow button.cp:hover{color:#fff}
@@ -1026,7 +1026,7 @@ tr.ev-row.is-open .ev{display:block}
 .ask-row.me{justify-content:flex-end}
 .ask-dot{
   width:22px;height:22px;flex:none;border-radius:6px;background:var(--accent);color:#fff;
-  display:grid;place-items:center;font-size:.58rem;font-weight:800;letter-spacing:-.01em;margin-top:.1rem;
+  display:grid;place-items:center;font-size:.72rem;font-weight:800;letter-spacing:-.01em;margin-top:.1rem;
 }
 .ask-b{
   border-radius:var(--r-lg);padding:.68rem .85rem;font-size:.88rem;line-height:1.56;
@@ -1040,7 +1040,7 @@ tr.ev-row.is-open .ev{display:block}
 .ask-b .mono{font-family:var(--f-mono);font-size:.82em}
 .ask-jump{
   display:inline-flex;align-items:center;gap:.3rem;margin-top:.55rem;
-  font-family:var(--f-mono);font-size:.69rem;font-weight:500;letter-spacing:.04em;
+  font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.04em;
   color:var(--accent);border-bottom:1px solid currentColor;padding-bottom:1px;cursor:pointer;
   background:none;border-left:0;border-right:0;border-top:0;appearance:none;font-family:var(--f-mono);
 }
@@ -1086,7 +1086,7 @@ tr.ev-row.is-open .ev{display:block}
 
 .ask-foot{
   padding:.5rem 1rem .72rem;border-top:1px solid var(--rule-2);background:#FCFAF7;
-  font-size:.7rem;color:var(--muted);line-height:1.45;
+  font-size:.72rem;color:var(--muted);line-height:1.45;
 }
 .ask-foot a{color:var(--accent);border-bottom:1px solid currentColor}
 
@@ -1100,9 +1100,129 @@ tr.ev-row.is-open .ev{display:block}
 @media (max-height:460px){ .ask-launch{display:none} }
 
 .ask-foot{margin:0}
+
+/* ---- a11y: skip link ---- */
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--ink);color:var(--bg);
+  padding:.7rem 1.1rem;border-radius:0 0 var(--r) 0;font-weight:700;font-size:.95rem}
+.skip:focus{left:0}
+.prin h3,.employer h3{font-size:1.06rem;letter-spacing:-.016em;font-weight:700}
+.prin h3{margin-bottom:.5rem;line-height:1.3}
+.employer h3{margin:0}
+
+
+/* ---- work index: the recruiter's first screen ---- */
+.idx-wrap{padding-block:0 clamp(1.6rem,4vw,2.6rem)}
+.idx{border:1px solid var(--rule);border-radius:var(--r-lg);background:var(--surface);
+  box-shadow:var(--shadow-sm);overflow:hidden}
+.idx-hd{font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--muted);padding:.85rem 1.1rem;margin:0;
+  border-bottom:1px solid var(--rule-2);background:var(--bg)}
+.idx-row{display:grid;grid-template-columns:auto minmax(11rem,auto) minmax(0,1fr) auto auto;
+  gap:.9rem;align-items:center;padding:.85rem 1.1rem;border-top:1px solid var(--rule-2);
+  color:inherit;text-decoration:none}
+.idx-row:first-of-type{border-top:0}
+.idx-n{font-family:var(--f-mono);font-size:.76rem;font-weight:600;color:var(--accent)}
+.idx-t{font-weight:700;letter-spacing:-.012em;font-size:1rem}
+.idx-d{color:var(--ink-2);font-size:.93rem;min-width:0}
+.idx-go{color:var(--muted);font-size:1rem;transform:translateX(0)}
+@media (prefers-reduced-motion:no-preference){
+  .idx-row{transition:background .14s ease}
+  .idx-go{transition:transform .16s var(--ease),color .16s ease}
+}
+.idx-row:hover{background:var(--accent-wash)}
+.idx-row:hover .idx-go{transform:translateX(4px);color:var(--accent)}
+.idx-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (max-width:760px){
+  .idx-row{grid-template-columns:auto minmax(0,1fr) auto;gap:.5rem .7rem}
+  .idx-d{grid-column:2 / -1;font-size:.88rem}
+  .idx-go{display:none}
+}
+
+
+/* ---- disclosure first, demo second, compact until asked for ---- */
+.shot-cap{display:flex;gap:.65rem;align-items:flex-start;margin:0 0 .85rem;max-width:none;
+  background:var(--accent-wash);border:1px solid #F0D3C5;border-radius:var(--r);
+  padding:.7rem .9rem;font-size:.88rem;line-height:1.5;color:var(--ink-2)}
+.shot-cap i{width:17px;height:17px;border-radius:50%;background:var(--accent);color:#fff;
+  border:0;flex:none;margin-top:.1rem;display:grid;place-items:center;
+  font-size:.72rem;font-style:normal;font-weight:700}
+.shot-cap b{color:var(--ink);font-weight:700}
+.shot-clip{position:relative}
+.shot-wrap.clamped .shot-clip{max-height:300px;overflow:hidden}
+.shot-wrap.clamped .shot-clip::after{content:"";position:absolute;left:0;right:0;bottom:0;
+  height:170px;background:linear-gradient(to bottom,rgba(255,253,249,0) 0%,var(--bg) 88%);
+  pointer-events:none;border-radius:0 0 var(--r-lg) var(--r-lg)}
+.shot-toggle{display:inline-flex;align-items:center;gap:.5rem;margin-top:.9rem;
+  font-family:var(--f);font-size:.92rem;font-weight:700;color:var(--ink);
+  background:var(--surface);border:1.5px solid var(--rule);border-radius:var(--r);
+  padding:.6rem 1rem;cursor:pointer}
+.shot-toggle:hover{border-color:var(--ink)}
+.shot-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.st-ic{width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);
+  transform:rotate(45deg);margin-top:-4px}
+.shot-toggle[aria-expanded="true"] .st-ic{transform:rotate(225deg);margin-top:2px}
+@media (prefers-reduced-motion:no-preference){ .st-ic{transition:transform .2s var(--ease)} }
+
+
+/* ================= make the call ================= */
+.calls{display:grid;gap:1.2rem}
+.call{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg);
+  padding:clamp(1.3rem,3vw,1.9rem);box-shadow:var(--shadow-sm)}
+.call-top{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}
+.call-n{font-family:var(--f-mono);font-size:.76rem;font-weight:600;color:var(--accent);
+  background:var(--accent-wash);padding:.2rem .5rem;border-radius:var(--r-sm)}
+.call-src{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.call-q{font-size:clamp(1.15rem,2.2vw,1.42rem);font-weight:800;letter-spacing:-.018em;line-height:1.22;margin:0 0 .5rem}
+.call-ctx{color:var(--ink-2);font-size:1rem;margin:0 0 1.1rem;max-width:62ch}
+.call-opts{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media (max-width:720px){ .call-opts{grid-template-columns:1fr} }
+.call-opt{display:flex;gap:.7rem;align-items:flex-start;text-align:left;cursor:pointer;
+  background:var(--bg);border:1.5px solid var(--rule);border-radius:var(--r);
+  padding:.9rem 1rem;font-family:var(--f);font-size:.95rem;line-height:1.45;color:var(--ink-2)}
+.call-opt:hover{border-color:var(--accent);background:var(--accent-wash)}
+.call-opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.co-k{font-family:var(--f-mono);font-size:.78rem;font-weight:700;color:var(--accent);
+  border:1.5px solid currentColor;border-radius:var(--r-sm);padding:.05rem .4rem;flex:none;margin-top:.1rem}
+.call.done .call-opt{cursor:default;opacity:.6}
+.call.done .call-opt:hover{border-color:var(--rule);background:var(--bg)}
+.call.done .call-opt.is-mine{opacity:1;border-color:var(--accent);background:var(--accent-wash)}
+.call.done .call-opt.is-yours{opacity:1;border-style:dashed;border-color:var(--ink-2)}
+.call.done .call-opt.is-mine.is-yours{border-style:solid}
+.call-rev{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid var(--rule-2)}
+.call-pick{font-size:1rem;margin:0 0 .9rem}
+.call-pick b{color:var(--accent)}
+.call-match{color:var(--muted)}
+.call-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+@media (max-width:720px){ .call-cols{grid-template-columns:1fr;gap:1rem} }
+.call-cols p:not(.blk-label){color:var(--ink-2);font-size:.97rem;margin:0;line-height:1.55}
+.call-cost{margin:1.1rem 0 0;padding:.85rem 1rem;background:var(--bg-warm);border-radius:var(--r);
+  font-size:.95rem;color:var(--ink-2);line-height:1.5}
+.call-cost b{color:var(--ink)}
+.call-score{margin-top:1.4rem;text-align:center;font-family:var(--f-mono);font-size:.86rem;color:var(--muted)}
+.call-score b{color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  .call-opt{transition:border-color .15s ease,background .15s ease,opacity .2s ease}
+}
+
+
+@media (min-width:900px){
+  .calls{grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start}
+  .calls .call-cols{grid-template-columns:1fr;gap:.9rem}
+  .calls .call-opts{grid-template-columns:1fr}
+}
+
+
+@media (max-width:760px){
+  .shot-wrap.clamped .shot-clip{max-height:220px}
+  .shot-wrap.clamped .shot-clip::after{height:120px}
+  .call{padding:1.1rem}
+  .call-ctx{margin-bottom:.85rem}
+}
 </style>
 </head>
 <body>
+
+<a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav">
   <div class="nav-in">
@@ -1122,6 +1242,8 @@ tr.ev-row.is-open .ev{display:block}
           <a class="mi" href="#p5"><span class="mi-n">05</span><span><span class="mi-t">UPI payments infrastructure</span><span class="mi-s">32M transactions a day</span></span></a>
         </div>
       </div>
+
+      <div class="nav-item"><a href="#calls">Make the call</a></div>
 
       <div class="nav-item">
         <a href="#how">How I work <i class="caret"></i></a>
@@ -1146,6 +1268,8 @@ tr.ev-row.is-open .ev{display:block}
   <div class="nav-prog" id="navProg" aria-hidden="true"></div>
 </nav>
 
+<main id="main">
+
 <header class="hero wrap" id="top">
   <p class="eyebrow hero-in" style="--d:.05s">Product Manager · Kale Logistics · Mumbai</p>
   <h1 class="hero-in" style="--d:.13s">I build AI products for global trade.</h1>
@@ -1161,13 +1285,54 @@ tr.ev-row.is-open .ev{display:block}
   </div>
 </header>
 
+<div class="wrap idx-wrap">
+  <nav class="idx reveal" aria-label="Selected work, in brief">
+    <p class="idx-hd">Five things I've shipped &mdash; jump to any of them</p>
+      <a class="idx-row" href="#p1">
+        <span class="idx-n">01</span>
+        <span class="idx-t">Trade Compliance Engine</span>
+        <span class="idx-d">21 agents screening 85+ sanctions lists &mdash; a verdict before the border</span>
+        <span class="chip chip-build">In build</span>
+        <span class="idx-go" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="idx-row" href="#p2">
+        <span class="idx-n">02</span>
+        <span class="idx-t">Maritime Single Window</span>
+        <span class="idx-d">One vessel-call model, six agency formats derived from it</span>
+        <span class="chip chip-live">Live &middot; 20 ports</span>
+        <span class="idx-go" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="idx-row" href="#p3">
+        <span class="idx-n">03</span>
+        <span class="idx-t">AI Document Generation</span>
+        <span class="idx-d">30 minutes to under 2 &mdash; ~200 documents a day</span>
+        <span class="chip chip-live">Live</span>
+        <span class="idx-go" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="idx-row" href="#p4">
+        <span class="idx-n">04</span>
+        <span class="idx-t">Also shipped at Kale</span>
+        <span class="idx-d">Support assistant, cargo forecasting, payments &amp; invoicing</span>
+        <span class="chip chip-live">Live</span>
+        <span class="idx-go" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="idx-row" href="#p5">
+        <span class="idx-n">05</span>
+        <span class="idx-t">UPI payments infrastructure</span>
+        <span class="idx-d">32M transactions a day across 8 NPCI settlement cycles</span>
+        <span class="chip ">Mindgate</span>
+        <span class="idx-go" aria-hidden="true">&rarr;</span>
+      </a>
+  </nav>
+</div>
+
 <!-- ================= ABOUT ================= -->
 <section id="about" class="sec-warm">
   <div class="wrap">
     <div class="about-grid">
 
       <div>
-        <p class="eyebrow acc">Who I am</p>
+        <h2 class="eyebrow acc">Who I am</h2>
         <div class="who">
           <div class="avatar">
             <!-- Swap in a photo: <img src="me.jpg" alt="Vaibhav Raj"> -->
@@ -1205,7 +1370,7 @@ tr.ev-row.is-open .ev{display:block}
           <div class="employer-top">
             <div class="emp-logo emp-k">KL</div>
             <div>
-              <h4>Kale Logistics Solutions</h4>
+              <h3>Kale Logistics Solutions</h3>
               <div class="sub">NOV 2024 — PRESENT · MUMBAI</div>
             </div>
           </div>
@@ -1304,7 +1469,12 @@ tr.ev-row.is-open .ev{display:block}
         </div>
       </div>
 
-      <div class="shot-wrap reveal-shot">
+      <div class="shot-wrap clamped reveal-shot">
+        <p class="shot-cap"><i>i</i><span><b>Interactive recreation.</b> — the production system sits behind customer
+        login, so this is rebuilt from the real agent set, verdict model and report structure. Replay the run,
+        filter by verdict, or open any agent to see the evidence it retains. The 18.4s clock is played back
+        faster than real time.</span></p>
+        <div class="shot-clip" id="clip1">
         <div class="shot">
           <div class="shot-bar">
             <span class="dot"></span><span class="dot"></span><span class="dot"></span>
@@ -1619,10 +1789,10 @@ tr.ev-row.is-open .ev{display:block}
             </div>
           </div>
         </div>
-        <p class="shot-cap"><i>i</i><span>Interactive recreation — the production system sits behind customer
-        login, so this is rebuilt from the real agent set, verdict model and report structure. Replay the run,
-        filter by verdict, or open any agent to see the evidence it retains. The 18.4s clock is played back
-        faster than real time.</span></p>
+        </div>
+        <button class="shot-toggle" type="button" aria-expanded="false" aria-controls="clip1"><span class="st-txt">Try the demo</span><span class="st-ic" aria-hidden="true"></span></button>
+
+        
       </div>
 
       <div class="callout reveal">
@@ -1685,7 +1855,12 @@ tr.ev-row.is-open .ev{display:block}
         </div>
       </div>
 
-      <div class="shot-wrap reveal-shot">
+      <div class="shot-wrap clamped reveal-shot">
+        <p class="shot-cap"><i>i</i><span><b>Interactive recreation.</b> rebuilt from the real agency set and form
+        types for a Port Klang vessel call. Click an agency to see which fields its form derives from the
+        canonical model and which it has to capture on its own &mdash; that ratio is the derivation coverage
+        the roadmap actually ran on. Live instances sit behind port authority login.</span></p>
+        <div class="shot-clip" id="clip2">
         <div class="shot">
           <div class="shot-bar">
             <span class="dot"></span><span class="dot"></span><span class="dot"></span>
@@ -1788,10 +1963,10 @@ tr.ev-row.is-open .ev{display:block}
             </div>
           </div>
         </div>
-        <p class="shot-cap"><i>i</i><span>Interactive recreation, rebuilt from the real agency set and form
-        types for a Port Klang vessel call. Click an agency to see which fields its form derives from the
-        canonical model and which it has to capture on its own &mdash; that ratio is the derivation coverage
-        the roadmap actually ran on. Live instances sit behind port authority login.</span></p>
+        </div>
+        <button class="shot-toggle" type="button" aria-expanded="false" aria-controls="clip2"><span class="st-txt">Try the demo</span><span class="st-ic" aria-hidden="true"></span></button>
+
+        
       </div>
 
       <div class="callout reveal">
@@ -1852,7 +2027,13 @@ tr.ev-row.is-open .ev{display:block}
         </div>
       </div>
 
-      <div class="shot-wrap reveal-shot">
+      <div class="shot-wrap clamped reveal-shot">
+        <p class="shot-cap"><i>i</i><span><b>Interactive recreation.</b> using representative shipment data. Per-field
+        confidence and source attribution are the parts that mattered most — they're what make a draft
+        reviewable instead of a black box. Switch document type, open a field to see where its value came from,
+        or drag the review threshold: that one number is the whole argument about what &ldquo;wrong&rdquo;
+        costs.</span></p>
+        <div class="shot-clip" id="clip3">
         <div class="shot">
           <div class="shot-bar">
             <span class="dot"></span><span class="dot"></span><span class="dot"></span>
@@ -1906,11 +2087,10 @@ tr.ev-row.is-open .ev{display:block}
             </div>
           </div>
         </div>
-        <p class="shot-cap"><i>i</i><span>Interactive recreation using representative shipment data. Per-field
-        confidence and source attribution are the parts that mattered most — they're what make a draft
-        reviewable instead of a black box. Switch document type, open a field to see where its value came from,
-        or drag the review threshold: that one number is the whole argument about what &ldquo;wrong&rdquo;
-        costs.</span></p>
+        </div>
+        <button class="shot-toggle" type="button" aria-expanded="false" aria-controls="clip3"><span class="st-txt">Try the demo</span><span class="st-ic" aria-hidden="true"></span></button>
+
+        
       </div>
     </article>
 
@@ -1949,7 +2129,12 @@ tr.ev-row.is-open .ev{display:block}
         </div>
       </div>
 
-      <div class="shot-wrap reveal-shot">
+      <div class="shot-wrap clamped reveal-shot">
+        <p class="shot-cap"><i>i</i><span><b>Interactive recreation.</b> with representative volumes. Drop the horizon
+        to 3 days: the confidence band tightens to ±4% and the breach vanishes from view entirely. That is
+        the whole product decision — a wider horizon on a rougher number beats a tight number that lands too
+        late to act on.</span></p>
+        <div class="shot-clip" id="clip4">
         <div class="shot">
           <div class="shot-bar">
             <span class="dot"></span><span class="dot"></span><span class="dot"></span>
@@ -2025,10 +2210,10 @@ tr.ev-row.is-open .ev{display:block}
             </div>
           </div>
         </div>
-        <p class="shot-cap"><i>i</i><span>Interactive recreation with representative volumes. Drop the horizon
-        to 3 days: the confidence band tightens to ±4% and the breach vanishes from view entirely. That is
-        the whole product decision — a wider horizon on a rougher number beats a tight number that lands too
-        late to act on.</span></p>
+        </div>
+        <button class="shot-toggle" type="button" aria-expanded="false" aria-controls="clip4"><span class="st-txt">Try the demo</span><span class="st-ic" aria-hidden="true"></span></button>
+
+        
       </div>
 
     </article>
@@ -2074,7 +2259,12 @@ tr.ev-row.is-open .ev{display:block}
         </div>
       </div>
 
-      <div class="shot-wrap reveal-shot">
+      <div class="shot-wrap clamped reveal-shot">
+        <p class="shot-cap"><i>i</i><span><b>Interactive recreation.</b> with representative figures — production
+        settlement systems sit behind bank infrastructure. Step through the eight cycles, or switch the
+        histogram between the average and the tail. The distribution is the argument: reconciliation never
+        fails on the typical transaction.</span></p>
+        <div class="shot-clip" id="clip5">
         <div class="shot">
           <div class="shot-bar">
             <span class="dot"></span><span class="dot"></span><span class="dot"></span>
@@ -2148,10 +2338,10 @@ tr.ev-row.is-open .ev{display:block}
             </div>
           </div>
         </div>
-        <p class="shot-cap"><i>i</i><span>Interactive recreation with representative figures — production
-        settlement systems sit behind bank infrastructure. Step through the eight cycles, or switch the
-        histogram between the average and the tail. The distribution is the argument: reconciliation never
-        fails on the typical transaction.</span></p>
+        </div>
+        <button class="shot-toggle" type="button" aria-expanded="false" aria-controls="clip5"><span class="st-txt">Try the demo</span><span class="st-ic" aria-hidden="true"></span></button>
+
+        
       </div>
 
     </article>
@@ -2160,6 +2350,90 @@ tr.ev-row.is-open .ev{display:block}
 </section>
 
 <!-- ================= HOW I WORK ================= -->
+
+<!-- ================= MAKE THE CALL ================= -->
+<section id="calls">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow acc">Make the call</p>
+      <h2>Four decisions I had to make. What would you have done?</h2>
+      <p>Pick an option and you'll see what I chose, the reasoning, and what the other branch would have cost.
+         The reasoning is the point &mdash; not the score.</p>
+    </div>
+    <div class="calls">
+      <article class="call reveal" data-answer="b" style="--d:0.00s">
+        <div class="call-top"><span class="call-n">01</span><span class="call-src">Trade Compliance Engine</span></div>
+        <h3 class="call-q">How do you build the layer that checks a shipment?</h3>
+        <p class="call-ctx">A single shipment has to satisfy about a dozen regulatory bodies &mdash; sanctions, classification, duty, cargo controls &mdash; before it reaches an authority.</p>
+        <div class="call-opts" role="group" aria-label="Choose an approach">
+          <button class="call-opt" type="button" data-k="a"><span class="co-k">A</span><span class="co-t">One large model over the whole document set. One prompt to tune, one output to read, far less to orchestrate.</span></button>
+          <button class="call-opt" type="button" data-k="b"><span class="co-k">B</span><span class="co-t">Decompose it into specialist agents, one per check. More moving parts, more to keep in step.</span></button>
+        </div>
+        <div class="call-rev" hidden>
+          <p class="call-pick">I chose <b>B</b>. <span class="call-match"></span></p>
+          <div class="call-cols">
+            <div><p class="blk-label">Why</p><p>A wrong HS code and a missed sanctions match are different incidents, with different owners and different remediation &mdash; collapse them into one output and neither is attributable, so neither gets fixed. Sanctions lists also move daily while tariff schedules move annually. And you can only set an accuracy target for a check you can isolate.</p></div>
+            <div><p class="blk-label">What A would have cost</p><p>One unattributable answer. The slowest-moving data set dictates everyone's refresh cadence, and &ldquo;it feels better&rdquo; becomes your only quality signal.</p></div>
+          </div>
+          <p class="call-cost"><b>What it still cost me:</b> Twenty-one eval sets to keep honest, and orchestration complexity a single prompt would never have had.</p>
+        </div>
+      </article>
+      <article class="call reveal" data-answer="b" style="--d:0.06s">
+        <div class="call-top"><span class="call-n">02</span><span class="call-src">Trade Compliance Engine</span></div>
+        <h3 class="call-q">What should the screening system actually output?</h3>
+        <p class="call-ctx">Fuzzy-matching a party name against 85+ sanctions lists. A false negative is a regulatory incident with legal exposure. A false positive costs an analyst about two minutes.</p>
+        <div class="call-opts" role="group" aria-label="Choose an approach">
+          <button class="call-opt" type="button" data-k="a"><span class="co-k">A</span><span class="co-t">Pass or fail. A clean binary the pipeline can act on without a human in the way.</span></button>
+          <button class="call-opt" type="button" data-k="b"><span class="co-k">B</span><span class="co-t">Clear, review, or match. A third state that deliberately stops and asks a person.</span></button>
+        </div>
+        <div class="call-rev" hidden>
+          <p class="call-pick">I chose <b>B</b>. <span class="call-match"></span></p>
+          <div class="call-cols">
+            <div><p class="blk-label">Why</p><p>The two errors are not symmetric &mdash; one is unbounded, one is bounded and gets cheaper every time you improve the review screen. So tune hard toward recall and spend the engineering budget making review cheap rather than making the flag rare. A binary forces the model to make a judgement it is not entitled to make.</p></div>
+            <div><p class="blk-label">What A would have cost</p><p>Set the threshold high and sanctioned parties clear. Set it low and the team drowns in blocks with no cheap way to clear them.</p></div>
+          </div>
+          <p class="call-cost"><b>What it still cost me:</b> Review load became a number somebody owns. If it is not driven down over time, the system is just relocating the work.</p>
+        </div>
+      </article>
+      <article class="call reveal" data-answer="b" style="--d:0.12s">
+        <div class="call-top"><span class="call-n">03</span><span class="call-src">Maritime Single Window</span></div>
+        <h3 class="call-q">Which port do you build against first?</h3>
+        <p class="call-ctx">Twenty ports to reach. Each one touches about a dozen agencies, each with its own forms, formats and deadlines.</p>
+        <div class="call-opts" role="group" aria-label="Choose an approach">
+          <button class="call-opt" type="button" data-k="a"><span class="co-k">A</span><span class="co-t">The simplest port. Fastest first launch, early proof, momentum with stakeholders.</span></button>
+          <button class="call-opt" type="button" data-k="b"><span class="co-k">B</span><span class="co-t">Port Klang &mdash; the highest volume and the most complex agency mix in the region.</span></button>
+        </div>
+        <div class="call-rev" hidden>
+          <p class="call-pick">I chose <b>B</b>. <span class="call-match"></span></p>
+          <div class="call-cols">
+            <div><p class="blk-label">Why</p><p>The asset being built was a canonical vessel-call model, not a feature. A model validated against a simple port needs rebuilding at the first complicated one; a model that survives Klang generalises across the region. When the thing you are building is a model rather than a feature, the hardest case is the right first case.</p></div>
+            <div><p class="blk-label">What A would have cost</p><p>A fast first launch, then a rewrite at port three or four &mdash; with every integration already built on the wrong shape.</p></div>
+          </div>
+          <p class="call-cost"><b>What it still cost me:</b> A visibly slower first launch, and several months of explaining why that was deliberate.</p>
+        </div>
+      </article>
+      <article class="call reveal" data-answer="b" style="--d:0.18s">
+        <div class="call-top"><span class="call-n">04</span><span class="call-src">Cargo forecasting</span></div>
+        <h3 class="call-q">Accuracy or lead time?</h3>
+        <p class="call-ctx">Warehouses breach SLAs when demand spikes. You have a quarter. You can spend it tightening the model or extending how far ahead it sees.</p>
+        <div class="call-opts" role="group" aria-label="Choose an approach">
+          <button class="call-opt" type="button" data-k="a"><span class="co-k">A</span><span class="co-t">Improve accuracy. A tighter forecast is a better forecast, and trust follows precision.</span></button>
+          <button class="call-opt" type="button" data-k="b"><span class="co-k">B</span><span class="co-t">Extend the horizon. A rougher number, but further out.</span></button>
+        </div>
+        <div class="call-rev" hidden>
+          <p class="call-pick">I chose <b>B</b>. <span class="call-match"></span></p>
+          <div class="call-cols">
+            <div><p class="blk-label">Why</p><p>Warehouses do not fail for lack of capacity. They fail because they learn about the spike the morning it arrives, when every lever worth pulling &mdash; staffing, yard space, slot booking &mdash; needs more notice than that. Precision matters far less than how early you know.</p></div>
+            <div><p class="blk-label">What A would have cost</p><p>A more accurate number that still lands too late for anyone to act on it.</p></div>
+          </div>
+          <p class="call-cost"><b>What it still cost me:</b> Wider confidence bands, and stakeholders who read a wide band as a worse product rather than an honest one.</p>
+        </div>
+      </article>
+    </div>
+    <p class="call-score" id="callScore" role="status" aria-live="polite" hidden></p>
+  </div>
+</section>
+
 <section id="how" class="sec-warm">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -2179,7 +2453,7 @@ tr.ev-row.is-open .ev{display:block}
         <div class="prin-grid">
       <div class="prin reveal" style="--d:0.00s" id="w1">
         <span class="prin-n">01</span>
-        <h4>Automate the step people skip, not the step people hate.</h4>
+        <h3>Automate the step people skip, not the step people hate.</h3>
         <p>The slow step is visible and everyone's already optimising it. The valuable one is quietly skipped
         because doing it properly is too painful — in trade, that's the pre-filing compliance check. Nobody runs
         it; everybody pays for it at the border. That gap between where pain is felt and where it was caused is
@@ -2187,21 +2461,21 @@ tr.ev-row.is-open .ev{display:block}
       </div>
       <div class="prin reveal" style="--d:0.09s" id="w2">
         <span class="prin-n">02</span>
-        <h4>Decide what “wrong” costs before you decide what “good” looks like.</h4>
+        <h3>Decide what “wrong” costs before you decide what “good” looks like.</h3>
         <p>A model at 95% is excellent for drafting a document and unacceptable for screening a sanctioned
         party. Same accuracy, opposite verdict, because the cost of the missing 5% differs by orders of
         magnitude. I set the failure cost first and let the accuracy bar and the review design fall out of it.</p>
       </div>
       <div class="prin reveal" style="--d:0.18s" id="w3">
         <span class="prin-n">03</span>
-        <h4>A number without a denominator is a story.</h4>
+        <h3>A number without a denominator is a story.</h3>
         <p>“93% faster” means nothing until you say across which document types, at what volume, against whose
         baseline, and what it excludes. I'd rather present a smaller number I can defend in a room full of
         sceptics than a bigger one that collapses on the second question.</p>
       </div>
       <div class="prin reveal" style="--d:0.27s" id="w4">
         <span class="prin-n">04</span>
-        <h4>Regulated users don't want autonomy. They want defensibility.</h4>
+        <h3>Regulated users don't want autonomy. They want defensibility.</h3>
         <p>A customs broker isn't asking the system to decide for them. They want something they can put in
         front of an auditor eighteen months later and explain — which list, which version, which match, who
         signed. Here the audit trail isn't bolted on at the end; it's the product.</p>
@@ -2448,7 +2722,7 @@ tr.ev-row.is-open .ev{display:block}
           <button class="cp" type="button" data-copy="vaibhavraj738@gmail.com" aria-label="Copy email address">copy</button></span>
         <span class="crow"><b>Phone</b> +91 85215 88880
           <button class="cp" type="button" data-copy="+918521588880" aria-label="Copy phone number">copy</button></span>
-        <span class="crow"><b>LinkedIn</b> <a href="https://www.linkedin.com/in/vaibhav-raj-iitb/" target="_blank" rel="noopener">/in/vaibhav-raj-iitb</a></span>
+        <span class="crow"><b>LinkedIn</b> <a href="https://linkedin.com/in/vaibhav-raj-524810177" target="_blank" rel="noopener">/in/vaibhav-raj-524810177</a></span>
       </div>
       <a class="btn btn-primary btn-lg" href="Vaibhav_Raj_PM.pdf" target="_blank" rel="noopener">Download résumé</a>
     </div>
@@ -2464,6 +2738,8 @@ tr.ev-row.is-open .ev{display:block}
     </footer>
   </div>
 </section>
+
+</main>
 
 
 <!-- ================= ASK PANEL ================= -->
@@ -3515,8 +3791,8 @@ tr.ev-row.is-open .ev{display:block}
     add('Actions', '@', 'Email Vaibhav', 'vaibhavraj738@gmail.com', function () {
       window.location.href = 'mailto:vaibhavraj738@gmail.com';
     });
-    add('Actions', 'in', 'LinkedIn', '/in/vaibhav-raj-iitb', function () {
-      window.open('https://www.linkedin.com/in/vaibhav-raj-iitb/', '_blank', 'noopener');
+    add('Actions', 'in', 'LinkedIn', '/in/vaibhav-raj-524810177', function () {
+      window.open('https://linkedin.com/in/vaibhav-raj-524810177', '_blank', 'noopener');
     });
     add('Actions', '?', 'Ask about my work', 'Written answers to the usual questions', function () {
       var ev;
@@ -3896,7 +4172,7 @@ tr.ev-row.is-open .ev{display:block}
       go: ['#contact', 'Open the contact block'],
       rel: ['looking', 'who'],
       a: '<p>Email is best: <b>vaibhavraj738@gmail.com</b></p>' +
-         '<p>I’m also on LinkedIn at <b>/in/vaibhav-raj-iitb</b>, and the résumé is downloadable from the top of this page.</p>' },
+         '<p>I’m also on LinkedIn at <b>/in/vaibhav-raj-524810177</b>, and the résumé is downloadable from the top of this page.</p>' },
 
     { id: 'shots', t: 'Are these real screenshots?',
       k: ['real screenshots', 'screenshots', 'are these real', 'mockup', 'mockups', 'fake',
@@ -4169,6 +4445,84 @@ tr.ev-row.is-open .ev{display:block}
     });
   }
   if (send) send.disabled = true;
+})();
+</script>
+
+
+<script>
+/* =====================================================================
+   Compact demo previews + "Make the call".
+   Both degrade safely: with JS off every demo stays expanded and every
+   decision's reasoning is reachable, because .call-rev is only hidden here.
+   ===================================================================== */
+(function () {
+  'use strict';
+  function reduced() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  var slice = function (n) { return Array.prototype.slice.call(n); };
+
+  /* ---------- demos collapse until asked for ---------- */
+  slice(document.querySelectorAll('.shot-toggle')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var wrap = btn.closest ? btn.closest('.shot-wrap') : null;
+      if (!wrap) return;
+      var nowClamped = wrap.classList.toggle('clamped');
+      var open = !nowClamped;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var txt = btn.querySelector('.st-txt');
+      if (txt) txt.textContent = open ? 'Collapse demo' : 'Try the demo';
+      if (open) {
+        // anything that scrolled past while clipped still has to appear
+        slice(wrap.querySelectorAll('.reveal, .reveal-shot')).forEach(function (e) {
+          e.classList.add('is-in');
+        });
+      } else if (wrap.getBoundingClientRect().top < 0) {
+        // collapsing above the fold would drop the page under the reader
+        wrap.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* ---------- make the call ---------- */
+  var calls = slice(document.querySelectorAll('.call'));
+  var score = document.getElementById('callScore');
+  var answered = 0, matched = 0;
+
+  calls.forEach(function (call) {
+    var mine = call.getAttribute('data-answer');
+    var opts = slice(call.querySelectorAll('.call-opt'));
+    opts.forEach(function (opt) {
+      opt.setAttribute('aria-pressed', 'false');
+      opt.addEventListener('click', function () {
+        if (call.classList.contains('done')) return;      // first answer stands
+        var yours = opt.getAttribute('data-k');
+        var agreed = yours === mine;
+        call.classList.add('done');
+
+        opts.forEach(function (o) {
+          var k = o.getAttribute('data-k');
+          if (k === mine) o.classList.add('is-mine');
+          if (k === yours) o.classList.add('is-yours');
+          o.setAttribute('aria-pressed', k === yours ? 'true' : 'false');
+        });
+
+        var rev = call.querySelector('.call-rev');
+        if (rev) rev.hidden = false;
+        var m = call.querySelector('.call-match');
+        if (m) m.textContent = agreed
+          ? 'Same call as you.'
+          : 'You went the other way \u2014 here is the argument.';
+
+        answered++; if (agreed) matched++;
+        if (score) {
+          score.hidden = false;
+          score.innerHTML = 'You matched <b>' + matched + '</b> of ' + answered +
+            (answered === calls.length
+              ? '. The disagreements are the interesting ones \u2014 happy to argue any of them.'
+              : ' so far.');
+        }
+      });
+    });
+  });
 })();
 </script>
 
