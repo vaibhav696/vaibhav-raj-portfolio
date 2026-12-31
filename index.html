@@ -1492,6 +1492,46 @@ tr.ev-row.is-open .ev{display:block}
 }
 @media (max-width:860px){ .ux-play{padding-left:.62rem} }
 
+
+/* ================= UX thinking as a scrubbed reel ================= */
+#ux{background:var(--bg-warm);border-block:1px solid var(--rule);padding-block:clamp(3rem,6vw,4.6rem) 0}
+.uxm{position:relative}
+.uxm-track i{display:block;height:52vh;min-height:330px}
+.uxm-sticky{position:sticky;top:0;height:100vh;min-height:600px;display:flex;align-items:center;overflow:hidden}
+.uxm-grid{display:grid;grid-template-columns:190px minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);width:100%;align-items:center}
+.uxm-rail{position:relative;display:flex;flex-direction:column;gap:.1rem}
+.uxr-track{position:absolute;left:13px;top:10px;bottom:10px;width:2px;background:var(--rule);border-radius:2px}
+.uxr-fill{position:absolute;left:0;top:0;width:100%;background:var(--accent);border-radius:2px;height:var(--fill,0%)}
+.uxr-ball{position:absolute;left:8px;width:12px;height:12px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 4px var(--accent-wash);top:var(--by,10px);z-index:2}
+.uxr{display:flex;gap:.7rem;align-items:center;text-align:left;width:100%;appearance:none;background:none;
+  border:0;padding:.5rem .5rem .5rem 2.1rem;cursor:pointer;border-radius:var(--r-sm);position:relative;z-index:1}
+.uxr-n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.uxr-t{font-size:.9rem;font-weight:600;color:var(--muted)}
+.uxr.on .uxr-n,.uxr.on .uxr-t{color:var(--accent-dark)}
+.uxr.on .uxr-t{font-weight:700}
+.uxr:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.uxm-stage{position:relative;min-height:62vh}
+.uxf{
+  position:absolute;inset:0;overflow-y:auto;
+  opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0)) * 22px));
+  pointer-events:none;
+}
+.uxf.live{pointer-events:auto}
+@media (prefers-reduced-motion:no-preference){
+  .uxr-fill{transition:height .3s var(--ease)}
+  .uxr-ball{transition:top .3s var(--ease)}
+}
+@media (max-width:860px){
+  .uxm-grid{grid-template-columns:1fr;gap:1rem}
+  .uxm-rail{flex-direction:row;overflow-x:auto;gap:.3rem;padding-bottom:.3rem}
+  .uxr-track,.uxr-ball{display:none}
+  .uxr{padding-left:.6rem;white-space:nowrap;width:auto}
+  .uxm-sticky{min-height:560px}
+  .uxm-track i{height:60vh}
+  .uxm-stage{min-height:66vh}
+}
+
 </style>
 </head>
 <body>
@@ -1520,6 +1560,8 @@ tr.ev-row.is-open .ev{display:block}
       <div class="nav-item"><a href="#globe">The map</a></div>
 
       <div class="nav-item"><a href="#calls">Make the call</a></div>
+
+      <div class="nav-item"><a href="#ux">UX thinking</a></div>
 
       <div class="nav-item">
         <a href="#how">How I work <i class="caret"></i></a>
@@ -2799,7 +2841,6 @@ tr.ev-row.is-open .ev{display:block}
       <div class="tablist" role="tablist" aria-label="How I work">
         <span class="tab-ink" aria-hidden="true"></span>
         <button class="tab" role="tab" id="tab-prin" aria-controls="panel-prin" aria-selected="true" type="button">Principles</button>
-        <button class="tab" role="tab" id="tab-ux"   aria-controls="panel-ux"   aria-selected="false" tabindex="-1" type="button">UX thinking</button>
         <button class="tab" role="tab" id="tab-tool" aria-controls="panel-tool" aria-selected="false" tabindex="-1" type="button">Toolkit</button>
       </div>
 
@@ -2837,209 +2878,7 @@ tr.ev-row.is-open .ev{display:block}
     </div>
       </div>
 
-      <div class="tabpanel" role="tabpanel" id="panel-ux" aria-labelledby="tab-ux" tabindex="0" hidden>
-        <div class="ux-intro">
-          <p>Principles are easy to claim and hard to evidence. So here is one decision worked
-          end to end — the reasoning, the constraints, and the options I threw away. Step through it.</p>
-        </div>
-
-        <div class="ux-case">
-          <div>
-            <p class="blk-label">The problem on the table</p>
-            <p>A customs broker has 200 shipments to clear before the filing window closes. Twenty-one
-            agents have just returned a verdict on every one of them. What does she see first?</p>
-          </div>
-        </div>
-
-        <div class="ux" id="uxSim">
-          <div class="ux-rail" role="tablist" aria-label="Thinking process" aria-orientation="vertical">
-            <span class="ux-track" aria-hidden="true"><i class="ux-fill"></i></span>
-            <span class="ux-ball" aria-hidden="true"></span>
-            <button class="ux-step" role="tab" type="button" aria-current="true"  aria-selected="true"  aria-controls="ux-1" id="uxt-1"><span class="ux-sn">01</span><span class="ux-st">Observe</span></button>
-            <button class="ux-step" role="tab" type="button" aria-current="false" aria-selected="false" aria-controls="ux-2" id="uxt-2" tabindex="-1"><span class="ux-sn">02</span><span class="ux-st">Frame</span></button>
-            <button class="ux-step" role="tab" type="button" aria-current="false" aria-selected="false" aria-controls="ux-3" id="uxt-3" tabindex="-1"><span class="ux-sn">03</span><span class="ux-st">Constrain</span></button>
-            <button class="ux-step" role="tab" type="button" aria-current="false" aria-selected="false" aria-controls="ux-4" id="uxt-4" tabindex="-1"><span class="ux-sn">04</span><span class="ux-st">Trade off</span></button>
-            <button class="ux-step" role="tab" type="button" aria-current="false" aria-selected="false" aria-controls="ux-5" id="uxt-5" tabindex="-1"><span class="ux-sn">05</span><span class="ux-st">Design</span></button>
-            <button class="ux-step" role="tab" type="button" aria-current="false" aria-selected="false" aria-controls="ux-6" id="uxt-6" tabindex="-1"><span class="ux-sn">06</span><span class="ux-st">Measure</span></button>
-            <div class="ux-play">
-              <button class="ux-pp" id="uxPP" type="button" aria-label="Pause the walkthrough" aria-pressed="true">
-                <span class="pp-ico" aria-hidden="true"></span><span class="pp-txt">Pause</span>
-              </button>
-              <span class="ux-hint"><kbd>&larr;</kbd><kbd>&rarr;</kbd> or click a step</span>
-            </div>
-          </div>
-
-          <div class="ux-panel">
-
-            <div class="ux-stage" role="tabpanel" id="ux-1" aria-labelledby="uxt-1" tabindex="0">
-              <p class="ux-q">Step 01 · Observe</p>
-              <h3 class="ux-h">Watch the job. Don't ask about the screen.</h3>
-              <p class="ux-lead">I sat through a filing window and asked nothing for the first hour. The
-              question I wanted answered wasn't "what do you want" — it was "what do you already do when
-              the tool isn't helping".</p>
-              <div class="ux-blocks">
-                <div class="ux-blk">
-                  <p class="blk-label">What I saw</p>
-                  <p>Nobody read the results top to bottom. Each broker scanned for the two or three
-                  shipments they already suspected — a new consignee, an unfamiliar port pair — cleared
-                  them, and moved on. The system's ordering was decoration. They had their own, carried
-                  in their head, and it was better than ours.</p>
-                </div>
-                <div class="ux-blk is-reject">
-                  <p class="blk-label">What I rejected</p>
-                  <p>Running a survey first. Ask a broker what they need and you get "a dashboard" —
-                  everyone says a dashboard. The useful signal was the workaround, not the wish list.</p>
-                </div>
-              </div>
-              <p class="ux-note">If users have built a private ranking to survive your product, that ranking
-              is your spec. Go and find it before you design anything.</p>
-            </div>
-
-            <div class="ux-stage" role="tabpanel" id="ux-2" aria-labelledby="uxt-2" tabindex="0" hidden>
-              <p class="ux-q">Step 02 · Frame</p>
-              <h3 class="ux-h">This was never an accuracy problem.</h3>
-              <p class="ux-lead">The agents were right. That was the uncomfortable part — the screen was
-              full of correct information that nobody had the minutes to read.</p>
-              <div class="ux-blocks">
-                <div class="ux-blk">
-                  <p class="blk-label">The question I'd been asked</p>
-                  <p>"How do we display twenty-one agent verdicts per shipment without overwhelming
-                  the user?" A layout question. It has layout answers, and all of them are wrong.</p>
-                </div>
-                <div class="ux-blk">
-                  <p class="blk-label">The question I reframed it to</p>
-                  <p>"Which of today's 200 shipments deserves a human minute, and which minute gets
-                  spent where?" Attention is the scarce resource being allocated. Everything downstream
-                  follows from saying that out loud.</p>
-                </div>
-                <div class="ux-blk is-reject">
-                  <p class="blk-label">What I rejected</p>
-                  <p>Tuning the model further. Another two points of precision would not have bought a
-                  single extra minute of attention. Right answer, wrong bottleneck.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="ux-stage" role="tabpanel" id="ux-3" aria-labelledby="uxt-3" tabindex="0" hidden>
-              <p class="ux-q">Step 03 · Constrain</p>
-              <h3 class="ux-h">Write down what can't move, before you get attached to an idea.</h3>
-              <p class="ux-lead">In a regulated product the constraints aren't obstacles to the design.
-              They're most of it. I list them before sketching, because otherwise I fall in love with
-              something illegal.</p>
-              <div class="ux-blocks">
-                <div class="ux-blk">
-                  <p class="blk-label">Regulatory — fixed</p>
-                  <p>Every verdict stays retrievable with the list it hit, that list's version, and the
-                  timestamp — whether or not a human ever looked at it. I can defer a result. I can never
-                  drop one.</p>
-                </div>
-                <div class="ux-blk">
-                  <p class="blk-label">Organisational — fixed for now</p>
-                  <p>Brokers are measured on shipments cleared, not checks read. Any design asking them
-                  to read more, for its own sake, loses to the incentive and should.</p>
-                </div>
-                <div class="ux-blk is-reject">
-                  <p class="blk-label">What I rejected</p>
-                  <p>An auto-clear that quietly discards low-risk results to shorten the queue. It tests
-                  beautifully and it is indefensible eighteen months later in front of an auditor asking
-                  what the system decided not to show.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="ux-stage" role="tabpanel" id="ux-4" aria-labelledby="uxt-4" tabindex="0" hidden>
-              <p class="ux-q">Step 04 · Trade off</p>
-              <h3 class="ux-h">The call I'd defend: sort by consequence, not confidence.</h3>
-              <p class="ux-lead">Confidence is what the model knows about itself. Consequence is what it
-              costs us to be wrong. Those rank the queue very differently, and only one of them is about
-              the user's actual risk.</p>
-              <div class="ux-blocks">
-                <div class="ux-blk">
-                  <p class="blk-label">The decision</p>
-                  <p>A 72%-confidence near-match on a sanctions list outranks a 61%-confidence flag on a
-                  routine HS code — because one is a licence-losing event and the other is a correction.
-                  Same shaped uncertainty, incomparable stakes.</p>
-                </div>
-                <div class="ux-blk">
-                  <p class="blk-label">What it costs me</p>
-                  <p>The queue sometimes leads with something the broker finds obvious, and that's mildly
-                  irritating. I took that trade knowingly: an unnecessary summons is cheap and a missed
-                  match is not.</p>
-                </div>
-                <div class="ux-blk is-reject">
-                  <p class="blk-label">What I rejected</p>
-                  <p>Blending everything into one 0–100 risk score. It ranks well and it cannot be
-                  explained to an auditor — which fails the only test that matters here.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="ux-stage" role="tabpanel" id="ux-5" aria-labelledby="uxt-5" tabindex="0" hidden>
-              <p class="ux-q">Step 05 · Design</p>
-              <h3 class="ux-h">Only now does it become a screen.</h3>
-              <p class="ux-lead">Five steps in. By this point the interface is close to a formality — the
-              hard decisions are already made, and the layout is just where they become visible.</p>
-              <div class="ux-art">
-                <p class="blk-label">Queue ordering, in plain terms</p>
-<pre><span class="dim">for each shipment:</span>
-  rank = <span class="hl">consequence_if_missed</span>  <span class="dim">// licence &gt; penalty &gt; correction</span>
-       × <span class="hl">verdict_state</span>          <span class="dim">// match &gt; review &gt; clear</span>
-       × recency_of_list_change
-
-<span class="dim">never:</span> hide a clear   <span class="dim">→ collapse it, keep it retrievable</span>
-<span class="dim">always:</span> carry list + version + matched field + signer</pre>
-              </div>
-              <div class="ux-blocks">
-                <div class="ux-blk">
-                  <p class="blk-label">Three states, not a percentage</p>
-                  <p>Clear · Review · Match. A broker can act on a state. Nobody has ever made a
-                  different decision at 84% than at 86%, and the number invites an argument that the
-                  ladder settles.</p>
-                </div>
-                <div class="ux-blk">
-                  <p class="blk-label">Every row opens into its evidence</p>
-                  <p>Which list, which version, which field matched, who signed it off. The audit trail
-                  isn't a report generated later — it's the same object the broker is already reading.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="ux-stage" role="tabpanel" id="ux-6" aria-labelledby="uxt-6" tabindex="0" hidden>
-              <p class="ux-q">Step 06 · Measure</p>
-              <h3 class="ux-h">Name the number that would prove me wrong.</h3>
-              <p class="ux-lead">I try to pick the disconfirming metric at design time, while I still
-              have nothing invested in the answer. After launch I'll be motivated to choose kindly.</p>
-              <div class="ux-blocks">
-                <div class="ux-blk">
-                  <p class="blk-label">The number I actually watch</p>
-                  <p>How often a broker moves a <em>Review</em> straight to <em>Clear</em> without opening
-                  the detail. That's the tell that my ranking is crying wolf — they've learned the top of
-                  the queue isn't worth reading, and I've rebuilt the problem I set out to fix.</p>
-                </div>
-                <div class="ux-blk">
-                  <p class="blk-label">The number that decides whether it worked</p>
-                  <p>Matches caught before filing versus matches surfaced downstream by a customs query.
-                  Time saved is a nice headline; escaped matches are the thing the product exists to stop.</p>
-                </div>
-                <div class="ux-blk is-reject">
-                  <p class="blk-label">What I rejected</p>
-                  <p>Satisfaction scores. A queue that never interrupts anyone scores wonderfully right
-                  up to the audit.</p>
-                </div>
-              </div>
-              <p class="ux-note">Pair this with principle 03 — a number without a denominator is a story.
-              Both of these have one: per broker, per filing day, against the pre-launch baseline.</p>
-            </div>
-
-            <div class="ux-nav">
-              <button class="ux-btn" id="uxPrev" type="button" disabled>&larr; Back</button>
-              <button class="ux-btn" id="uxNext" type="button">Next step &rarr;</button>
-              <span class="ux-prog" id="uxProg">01 / 06</span>
-            </div>
-
-          </div>
-        </div>
-      </div>
+      
 
       <div class="tabpanel" role="tabpanel" id="panel-tool" aria-labelledby="tab-tool" tabindex="0" hidden>
         <div class="callout reveal" style="max-width:none;margin-top:0">
@@ -3072,6 +2911,194 @@ tr.ev-row.is-open .ev{display:block}
 </section>
 
 <!-- ================= CONTACT ================= -->
+
+<!-- ================= UX THINKING, AS A REEL ================= -->
+<section id="ux">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow acc">UX thinking</p>
+      <h2>One decision, worked end to end.</h2>
+      <p>Scroll. The reasoning plays out frame by frame.</p>
+    </div>
+    <div class="ux-case">
+          <div>
+            <p class="blk-label">The problem on the table</p>
+            <p>A customs broker has 200 shipments to clear before the filing window closes. Twenty-one
+            agents have just returned a verdict on every one of them. What does she see first?</p>
+          </div>
+        </div>
+  </div>
+
+  <div class="uxm">
+    <div class="uxm-sticky">
+      <div class="wrap uxm-grid">
+        <div class="uxm-rail" aria-hidden="true">
+          <span class="uxr-track"><i class="uxr-fill"></i></span>
+          <span class="uxr-ball"></span>
+          <button class="uxr" type="button" data-i="0"><span class="uxr-n">01</span><span class="uxr-t">Observe</span></button>
+          <button class="uxr" type="button" data-i="1"><span class="uxr-n">02</span><span class="uxr-t">Frame</span></button>
+          <button class="uxr" type="button" data-i="2"><span class="uxr-n">03</span><span class="uxr-t">Constrain</span></button>
+          <button class="uxr" type="button" data-i="3"><span class="uxr-n">04</span><span class="uxr-t">Trade off</span></button>
+          <button class="uxr" type="button" data-i="4"><span class="uxr-n">05</span><span class="uxr-t">Design</span></button>
+          <button class="uxr" type="button" data-i="5"><span class="uxr-n">06</span><span class="uxr-t">Measure</span></button>
+          </div>
+        <div class="uxm-stage">
+          <div class="uxf" data-i="0" role="group" aria-label="Step 01, Observe">
+              <p class="ux-q">Step 01 · Observe</p>
+              <h3 class="ux-h">Watch the job. Don't ask about the screen.</h3>
+              <p class="ux-lead">I sat through a filing window and asked nothing for the first hour. The
+              question I wanted answered wasn't "what do you want" — it was "what do you already do when
+              the tool isn't helping".</p>
+              <div class="ux-blocks">
+                <div class="ux-blk">
+                  <p class="blk-label">What I saw</p>
+                  <p>Nobody read the results top to bottom. Each broker scanned for the two or three
+                  shipments they already suspected — a new consignee, an unfamiliar port pair — cleared
+                  them, and moved on. The system's ordering was decoration. They had their own, carried
+                  in their head, and it was better than ours.</p>
+                </div>
+                <div class="ux-blk is-reject">
+                  <p class="blk-label">What I rejected</p>
+                  <p>Running a survey first. Ask a broker what they need and you get "a dashboard" —
+                  everyone says a dashboard. The useful signal was the workaround, not the wish list.</p>
+                </div>
+              </div>
+              <p class="ux-note">If users have built a private ranking to survive your product, that ranking
+              is your spec. Go and find it before you design anything.</p>
+            </div><div class="uxf" data-i="1" role="group" aria-label="Step 02, Frame">
+              <p class="ux-q">Step 02 · Frame</p>
+              <h3 class="ux-h">This was never an accuracy problem.</h3>
+              <p class="ux-lead">The agents were right. That was the uncomfortable part — the screen was
+              full of correct information that nobody had the minutes to read.</p>
+              <div class="ux-blocks">
+                <div class="ux-blk">
+                  <p class="blk-label">The question I'd been asked</p>
+                  <p>"How do we display twenty-one agent verdicts per shipment without overwhelming
+                  the user?" A layout question. It has layout answers, and all of them are wrong.</p>
+                </div>
+                <div class="ux-blk">
+                  <p class="blk-label">The question I reframed it to</p>
+                  <p>"Which of today's 200 shipments deserves a human minute, and which minute gets
+                  spent where?" Attention is the scarce resource being allocated. Everything downstream
+                  follows from saying that out loud.</p>
+                </div>
+                <div class="ux-blk is-reject">
+                  <p class="blk-label">What I rejected</p>
+                  <p>Tuning the model further. Another two points of precision would not have bought a
+                  single extra minute of attention. Right answer, wrong bottleneck.</p>
+                </div>
+              </div>
+            </div><div class="uxf" data-i="2" role="group" aria-label="Step 03, Constrain">
+              <p class="ux-q">Step 03 · Constrain</p>
+              <h3 class="ux-h">Write down what can't move, before you get attached to an idea.</h3>
+              <p class="ux-lead">In a regulated product the constraints aren't obstacles to the design.
+              They're most of it. I list them before sketching, because otherwise I fall in love with
+              something illegal.</p>
+              <div class="ux-blocks">
+                <div class="ux-blk">
+                  <p class="blk-label">Regulatory — fixed</p>
+                  <p>Every verdict stays retrievable with the list it hit, that list's version, and the
+                  timestamp — whether or not a human ever looked at it. I can defer a result. I can never
+                  drop one.</p>
+                </div>
+                <div class="ux-blk">
+                  <p class="blk-label">Organisational — fixed for now</p>
+                  <p>Brokers are measured on shipments cleared, not checks read. Any design asking them
+                  to read more, for its own sake, loses to the incentive and should.</p>
+                </div>
+                <div class="ux-blk is-reject">
+                  <p class="blk-label">What I rejected</p>
+                  <p>An auto-clear that quietly discards low-risk results to shorten the queue. It tests
+                  beautifully and it is indefensible eighteen months later in front of an auditor asking
+                  what the system decided not to show.</p>
+                </div>
+              </div>
+            </div><div class="uxf" data-i="3" role="group" aria-label="Step 04, Trade off">
+              <p class="ux-q">Step 04 · Trade off</p>
+              <h3 class="ux-h">The call I'd defend: sort by consequence, not confidence.</h3>
+              <p class="ux-lead">Confidence is what the model knows about itself. Consequence is what it
+              costs us to be wrong. Those rank the queue very differently, and only one of them is about
+              the user's actual risk.</p>
+              <div class="ux-blocks">
+                <div class="ux-blk">
+                  <p class="blk-label">The decision</p>
+                  <p>A 72%-confidence near-match on a sanctions list outranks a 61%-confidence flag on a
+                  routine HS code — because one is a licence-losing event and the other is a correction.
+                  Same shaped uncertainty, incomparable stakes.</p>
+                </div>
+                <div class="ux-blk">
+                  <p class="blk-label">What it costs me</p>
+                  <p>The queue sometimes leads with something the broker finds obvious, and that's mildly
+                  irritating. I took that trade knowingly: an unnecessary summons is cheap and a missed
+                  match is not.</p>
+                </div>
+                <div class="ux-blk is-reject">
+                  <p class="blk-label">What I rejected</p>
+                  <p>Blending everything into one 0–100 risk score. It ranks well and it cannot be
+                  explained to an auditor — which fails the only test that matters here.</p>
+                </div>
+              </div>
+            </div><div class="uxf" data-i="4" role="group" aria-label="Step 05, Design">
+              <p class="ux-q">Step 05 · Design</p>
+              <h3 class="ux-h">Only now does it become a screen.</h3>
+              <p class="ux-lead">Five steps in. By this point the interface is close to a formality — the
+              hard decisions are already made, and the layout is just where they become visible.</p>
+              <div class="ux-art">
+                <p class="blk-label">Queue ordering, in plain terms</p>
+<pre><span class="dim">for each shipment:</span>
+  rank = <span class="hl">consequence_if_missed</span>  <span class="dim">// licence &gt; penalty &gt; correction</span>
+       × <span class="hl">verdict_state</span>          <span class="dim">// match &gt; review &gt; clear</span>
+       × recency_of_list_change
+
+<span class="dim">never:</span> hide a clear   <span class="dim">→ collapse it, keep it retrievable</span>
+<span class="dim">always:</span> carry list + version + matched field + signer</pre>
+              </div>
+              <div class="ux-blocks">
+                <div class="ux-blk">
+                  <p class="blk-label">Three states, not a percentage</p>
+                  <p>Clear · Review · Match. A broker can act on a state. Nobody has ever made a
+                  different decision at 84% than at 86%, and the number invites an argument that the
+                  ladder settles.</p>
+                </div>
+                <div class="ux-blk">
+                  <p class="blk-label">Every row opens into its evidence</p>
+                  <p>Which list, which version, which field matched, who signed it off. The audit trail
+                  isn't a report generated later — it's the same object the broker is already reading.</p>
+                </div>
+              </div>
+            </div><div class="uxf" data-i="5" role="group" aria-label="Step 06, Measure">
+              <p class="ux-q">Step 06 · Measure</p>
+              <h3 class="ux-h">Name the number that would prove me wrong.</h3>
+              <p class="ux-lead">I try to pick the disconfirming metric at design time, while I still
+              have nothing invested in the answer. After launch I'll be motivated to choose kindly.</p>
+              <div class="ux-blocks">
+                <div class="ux-blk">
+                  <p class="blk-label">The number I actually watch</p>
+                  <p>How often a broker moves a <em>Review</em> straight to <em>Clear</em> without opening
+                  the detail. That's the tell that my ranking is crying wolf — they've learned the top of
+                  the queue isn't worth reading, and I've rebuilt the problem I set out to fix.</p>
+                </div>
+                <div class="ux-blk">
+                  <p class="blk-label">The number that decides whether it worked</p>
+                  <p>Matches caught before filing versus matches surfaced downstream by a customs query.
+                  Time saved is a nice headline; escaped matches are the thing the product exists to stop.</p>
+                </div>
+                <div class="ux-blk is-reject">
+                  <p class="blk-label">What I rejected</p>
+                  <p>Satisfaction scores. A queue that never interrupts anyone scores wonderfully right
+                  up to the audit.</p>
+                </div>
+              </div>
+              <p class="ux-note">Pair this with principle 03 — a number without a denominator is a story.
+              Both of these have one: per broker, per filing day, against the pre-launch baseline.</p>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="uxm-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
     <div class="contact">
@@ -3540,77 +3567,8 @@ tr.ev-row.is-open .ev{display:block}
   });
 
 
-  /* ---------- the walkthrough plays itself ----------
-     Six clicks was the complaint. It now runs on its own once it is on
-     screen, filling the current step like a progress bar, and stops the
-     moment you take over: hover, focus, or touching any control. The
-     pause button says which state it is in rather than what it will do. */
-  (function () {
-    var DWELL = 5400;
-    var ppBtn = document.getElementById('uxPP');
-    var sim   = document.getElementById('uxSim');
-    if (!sim || !steps.length) return;
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var timer = 0, playing = false, tabOn = false, inView = false, userStopped = false;
+  /* the walkthrough is scrubbed by scroll now; nothing autoplays */
 
-    function paintStep() {
-      steps.forEach(function (b) { b.classList.remove('timing'); });
-      var cur = steps[at];
-      if (!cur) return;
-      cur.style.setProperty('--dwell', (DWELL / 1000) + 's');
-      if (playing) { void cur.offsetWidth; cur.classList.add('timing'); }
-    }
-    function schedule() {
-      clearTimeout(timer);
-      if (!playing) return;
-      timer = setTimeout(function () {
-        goStep(at + 1 >= steps.length ? 0 : at + 1);   /* loops, like a reel */
-        paintStep(); schedule();
-      }, DWELL);
-    }
-    function play() {
-      if (reduced.matches || userStopped || !tabOn || !inView) return;
-      if (playing) return;
-      playing = true;
-      if (ppBtn) { ppBtn.setAttribute('aria-pressed', 'true'); ppBtn.setAttribute('aria-label', 'Pause the walkthrough'); ppBtn.querySelector('.pp-txt').textContent = 'Pause'; }
-      paintStep(); schedule();
-    }
-    function stop(byUser) {
-      if (byUser) userStopped = true;
-      playing = false;
-      clearTimeout(timer);
-      steps.forEach(function (b) { b.classList.remove('timing'); });
-      if (ppBtn) { ppBtn.setAttribute('aria-pressed', 'false'); ppBtn.setAttribute('aria-label', 'Play the walkthrough'); ppBtn.querySelector('.pp-txt').textContent = 'Play'; }
-    }
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        inView = es[0].isIntersecting;
-        inView ? play() : (playing && (playing = false, clearTimeout(timer)));
-      }, { threshold: 0.35 }).observe(sim);
-    } else { inView = true; }
-
-    /* taking over stops it; the controls are yours after that */
-    ['click', 'keydown'].forEach(function (ev) {
-      sim.addEventListener(ev, function (e) {
-        if (ppBtn && ppBtn.contains(e.target)) return;
-        stop(true);
-      });
-    });
-    sim.addEventListener('mouseenter', function () { if (playing) { playing = false; clearTimeout(timer); steps.forEach(function (b) { b.classList.remove('timing'); }); } });
-    sim.addEventListener('mouseleave', function () { if (!userStopped) play(); });
-    sim.addEventListener('focusin', function () { stop(true); });
-
-    if (ppBtn) ppBtn.addEventListener('click', function () {
-      if (playing) { stop(true); }
-      else { userStopped = false; play(); }
-    });
-
-    window.uxAuto = function (on) {
-      tabOn = on;
-      if (on) { userStopped = false; play(); } else { playing = false; clearTimeout(timer); }
-    };
-  })();
 
   if (prevBtn) prevBtn.addEventListener('click', function () { goStep(at - 1); });
   if (nextBtn) nextBtn.addEventListener('click', function () { goStep(at + 1); });
@@ -5473,6 +5431,75 @@ tr.ev-row.is-open .ev{display:block}
   }
 
   /* numbers already count up in the scroll-choreography script above */
+})();
+</script>
+
+
+<script>
+/* =====================================================================
+   The UX reel. Scroll is the only driver: progress through the section
+   picks the frame, frames cross-fade by how close they are to it, and
+   the rail marker rides along. Scrolling back rewinds, because nothing
+   is remembered between frames -- it is all read off the position.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var sec = document.getElementById('ux');
+  if (!sec) return;
+  var frames = Array.prototype.slice.call(sec.querySelectorAll('.uxf'));
+  var rails  = Array.prototype.slice.call(sec.querySelectorAll('.uxr'));
+  var ball   = sec.querySelector('.uxr-ball');
+  var fill   = sec.querySelector('.uxr-fill');
+  if (!frames.length) return;
+  var reduce = function () { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  var raf = 0, cur = -1;
+
+  function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  function paint() {
+    raf = 0;
+    var r = sec.getBoundingClientRect();
+    var span = sec.offsetHeight - window.innerHeight;
+    var p = span > 0 ? cl(-r.top / span, 0, 1) : 0;
+    var f = p * (frames.length - 1);
+
+    for (var i = 0; i < frames.length; i++) {
+      /* a tight falloff so one frame reads at a time, the next already arriving */
+      var o = cl(1 - Math.abs(f - i) * 1.55, 0, 1);
+      frames[i].style.setProperty('--o', o.toFixed(3));
+      frames[i].classList.toggle('live', o > 0.6);
+      frames[i].setAttribute('aria-hidden', o > 0.35 ? 'false' : 'true');
+    }
+    var n = Math.round(f);
+    if (n !== cur) {
+      cur = n;
+      rails.forEach(function (b, k) { b.classList.toggle('on', k === n); });
+    }
+    if (ball && rails[0] && window.innerWidth > 860) {
+      var a = Math.floor(f), b2 = Math.min(rails.length - 1, a + 1), t = f - a;
+      var ra = rails[a].getBoundingClientRect(), rb = rails[b2].getBoundingClientRect();
+      var base = rails[0].parentNode.getBoundingClientRect();
+      var ya = (ra.top - base.top) + ra.height / 2 - 6;
+      var yb = (rb.top - base.top) + rb.height / 2 - 6;
+      ball.style.setProperty('--by', (ya + (yb - ya) * t).toFixed(1) + 'px');
+      if (fill) fill.style.setProperty('--fill', (p * 100).toFixed(1) + '%');
+    }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(paint); }
+
+  /* the rail still jumps you there: it scrolls, it does not switch */
+  rails.forEach(function (b, k) {
+    b.addEventListener('click', function () {
+      var span = sec.offsetHeight - window.innerHeight;
+      var top = sec.getBoundingClientRect().top + window.pageYOffset;
+      var to = top + span * (k / Math.max(1, rails.length - 1));
+      window.scrollTo({ top: to, behavior: reduce() ? 'auto' : 'smooth' });
+    });
+  });
+
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', kick, { passive: true });
+  paint();
 })();
 </script>
 
