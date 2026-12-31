@@ -1257,7 +1257,6 @@ tr.ev-row.is-open .ev{display:block}
 @media (max-width:760px){ #gbHero{right:-28%;bottom:-10%;width:92vw;height:92vw} }
 
 /* ---- numbers arrive, they do not just appear ---- */
-.tile-n.counting{font-variant-numeric:tabular-nums}
 
 </style>
 </head>
@@ -4824,36 +4823,7 @@ tr.ev-row.is-open .ev{display:block}
     if (!reduce()) loop();
   }
 
-  /* ---------- numbers count in ---------- */
-  var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile-n'));
-  function runCount(el) {
-    var raw = el.textContent.trim();
-    var m = raw.match(/^(~?)(\d[\d,]*)(.*)$/);           // only a leading number animates
-    if (!m) { el.dataset.done = '1'; return; }
-    var pre = m[1], target = parseInt(m[2].replace(/,/g, ''), 10), rest = m[3];
-    if (!isFinite(target) || target > 100000) { el.dataset.done = '1'; return; }
-    el.dataset.done = '1';
-    if (reduce()) return;
-    el.classList.add('counting');
-    var t0 = 0, dur = 820;
-    function step(ts) {
-      if (!t0) t0 = ts;
-      var t = Math.min(1, (ts - t0) / dur);
-      var e = 1 - Math.pow(1 - t, 3);
-      el.textContent = pre + Math.round(target * e).toLocaleString() + rest;
-      if (t < 1) requestAnimationFrame(step);
-    }
-    el.textContent = pre + '0' + rest;
-    requestAnimationFrame(step);
-  }
-  if ('IntersectionObserver' in window) {
-    var cio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting && !e.target.dataset.done) { runCount(e.target); cio.unobserve(e.target); }
-      });
-    }, { threshold: 0.6 });
-    tiles.forEach(function (t) { cio.observe(t); });
-  }
+  /* numbers already count up in the scroll-choreography script above */
 })();
 </script>
 
