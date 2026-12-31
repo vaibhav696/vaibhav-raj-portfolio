@@ -4895,69 +4895,133 @@ tr.ev-row.is-open .ev{display:block}
   'use strict';
   var reduce = function () { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
 
-  /* ---------- hero globe: a camera push, not a backdrop ----------
-     Scroll drives a dolly. The sphere grows, drifts to the middle of the
-     frame and the dots stream outward past the edges, so you travel into
-     it rather than watching it sit there. It is a pure function of hero
-     progress, so scrolling back flies you out again. */
+  /* ---------- hero: a tunnel you travel down ----------
+     Real perspective, not a scaled sprite. Everything carries a z, the
+     camera moves forward with the scroll, and screen position is x/z.
+     Depths wrap, so the corridor never ends and more of it keeps
+     arriving. Four layers, far to near:
+        1 the globe at the vanishing point, the thing you approach
+        2 ribs of the corridor, rushing past
+        3 dust between the ribs, for parallax
+        4 streaks on whatever is closest, so speed reads as speed
+     Camera depth is a pure function of scroll, so scrolling back flies
+     you out the way you came. */
   var hc = document.getElementById('gbHero');
   var hero = document.querySelector('.hero');
   if (hc && hero && hc.getContext && window.__LAND) {
-    var g = hc.getContext('2d'), LAND = window.__LAND, R = Math.PI / 180;
-    var spin = 18, tilt = 14, hRaf = 0, vis = true, lastY = window.pageYOffset, s = 0;
+    var g = hc.getContext('2d'), LAND = window.__LAND, RAD = Math.PI / 180;
+    var NEAR = 70, FAR = 1500, SPAN = FAR - NEAR;
+    var hRaf = 0, vis = true, s = 0, spin = 18, lastY = window.pageYOffset;
 
-    function clampN(v, a, b) { return v < a ? a : v > b ? b : v; }
-    function smoothstep(a, b, x) { var t = clampN((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+    function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+    function ss(a, b, x) { var t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+    function wrapZ(z) { var m = (z - NEAR) % SPAN; if (m < 0) m += SPAN; return m + NEAR; }
+
+    /* 2 — corridor ribs */
+    var RIBS = 34, PER = 26, ribs = [];
+    for (var a = 0; a < RIBS; a++) {
+      ribs.push({ z0: NEAR + (a / RIBS) * SPAN, phase: a * 0.23, r: 0.92 + (a % 3) * 0.06 });
+    }
+    /* 3 — dust */
+    var dust = [];
+    for (var b2 = 0; b2 < 240; b2++) {
+      var ang = Math.random() * 6.2832, rr = 0.25 + Math.random() * 0.95;
+      dust.push({ x: Math.cos(ang) * rr, y: Math.sin(ang) * rr, z0: NEAR + Math.random() * SPAN });
+    }
 
     function paint() {
-      var r = hc.getBoundingClientRect();
-      if (!r.width || !r.height) return;
+      var rect = hc.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+      var W = Math.round(rect.width * dpr), H = Math.round(rect.height * dpr);
       if (hc.width !== W || hc.height !== H) { hc.width = W; hc.height = H; }
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      g.clearRect(0, 0, r.width, r.height);
+      g.clearRect(0, 0, rect.width, rect.height);
 
-      /* the dolly: accelerating push-in, drifting to centre frame */
-      var push = s * s;
-      var rad  = Math.min(r.width, r.height) * 0.40 * (1 + push * 3.1);
-      var cx   = r.width  * (0.80 + (0.50 - 0.80) * smoothstep(0, 1, s));
-      var cy   = r.height * (0.66 + (0.50 - 0.66) * smoothstep(0, 1, s));
+      var w = rect.width, h = rect.height;
+      var focal = Math.min(w, h) * 0.95;
+      var tube  = Math.min(w, h) * 0.62;
+      /* vanishing point starts off to the right so the headline stays clear,
+         then slides to centre as you commit to the corridor */
+      var cx = w * (0.74 + (0.50 - 0.74) * ss(0, 0.85, s));
+      var cy = h * (0.52 + (0.50 - 0.52) * ss(0, 0.85, s));
+      var camZ = s * SPAN * 1.45;
 
-      /* hold the detail, then dissolve once you are inside it */
-      var fade = 1 - smoothstep(0.62, 1, s);
-      if (fade <= 0.001) return;
+      /* 1 — the globe at the end of the corridor */
+      var gz = wrapZ(FAR * 0.56 - camZ * 0.66);   /* close enough to read at rest */
+      var gScale = focal / gz, gR = tube * 0.52 * gScale;
+      var gA = ss(FAR, FAR * 0.6, gz) * ss(NEAR, NEAR * 3.4, gz);
+      if (gA > 0.01 && gR > 3) {
+        var p0 = 14 * RAD, cp0 = Math.cos(p0), sp0 = Math.sin(p0);
+        /* a far globe is a few pixels wide; drawing 1,938 dots into it is
+           wasted work, so sample it more coarsely the further out it is */
+        var stride = gR < 90 ? 8 : gR < 180 ? 4 : 2;
+        for (var k = 0; k < LAND.length; k += stride) {
+          var ph = LAND[k] * RAD, l = (LAND[k + 1] - spin) * RAD;
+          var cp = Math.cos(ph), sp = Math.sin(ph), clo = Math.cos(l);
+          var zz = sp0 * sp + cp0 * cp * clo;
+          if (zz <= 0.02) continue;
+          var gx = cx + gR * cp * Math.sin(l);
+          var gy = cy - gR * (cp0 * sp - sp0 * cp * clo);
+          g.beginPath();
+          g.arc(gx, gy, Math.max(0.5, 1.1 * gScale * 0.9), 0, 6.2832);
+          g.fillStyle = 'rgba(24,22,20,' + ((0.10 + zz * 0.34) * gA).toFixed(3) + ')';
+          g.fill();
+        }
+        g.beginPath(); g.arc(cx, cy, gR, 0, 6.2832);
+        g.strokeStyle = 'rgba(24,22,20,' + (0.12 * gA).toFixed(3) + ')';
+        g.lineWidth = 1; g.stroke();
+      }
 
-      var p0 = tilt * R, cp0 = Math.cos(p0), sp0 = Math.sin(p0);
-      var dotR = 1.25 * (1 + push * 1.9);
-      for (var k = 0; k < LAND.length; k += 2) {
-        var ph = LAND[k] * R, l = (LAND[k + 1] - spin) * R;
-        var cp = Math.cos(ph), sp = Math.sin(ph), cl = Math.cos(l);
-        var z = sp0 * sp + cp0 * cp * cl;
-        if (z <= 0.02) continue;
-        var x = cx + rad * cp * Math.sin(l);
-        var y = cy - rad * (cp0 * sp - sp0 * cp * cl);
-        if (x < -40 || x > r.width + 40 || y < -40 || y > r.height + 40) continue;
-        g.beginPath(); g.arc(x, y, dotR, 0, 6.2832);
-        g.fillStyle = 'rgba(24,22,20,' + ((0.11 + z * 0.34) * fade).toFixed(3) + ')';
+      /* 2 — ribs */
+      for (var n = 0; n < RIBS; n++) {
+        var rb = ribs[n], z = wrapZ(rb.z0 - camZ);
+        var sc = focal / z, rr2 = tube * rb.r * sc;
+        var al = ss(FAR, FAR * 0.55, z) * ss(NEAR, NEAR * 2.6, z);
+        if (al < 0.012) continue;
+        var dot = cl(sc * 1.05, 0.45, 4.2);
+        for (var m = 0; m < PER; m++) {
+          var th = (m / PER) * 6.2832 + rb.phase + s * 0.55;
+          var px = cx + Math.cos(th) * rr2, py = cy + Math.sin(th) * rr2;
+          if (px < -60 || px > w + 60 || py < -60 || py > h + 60) continue;
+          g.beginPath(); g.arc(px, py, dot, 0, 6.2832);
+          g.fillStyle = 'rgba(24,22,20,' + (al * 0.55).toFixed(3) + ')';
+          g.fill();
+          /* 4 — streaks on the closest ribs */
+          if (z < 300 && px > -10 && px < w + 10 && py > -10 && py < h + 10) {
+            var z2 = z + 70, sc2 = focal / z2, r3 = tube * rb.r * sc2;
+            g.beginPath();
+            g.moveTo(cx + Math.cos(th) * r3, cy + Math.sin(th) * r3);
+            g.lineTo(px, py);
+            g.strokeStyle = 'rgba(24,22,20,' + (al * 0.30).toFixed(3) + ')';
+            g.lineWidth = Math.max(0.6, dot * 0.5); g.stroke();
+          }
+        }
+      }
+
+      /* 3 — dust */
+      for (var d2 = 0; d2 < dust.length; d2++) {
+        var du = dust[d2], dz = wrapZ(du.z0 - camZ * 1.18);
+        var dsc = focal / dz;
+        var dx = cx + du.x * tube * dsc, dy = cy + du.y * tube * dsc;
+        if (dx < -40 || dx > w + 40 || dy < -40 || dy > h + 40) continue;
+        var da = ss(FAR, FAR * 0.5, dz) * ss(NEAR, NEAR * 2.2, dz);
+        if (da < 0.015) continue;
+        g.beginPath(); g.arc(dx, dy, cl(dsc * 0.8, 0.4, 2.6), 0, 6.2832);
+        g.fillStyle = 'rgba(24,22,20,' + (da * 0.34).toFixed(3) + ')';
         g.fill();
       }
-      /* the rim, so the sphere reads as an object you are entering */
-      g.beginPath(); g.arc(cx, cy, rad, 0, 6.2832);
-      g.strokeStyle = 'rgba(24,22,20,' + (0.10 * fade).toFixed(3) + ')';
-      g.lineWidth = 1; g.stroke();
     }
 
     function readHero() {
       var r = hero.getBoundingClientRect();
-      s = clampN(-r.top / Math.max(1, r.height * 0.92), 0, 1);
+      s = cl(-r.top / Math.max(1, r.height * 0.92), 0, 1);
     }
-
     function loop() {
       hRaf = 0;
-      if (!reduce()) spin += 0.045 + s * 0.85;          /* the push spins it up */
+      if (!reduce()) spin += 0.05 + s * 0.7;
       var dy = window.pageYOffset - lastY; lastY = window.pageYOffset;
-      spin += dy * 0.03;
+      spin += dy * 0.02;
       paint();
       if (vis && !reduce()) hRaf = requestAnimationFrame(loop);
     }
@@ -4965,14 +5029,12 @@ tr.ev-row.is-open .ev{display:block}
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
-        vis = es[0].isIntersecting;
-        if (vis) kickHero();
+        vis = es[0].isIntersecting; if (vis) kickHero();
       }, { rootMargin: '140px' }).observe(hero);
     }
     window.addEventListener('scroll', function () {
       readHero();
-      if (reduce()) { var d2 = window.pageYOffset - lastY; lastY = window.pageYOffset; spin += d2 * 0.03; paint(); }
-      else kickHero();
+      if (reduce()) paint(); else kickHero();
     }, { passive: true });
     window.addEventListener('resize', function () { readHero(); paint(); }, { passive: true });
 
