@@ -1315,6 +1315,43 @@ tr.ev-row.is-open .ev{display:block}
 .w.lit{color:inherit}
 @media (prefers-reduced-motion:reduce){ .w{color:inherit} }
 
+
+/* ---- the paperwork lands on the desk ---- */
+.drops{position:absolute;inset:0;pointer-events:none;z-index:0}
+.drop{
+  position:absolute;width:92px;height:118px;background:var(--surface);
+  border:1px solid var(--rule);border-radius:4px;box-shadow:var(--shadow-md);
+  opacity:0;transform:translateY(-240px) rotate(-10deg);
+}
+.drop i{display:block;height:4px;background:var(--rule-2);border-radius:2px;margin:8px 11px 0}
+.drop i:first-child{margin-top:15px;width:48%;background:var(--accent-wash)}
+.drop i:nth-child(3){width:72%}
+.d1{left:7%;bottom:12%}
+.d2{right:9%;top:16%}
+.d3{right:16%;bottom:9%}
+@media (prefers-reduced-motion:no-preference){
+  .drop{animation:dropIn .95s cubic-bezier(.22,1.1,.36,1) forwards}
+  .d1{animation-delay:.55s} .d2{animation-delay:1.05s} .d3{animation-delay:1.5s}
+}
+@media (prefers-reduced-motion:reduce){
+  .drop{opacity:1;transform:rotate(var(--r1,0deg))}
+}
+@keyframes dropIn{
+  0%{transform:translateY(-240px) rotate(-10deg);opacity:0}
+  55%{opacity:1}
+  80%{transform:translateY(9px) rotate(var(--r1,0deg))}
+  100%{transform:translateY(0) rotate(var(--r1,0deg));opacity:1}
+}
+@media (max-width:860px){ .d2,.d3{display:none} .d1{left:4%;bottom:6%;width:74px;height:95px} }
+
+/* ---- the globe tells you what you are looking at ---- */
+.gb-story{
+  font-size:clamp(.98rem,1.5vw,1.08rem);line-height:1.6;color:#B8B2AB;
+  margin:1rem 0 0;max-width:44ch;font-style:italic;
+}
+.gb-story .w{color:rgba(184,178,171,.22)}
+.gb-story .w.lit{color:#D8D2CB}
+
 </style>
 </head>
 <body>
@@ -1371,6 +1408,11 @@ tr.ev-row.is-open .ev{display:block}
 
 <header class="hero wrap" id="top">
   <div id="thinkLayer" aria-hidden="true"></div>
+  <div class="drops" aria-hidden="true">
+    <span class="drop d1" style="--r1:-6deg"><i></i><i></i><i></i><i></i></span>
+    <span class="drop d2" style="--r1:4deg"><i></i><i></i><i></i></span>
+    <span class="drop d3" style="--r1:-3deg"><i></i><i></i><i></i><i></i></span>
+  </div>
   <p class="eyebrow hero-in" style="--d:.05s">Product Manager · Kale Logistics · Mumbai</p>
   <h1 class="hero-in" style="--d:.13s">I build AI products for global trade.</h1>
   <p class="lede hero-in" style="--d:.21s">Twenty live ports, a 21-agent compliance engine, five AI features in production.</p>
@@ -2476,21 +2518,25 @@ tr.ev-row.is-open .ev{display:block}
         <p class="gb-step">1 / 4</p>
         <h3 class="gb-t">Port Klang, Malaysia</h3>
         <p class="gb-l">I anchored the Maritime Single Window here &mdash; the highest volume and the most complex agency mix in the region. A model that survives Klang generalises across it.</p>
+        <p class="gb-story">Twelve agencies, twelve formats, one vessel waiting on a berth.</p>
       </div>
       <div class="gb-beat" data-i="1">
         <p class="gb-step">2 / 4</p>
         <h3 class="gb-t">Twenty ports, Southeast Asia</h3>
         <p class="gb-l">Each vessel call touches about a dozen agencies, each with its own forms and deadlines. One canonical model; every agency format derived from it.</p>
+        <p class="gb-story">Prove the model on the hardest port and the rest becomes configuration.</p>
       </div>
       <div class="gb-beat" data-i="2">
         <p class="gb-step">3 / 4</p>
         <h3 class="gb-t">Shanghai &rarr; Rotterdam</h3>
         <p class="gb-l">A single shipment has to satisfy roughly a dozen regulatory bodies before it crosses a border. The compliance engine runs that check before anything reaches an authority.</p>
+        <p class="gb-story">Eleven thousand nautical miles, and a dozen authorities to satisfy first.</p>
       </div>
       <div class="gb-beat" data-i="3">
         <p class="gb-step">4 / 4</p>
         <h3 class="gb-t">Mumbai</h3>
         <p class="gb-l">Before logistics: UPI payments infrastructure &mdash; 32M transactions a day across 8 NPCI settlement cycles. Where I learned to design for the tail.</p>
+        <p class="gb-story">Thirty-two million a day. You manage the tail, never the average.</p>
       </div>
         </div>
       </div>
@@ -4861,7 +4907,37 @@ tr.ev-row.is-open .ev{display:block}
     if (near !== shown) {
       shown = near;
       beatEls.forEach(function (e, k) { e.classList.toggle('on', k === near); });
+      tellStory(beatEls[near]);
+      pulseAt = performance.now();                 /* the marker announces the arrival */
     }
+  }
+
+  /* the storyline writes itself out once its beat lands */
+  var storyTimer = 0, pulseAt = 0;
+  function tellStory(beat) {
+    clearTimeout(storyTimer);
+    if (!beat) return;
+    var pEl = beat.querySelector('.gb-story');
+    if (!pEl) return;
+    if (!pEl.querySelector('.w')) {
+      var frag = document.createDocumentFragment();
+      pEl.textContent.split(/(\s+)/).forEach(function (tok) {
+        if (!tok) return;
+        if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(tok)); return; }
+        var sp = document.createElement('span'); sp.className = 'w'; sp.textContent = tok;
+        frag.appendChild(sp);
+      });
+      pEl.textContent = ''; pEl.appendChild(frag);
+    }
+    var ws = Array.prototype.slice.call(pEl.querySelectorAll('.w'));
+    ws.forEach(function (w2) { w2.classList.remove('lit'); });
+    if (reduce()) { ws.forEach(function (w2) { w2.classList.add('lit'); }); return; }
+    var n3 = 0;
+    (function step2() {
+      if (n3 >= ws.length) return;
+      ws[n3++].classList.add('lit');
+      storyTimer = setTimeout(step2, 46);
+    })();
   }
 
   /* ---------- draw ---------- */
@@ -4939,6 +5015,13 @@ tr.ev-row.is-open .ev{display:block}
         var pm = project(m[1], m[2], c); if (pm.z <= 0.02) return;
         ctx.beginPath(); ctx.arc(pm.x, pm.y, 8 * wm, 0, 6.2832);
         ctx.fillStyle = 'rgba(255,138,92,' + (0.18 * wm).toFixed(3) + ')'; ctx.fill();
+        /* a ring expands once, on arrival */
+        var age = (performance.now() - pulseAt) / 1100;
+        if (bi === shown && age >= 0 && age < 1) {
+          ctx.beginPath(); ctx.arc(pm.x, pm.y, 8 + age * 34, 0, 6.2832);
+          ctx.strokeStyle = 'rgba(255,138,92,' + ((1 - age) * 0.5 * wm).toFixed(3) + ')';
+          ctx.lineWidth = 1.4; ctx.stroke();
+        }
         ctx.beginPath(); ctx.arc(pm.x, pm.y, 3.4 * wm, 0, 6.2832);
         ctx.fillStyle = 'rgba(255,138,92,' + wm.toFixed(3) + ')'; ctx.fill();
         ctx.font = '600 12px ui-monospace,Menlo,monospace';
@@ -4962,7 +5045,8 @@ tr.ev-row.is-open .ev{display:block}
                   Math.abs(want.lon - have.lon) < 0.01 &&
                   Math.abs(want.zoom - have.zoom) < 0.001 &&
                   Math.abs(want.f - have.f) < 0.001;
-    if (onScreen && !settled) raf = requestAnimationFrame(frame);
+    var pulsing = (performance.now() - pulseAt) < 1200;
+    if (onScreen && (!settled || pulsing)) raf = requestAnimationFrame(frame);
   }
   function kick() {
     if (reduce()) { have.lat = want.lat; have.lon = want.lon; have.zoom = want.zoom; have.f = want.f; draw(); return; }
