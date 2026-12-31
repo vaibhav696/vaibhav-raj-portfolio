@@ -1457,6 +1457,41 @@ tr.ev-row.is-open .ev{display:block}
 .call-score.bump b{transform:scale(1.5)}
 @media (max-width:560px){ .call-stamp{position:static;display:inline-block;margin-bottom:.7rem;transform:none} }
 
+
+/* ---- tabs move, they do not jump ---- */
+.tablist{position:relative}
+.tab-ink{position:absolute;bottom:-1px;height:2px;background:var(--accent);border-radius:2px;
+  left:var(--tx,0);width:var(--tw,0);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .tab-ink{transition:left .38s cubic-bezier(.3,1.2,.4,1),width .38s cubic-bezier(.3,1.2,.4,1)}
+  .tabpanel.swap{animation:tabIn .42s var(--ease)}
+}
+@keyframes tabIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---- the walkthrough plays itself ---- */
+.ux-play{display:flex;align-items:center;gap:.8rem;margin:1rem 0 0;padding-left:2.1rem;flex-wrap:wrap}
+.ux-hint{margin:0;padding-left:0}
+.ux-pp{
+  display:inline-flex;align-items:center;gap:.45rem;appearance:none;cursor:pointer;
+  font-family:var(--f);font-size:.8rem;font-weight:600;color:var(--ink-2);
+  background:var(--surface);border:1px solid var(--rule);border-radius:100px;padding:.34rem .75rem;
+}
+.ux-pp:hover{border-color:var(--ink-2)}
+.ux-pp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pp-ico{width:8px;height:9px;flex:none;border-left:3px solid var(--accent);border-right:3px solid var(--accent)}
+.ux-pp[aria-pressed="false"] .pp-ico{
+  border:0;width:0;height:0;border-left:8px solid var(--accent);
+  border-top:5px solid transparent;border-bottom:5px solid transparent;
+}
+/* each step fills while it plays */
+.ux-step::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
+  background:var(--accent);opacity:.55;border-radius:2px}
+.ux-step[aria-current="true"].timing::after{width:100%}
+@media (prefers-reduced-motion:no-preference){
+  .ux-step[aria-current="true"].timing::after{transition:width var(--dwell,5.4s) linear}
+}
+@media (max-width:860px){ .ux-play{padding-left:.62rem} }
+
 </style>
 </head>
 <body>
@@ -2762,6 +2797,7 @@ tr.ev-row.is-open .ev{display:block}
 
     <div class="tabs">
       <div class="tablist" role="tablist" aria-label="How I work">
+        <span class="tab-ink" aria-hidden="true"></span>
         <button class="tab" role="tab" id="tab-prin" aria-controls="panel-prin" aria-selected="true" type="button">Principles</button>
         <button class="tab" role="tab" id="tab-ux"   aria-controls="panel-ux"   aria-selected="false" tabindex="-1" type="button">UX thinking</button>
         <button class="tab" role="tab" id="tab-tool" aria-controls="panel-tool" aria-selected="false" tabindex="-1" type="button">Toolkit</button>
@@ -2825,7 +2861,12 @@ tr.ev-row.is-open .ev{display:block}
             <button class="ux-step" role="tab" type="button" aria-current="false" aria-selected="false" aria-controls="ux-4" id="uxt-4" tabindex="-1"><span class="ux-sn">04</span><span class="ux-st">Trade off</span></button>
             <button class="ux-step" role="tab" type="button" aria-current="false" aria-selected="false" aria-controls="ux-5" id="uxt-5" tabindex="-1"><span class="ux-sn">05</span><span class="ux-st">Design</span></button>
             <button class="ux-step" role="tab" type="button" aria-current="false" aria-selected="false" aria-controls="ux-6" id="uxt-6" tabindex="-1"><span class="ux-sn">06</span><span class="ux-st">Measure</span></button>
-            <p class="ux-hint"><kbd>&larr;</kbd><kbd>&rarr;</kbd> or click a step</p>
+            <div class="ux-play">
+              <button class="ux-pp" id="uxPP" type="button" aria-label="Pause the walkthrough" aria-pressed="true">
+                <span class="pp-ico" aria-hidden="true"></span><span class="pp-txt">Pause</span>
+              </button>
+              <span class="ux-hint"><kbd>&larr;</kbd><kbd>&rarr;</kbd> or click a step</span>
+            </div>
           </div>
 
           <div class="ux-panel">
@@ -3358,6 +3399,13 @@ tr.ev-row.is-open .ev{display:block}
   var tabs   = Array.prototype.slice.call(document.querySelectorAll('.tablist .tab'));
   var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
 
+  var tabInk = document.querySelector('.tab-ink');
+  function moveInk(tab) {
+    if (!tabInk || !tab) return;
+    var lb = tab.parentNode.getBoundingClientRect(), tb = tab.getBoundingClientRect();
+    tabInk.style.setProperty('--tx', (tb.left - lb.left + tab.parentNode.scrollLeft) + 'px');
+    tabInk.style.setProperty('--tw', tb.width + 'px');
+  }
   function selectTab(tab, focus) {
     tabs.forEach(function (t, k) {
       var on = (t === tab);
@@ -3365,11 +3413,22 @@ tr.ev-row.is-open .ev{display:block}
       t.tabIndex = on ? 0 : -1;
       if (panels[k]) {
         panels[k].hidden = !on;
-        if (on) revealWithin(panels[k]);
+        if (on) {
+          revealWithin(panels[k]);
+          panels[k].classList.remove('swap');
+          void panels[k].offsetWidth;
+          panels[k].classList.add('swap');
+        }
       }
     });
+    moveInk(tab);
     if (focus) tab.focus();
+    if (window.uxAuto) window.uxAuto(tab.id === 'tab-ux');
   }
+  moveInk(tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0]);
+  window.addEventListener('resize', function () {
+    moveInk(tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0]);
+  }, { passive: true });
 
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () { selectTab(tab); });
@@ -3479,6 +3538,79 @@ tr.ev-row.is-open .ev{display:block}
       if (to !== null) { e.preventDefault(); goStep(to, true); }
     });
   });
+
+
+  /* ---------- the walkthrough plays itself ----------
+     Six clicks was the complaint. It now runs on its own once it is on
+     screen, filling the current step like a progress bar, and stops the
+     moment you take over: hover, focus, or touching any control. The
+     pause button says which state it is in rather than what it will do. */
+  (function () {
+    var DWELL = 5400;
+    var ppBtn = document.getElementById('uxPP');
+    var sim   = document.getElementById('uxSim');
+    if (!sim || !steps.length) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var timer = 0, playing = false, tabOn = false, inView = false, userStopped = false;
+
+    function paintStep() {
+      steps.forEach(function (b) { b.classList.remove('timing'); });
+      var cur = steps[at];
+      if (!cur) return;
+      cur.style.setProperty('--dwell', (DWELL / 1000) + 's');
+      if (playing) { void cur.offsetWidth; cur.classList.add('timing'); }
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (!playing) return;
+      timer = setTimeout(function () {
+        goStep(at + 1 >= steps.length ? 0 : at + 1);   /* loops, like a reel */
+        paintStep(); schedule();
+      }, DWELL);
+    }
+    function play() {
+      if (reduced.matches || userStopped || !tabOn || !inView) return;
+      if (playing) return;
+      playing = true;
+      if (ppBtn) { ppBtn.setAttribute('aria-pressed', 'true'); ppBtn.setAttribute('aria-label', 'Pause the walkthrough'); ppBtn.querySelector('.pp-txt').textContent = 'Pause'; }
+      paintStep(); schedule();
+    }
+    function stop(byUser) {
+      if (byUser) userStopped = true;
+      playing = false;
+      clearTimeout(timer);
+      steps.forEach(function (b) { b.classList.remove('timing'); });
+      if (ppBtn) { ppBtn.setAttribute('aria-pressed', 'false'); ppBtn.setAttribute('aria-label', 'Play the walkthrough'); ppBtn.querySelector('.pp-txt').textContent = 'Play'; }
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        inView = es[0].isIntersecting;
+        inView ? play() : (playing && (playing = false, clearTimeout(timer)));
+      }, { threshold: 0.35 }).observe(sim);
+    } else { inView = true; }
+
+    /* taking over stops it; the controls are yours after that */
+    ['click', 'keydown'].forEach(function (ev) {
+      sim.addEventListener(ev, function (e) {
+        if (ppBtn && ppBtn.contains(e.target)) return;
+        stop(true);
+      });
+    });
+    sim.addEventListener('mouseenter', function () { if (playing) { playing = false; clearTimeout(timer); steps.forEach(function (b) { b.classList.remove('timing'); }); } });
+    sim.addEventListener('mouseleave', function () { if (!userStopped) play(); });
+    sim.addEventListener('focusin', function () { stop(true); });
+
+    if (ppBtn) ppBtn.addEventListener('click', function () {
+      if (playing) { stop(true); }
+      else { userStopped = false; play(); }
+    });
+
+    window.uxAuto = function (on) {
+      tabOn = on;
+      if (on) { userStopped = false; play(); } else { playing = false; clearTimeout(timer); }
+    };
+  })();
 
   if (prevBtn) prevBtn.addEventListener('click', function () { goStep(at - 1); });
   if (nextBtn) nextBtn.addEventListener('click', function () { goStep(at + 1); });
