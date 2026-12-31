@@ -506,18 +506,21 @@ footer{
 /* gated on .js, set by the inline script at the top of the document, so the page
    renders fully visible if that script never runs — and on prefers-reduced-motion */
 @media (prefers-reduced-motion: no-preference){
+  /* Scrubbed to scroll position, not switched by a class, so it is
+     continuous on the way in and rewinds on the way back. --p defaults
+     to 1, so with no JS every element is simply visible. */
   .js .reveal{
-    opacity:0;transform:translateY(24px);
-    transition:opacity .75s var(--ease) var(--d,0s), transform .75s var(--ease) var(--d,0s);
+    opacity:var(--p,1);
+    transform:translate3d(0,calc((1 - var(--p,1)) * 26px),0);
   }
-  .js .reveal.is-in{opacity:1;transform:none}
+  .js .reveal.is-in{--p:1}
 
   /* product shots settle in with a little scale — reads heavier, like a panel landing */
   .js .reveal-shot{
-    opacity:0;transform:translateY(34px) scale(.975);
-    transition:opacity .95s var(--ease), transform .95s var(--ease);
+    opacity:var(--p,1);
+    transform:translate3d(0,calc((1 - var(--p,1)) * 38px),0) scale(calc(.966 + .034 * var(--p,1)));
   }
-  .js .reveal-shot.is-in{opacity:1;transform:none}
+  .js .reveal-shot.is-in{--p:1}
 
   /* nav gains depth once you leave the hero */
   .nav{transition:box-shadow .3s var(--ease),border-color .3s var(--ease)}
@@ -525,7 +528,7 @@ footer{
 }
 
 /* once revealed, stay put — even if motion preference flips mid-session */
-.reveal.is-in,.reveal-shot.is-in{opacity:1;transform:none}
+.reveal.is-in,.reveal-shot.is-in{--p:1}
 
 /* ---------- forecast plot (project 04 snapshot) ---------- */
 .fc{margin-top:1rem}
@@ -568,9 +571,11 @@ footer{
 
 /* ---------- hero entrance ---------- */
 @media (prefers-reduced-motion: no-preference){
+  /* --e is the entrance, --s is the scroll. One rule owns the properties
+     so the load animation and the scrub cannot fight over them. */
   .js .hero-in{
-    opacity:0;transform:translateY(16px);
-    animation:heroRise .9s var(--ease) forwards;animation-delay:var(--d,0s);
+    opacity:calc(var(--e,1) * (1 - var(--s,0) * .92));
+    transform:translate3d(0,calc((1 - var(--e,1)) * 16px + var(--s,0) * -38px),0);
   }
 }
 @keyframes heroRise{to{opacity:1;transform:none}}
@@ -1258,6 +1263,19 @@ tr.ev-row.is-open .ev{display:block}
 
 /* ---- numbers arrive, they do not just appear ---- */
 
+
+/* ---- the few places a blur is worth its cost ---- */
+.js .sec-head.reveal,.js .gb-copy.reveal{
+  filter:blur(calc((1 - var(--p,1)) * 5px));
+}
+/* hero copy softens as it leaves */
+.js .hero-in{ filter:blur(calc(var(--s,0) * 4px)); }
+@media (prefers-reduced-motion:reduce){
+  .js .reveal,.js .reveal-shot,.js .sec-head.reveal,.js .gb-copy.reveal{
+    opacity:1!important;transform:none!important;filter:none!important;
+  }
+  .js .hero-in{transform:none!important;opacity:1!important;filter:none!important}
+}
 </style>
 </head>
 <body>
@@ -2958,26 +2976,85 @@ tr.ev-row.is-open .ev{display:block}
 
 
 
-  // --- scroll choreography ---
+  // --- scroll choreography -------------------------------------------
+  // One loop drives every reveal. Each element's --p is a pure function
+  // of where it sits in the viewport, so the motion is continuous, it
+  // rewinds when you scroll back, and nothing depends on an event having
+  // fired exactly once. .is-in still pins an element open for the panels
+  // that reveal their contents on demand.
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var revealables  = Array.prototype.slice.call(document.querySelectorAll('.reveal, .reveal-shot'));
-  var revealObs    = null;
+  var heroBits     = Array.prototype.slice.call(document.querySelectorAll('.hero-in'));
+  var heroEl       = document.querySelector('.hero');
+  var moRaf = 0, moLast = new WeakMap();
 
-  function revealNow(el) { el.classList.add('is-in'); if (revealObs) revealObs.unobserve(el); }
-
-  // anything inside a panel that was collapsed when it scrolled past still has to appear
+  function revealNow(el) { el.classList.add('is-in'); el.style.setProperty('--p', '1'); }
   function revealWithin(root) {
     if (!root) return;
     Array.prototype.forEach.call(root.querySelectorAll('.reveal, .reveal-shot'), revealNow);
   }
+  function pinAll() {
+    revealables.forEach(revealNow);
+    heroBits.forEach(function (e) { e.style.setProperty('--s', '0'); e.style.setProperty('--e', '1'); });
+  }
 
-  if (reduceMotion.matches || !('IntersectionObserver' in window)) {
-    revealables.forEach(function (el) { el.classList.add('is-in'); });
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function moFrame(ts) {
+    moRaf = 0;
+    runEntrance(ts || performance.now());
+    var vh = window.innerHeight;
+    for (var i = 0; i < revealables.length; i++) {
+      var el = revealables[i];
+      if (el.classList.contains('is-in')) continue;      // pinned open
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -240 || r.top > vh + 240) continue;  // far away, skip the work
+      var span = Math.min(vh * 0.55, r.height * 0.55 + vh * 0.26);
+      var p = easeOut(Math.max(0, Math.min(1, (vh * 0.9 - r.top) / Math.max(1, span))));
+      if (Math.abs((moLast.get(el) || 0) - p) > 0.004) {
+        moLast.set(el, p);
+        el.style.setProperty('--p', p.toFixed(3));
+      }
+    }
+    if (heroEl && heroBits.length) {
+      var hr = heroEl.getBoundingClientRect();
+      var sRaw = Math.max(0, Math.min(1, -hr.top / Math.max(1, hr.height * 0.85)));
+      for (var k = 0; k < heroBits.length; k++) {
+        var stagger = Math.max(0, Math.min(1, sRaw * (1 + k * 0.1)));   // lines separate slightly
+        heroBits[k].style.setProperty('--s', stagger.toFixed(3));
+      }
+    }
+  }
+  // entrance: --e runs 0 -> 1 once, honouring each line's own --d delay
+  var entryT0 = 0, entryDone = false;
+  function runEntrance(ts) {
+    if (entryDone) return;
+    if (!entryT0) entryT0 = ts;
+    var el2 = ts - entryT0, all = true;
+    for (var m = 0; m < heroBits.length; m++) {
+      var d = parseFloat(getComputedStyle(heroBits[m]).getPropertyValue('--d')) * 1000 || 0;
+      var e = Math.max(0, Math.min(1, (el2 - d) / 760));
+      heroBits[m].style.setProperty('--e', easeOut(e).toFixed(3));
+      if (e < 1) all = false;
+    }
+    if (all) entryDone = true;
+  }
+  function moKick() { if (!moRaf) moRaf = requestAnimationFrame(moFrame); }
+
+  if (reduceMotion.matches || !window.requestAnimationFrame) {
+    pinAll();
   } else {
-    revealObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) revealNow(e.target); });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
-    revealables.forEach(function (el) { revealObs.observe(el); });
+    heroBits.forEach(function (e) { e.style.setProperty('--e', '0'); });
+    window.addEventListener('scroll', moKick, { passive: true });
+    window.addEventListener('resize', moKick, { passive: true });
+    (function spin(ts) { moFrame(ts); if (!entryDone) requestAnimationFrame(spin); })(performance.now());
+    // if anything ever goes wrong, content must not be left invisible
+    setTimeout(function () {
+      revealables.forEach(function (el) {
+        var cur = parseFloat(getComputedStyle(el).opacity);
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && cur < 0.02) revealNow(el);
+      });
+    }, 2500);
   }
 
   // --- nav picks up depth once you leave the hero ---
