@@ -1352,6 +1352,23 @@ tr.ev-row.is-open .ev{display:block}
 .gb-story .w{color:rgba(184,178,171,.22)}
 .gb-story .w.lit{color:#D8D2CB}
 
+
+/* ---- a thought dropped into the gap between sections ---- */
+.interlude{
+  height:clamp(120px,15vh,172px);display:flex;align-items:center;justify-content:center;
+  position:relative;pointer-events:none;
+}
+.ilu{
+  background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);
+  box-shadow:var(--shadow-md);padding:.75rem 1.25rem;
+  font-family:'Caveat',"Bradley Hand",cursive;font-size:clamp(1.2rem,2.4vw,1.5rem);
+  color:var(--ink-2);white-space:nowrap;
+  transform:translateY(calc((1 - var(--p,1)) * -210px)) rotate(calc(var(--rot,0deg) * var(--p,1)));
+  opacity:var(--p,1);
+}
+@media (max-width:560px){ .ilu{white-space:normal;text-align:center;font-size:1.15rem} }
+@media (prefers-reduced-motion:reduce){ .ilu{transform:rotate(var(--rot,0deg));opacity:1} }
+
 </style>
 </head>
 <body>
@@ -1568,6 +1585,10 @@ tr.ev-row.is-open .ev{display:block}
 </section>
 
 <!-- ================= WORK ================= -->
+
+<div class="interlude" aria-hidden="true">
+  <span class="ilu" style="--rot:-5deg">Most of it is paperwork.</span>
+</div>
 <section id="work">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -2504,6 +2525,10 @@ tr.ev-row.is-open .ev{display:block}
 <!-- ================= HOW I WORK ================= -->
 
 <!-- ================= WHERE THE WORK HAPPENS ================= -->
+
+<div class="interlude" aria-hidden="true">
+  <span class="ilu" style="--rot:4deg">Twenty ports. One model.</span>
+</div>
 <section id="globe" aria-label="Where the work happens">
   <div class="gb-sticky">
     <div class="wrap gb-grid">
@@ -2546,6 +2571,10 @@ tr.ev-row.is-open .ev{display:block}
 </section>
 
 <!-- ================= MAKE THE CALL ================= -->
+
+<div class="interlude" aria-hidden="true">
+  <span class="ilu" style="--rot:-3deg">The hard part is deciding.</span>
+</div>
 <section id="calls">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -2628,6 +2657,10 @@ tr.ev-row.is-open .ev{display:block}
   </div>
 </section>
 
+
+<div class="interlude" aria-hidden="true">
+  <span class="ilu" style="--rot:5deg">A number needs a denominator.</span>
+</div>
 <section id="how" class="sec-warm">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -3090,6 +3123,7 @@ tr.ev-row.is-open .ev{display:block}
   }
   function pinAll() {
     revealables.forEach(revealNow);
+    Array.prototype.forEach.call(document.querySelectorAll('.ilu'), function (c) { c.style.setProperty('--p', '1'); });
     heroBits.forEach(function (e) { e.style.setProperty('--s', '0'); e.style.setProperty('--e', '1'); });
   }
 
@@ -3112,6 +3146,7 @@ tr.ev-row.is-open .ev{display:block}
     }
     deck();
     lightWords();
+    dropIns();
     if (heroEl && heroBits.length) {
       var hr = heroEl.getBoundingClientRect();
       var sRaw = Math.max(0, Math.min(1, -hr.top / Math.max(1, hr.height * 0.85)));
@@ -3135,6 +3170,22 @@ tr.ev-row.is-open .ev{display:block}
     }
     if (all) entryDone = true;
   }
+  // things dropped between sections: a back-eased fall so they settle
+  var ilus = Array.prototype.slice.call(document.querySelectorAll('.interlude'));
+  function dropIns() {
+    var vh = window.innerHeight;
+    for (var z = 0; z < ilus.length; z++) {
+      var card = ilus[z].firstElementChild;
+      if (!card) continue;
+      var r = ilus[z].getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) continue;
+      var t = Math.max(0, Math.min(1, (vh * 0.94 - r.top) / Math.max(1, vh * 0.42)));
+      var c1 = 1.70158, c3 = c1 + 1;
+      var e = 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);   // easeOutBack
+      card.style.setProperty('--p', e.toFixed(3));
+    }
+  }
+
   // statements light up word by word as they cross the viewport
   var wordSets = [];
   Array.prototype.forEach.call(document.querySelectorAll('.sec-head h2, .pc-t'), function (h) {
