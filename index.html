@@ -1369,6 +1369,44 @@ tr.ev-row.is-open .ev{display:block}
 @media (max-width:560px){ .ilu{white-space:normal;text-align:center;font-size:1.15rem} }
 @media (prefers-reduced-motion:reduce){ .ilu{transform:rotate(var(--rot,0deg));opacity:1} }
 
+
+/* ---- the walkthrough: a marker that travels the rail ---- */
+.ux-rail{position:relative}
+.ux-track{position:absolute;left:13px;top:10px;bottom:10px;width:2px;background:var(--rule-2);border-radius:2px;z-index:0}
+.ux-fill{position:absolute;left:0;top:0;width:100%;border-radius:2px;background:var(--accent);
+  height:var(--fill,0%)}
+.ux-ball{
+  position:absolute;left:8px;width:12px;height:12px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px var(--accent-wash);z-index:2;
+  top:var(--by,12px);
+}
+.ux-ball::after{
+  content:"";position:absolute;inset:-9px;border-radius:50%;
+  border:1.5px solid var(--accent);opacity:0;
+}
+@media (prefers-reduced-motion:no-preference){
+  .ux-fill{transition:height .42s var(--ease)}
+  .ux-ball{transition:top .42s cubic-bezier(.34,1.3,.5,1)}
+  .ux-ball.hop::after{animation:uxPing .7s var(--ease)}
+  .ux-stage.in-f{animation:uxIn .42s var(--ease)}
+  .ux-stage.in-b{animation:uxInB .42s var(--ease)}
+}
+@keyframes uxPing{0%{opacity:.75;transform:scale(.6)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes uxIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes uxInB{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.ux-step{position:relative;z-index:1;padding-left:2.1rem!important}
+.ux-hint{
+  display:flex;align-items:center;gap:.5rem;margin:.9rem 0 0;padding-left:2.1rem;
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+}
+.ux-hint kbd{font-family:var(--f-mono);font-size:.72rem;border:1px solid var(--rule);border-radius:4px;
+  padding:.05rem .3rem;background:var(--surface)}
+@media (max-width:860px){
+  .ux-track,.ux-ball{display:none}
+  .ux-step{padding-left:.62rem!important}
+  .ux-hint{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -2726,12 +2764,15 @@ tr.ev-row.is-open .ev{display:block}
 
         <div class="ux" id="uxSim">
           <div class="ux-rail" role="tablist" aria-label="Thinking process" aria-orientation="vertical">
+            <span class="ux-track" aria-hidden="true"><i class="ux-fill"></i></span>
+            <span class="ux-ball" aria-hidden="true"></span>
             <button class="ux-step" role="tab" type="button" aria-current="true"  aria-selected="true"  aria-controls="ux-1" id="uxt-1"><span class="ux-sn">01</span><span class="ux-st">Observe</span></button>
             <button class="ux-step" role="tab" type="button" aria-current="false" aria-selected="false" aria-controls="ux-2" id="uxt-2" tabindex="-1"><span class="ux-sn">02</span><span class="ux-st">Frame</span></button>
             <button class="ux-step" role="tab" type="button" aria-current="false" aria-selected="false" aria-controls="ux-3" id="uxt-3" tabindex="-1"><span class="ux-sn">03</span><span class="ux-st">Constrain</span></button>
             <button class="ux-step" role="tab" type="button" aria-current="false" aria-selected="false" aria-controls="ux-4" id="uxt-4" tabindex="-1"><span class="ux-sn">04</span><span class="ux-st">Trade off</span></button>
             <button class="ux-step" role="tab" type="button" aria-current="false" aria-selected="false" aria-controls="ux-5" id="uxt-5" tabindex="-1"><span class="ux-sn">05</span><span class="ux-st">Design</span></button>
             <button class="ux-step" role="tab" type="button" aria-current="false" aria-selected="false" aria-controls="ux-6" id="uxt-6" tabindex="-1"><span class="ux-sn">06</span><span class="ux-st">Measure</span></button>
+            <p class="ux-hint"><kbd>&larr;</kbd><kbd>&rarr;</kbd> or click a step</p>
           </div>
 
           <div class="ux-panel">
@@ -3299,16 +3340,46 @@ tr.ev-row.is-open .ev{display:block}
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
+  var uxBall = document.querySelector('.ux-ball');
+  var uxFill = document.querySelector('.ux-fill');
+  var ballT = 0;
+  function moveMarker(n) {
+    if (!uxBall || !steps[n]) return;
+    var rail = steps[n].parentNode;
+    if (window.innerWidth <= 860) return;
+    var rb = rail.getBoundingClientRect(), sb = steps[n].getBoundingClientRect();
+    var y = (sb.top - rb.top) + sb.height / 2 - 6;
+    uxBall.style.setProperty('--by', y.toFixed(1) + 'px');
+    if (uxFill) {
+      var pct = steps.length > 1 ? (n / (steps.length - 1)) * 100 : 0;
+      uxFill.style.setProperty('--fill', pct.toFixed(1) + '%');
+    }
+    uxBall.classList.remove('hop');
+    void uxBall.offsetWidth;
+    uxBall.classList.add('hop');
+    clearTimeout(ballT);
+    ballT = setTimeout(function () { uxBall.classList.remove('hop'); }, 760);
+  }
+
   function goStep(n, focus) {
     if (n < 0 || n >= steps.length) return;
+    var back = n < at;
     at = n;
     steps.forEach(function (b, k) {
       var on = (k === n);
       b.setAttribute('aria-current', on ? 'true' : 'false');
       b.setAttribute('aria-selected', on ? 'true' : 'false');
       b.tabIndex = on ? 0 : -1;
-      if (stages[k]) stages[k].hidden = !on;
+      if (stages[k]) {
+        stages[k].hidden = !on;
+        if (on) {
+          stages[k].classList.remove('in-f', 'in-b');
+          void stages[k].offsetWidth;                  /* restart the slide */
+          stages[k].classList.add(back ? 'in-b' : 'in-f');
+        }
+      }
     });
+    moveMarker(n);
     if (prevBtn) prevBtn.disabled = (n === 0);
     if (nextBtn) {
       nextBtn.disabled = (n === steps.length - 1);
